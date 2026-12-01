@@ -5,7 +5,10 @@ Print-ready documents for the physical escape room *Perio Panic: The Race to Sav
 ## Files
 
 - `Perio_Panic_Stations_3-4-6_Print_Packet.pdf`: everything students handle, 16 pages. Print one copy per team set.
-- `Game_Master_Answer_Key.pdf`: answers, lock codes, a CAL-completed chart, and setup notes. Keep this away from the stations.
+- `game-makers-only/Game_Makers_Answer_Key.pdf` (7 pages): answers, lock codes, the chart with every CAL filled in, completed copies of forms 3E, 4E and 6A and the treatment board (answers in red), and setup notes.
+- `game-makers-only/Game_Makers_Hint_Guide.pdf` (4 pages): three levels of hints for every step at Stations 3, 4 and 6, the lock codes, and a hint log for recording each team's hints.
+
+Keep everything in `game-makers-only/` away from the stations.
 - `print/`: each document as its own PDF, for printing or reprinting single items.
 
 | # | Document | Pages | Notes |

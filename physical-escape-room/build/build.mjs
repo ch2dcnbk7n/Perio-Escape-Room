@@ -101,11 +101,22 @@ th, td { text-align: left; vertical-align: top; }
 .slot .ph { font: 800 22pt var(--sans); color: var(--navy); }
 .slot small { font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; }
 .arrow { font: 800 22pt var(--sans); color: var(--navy); align-self: center; }
+.ans { font-family: var(--serif); font-style: italic; font-weight: 700; color: #c0392b; font-size: 10.5pt; }
+.write .ans { display: inline-block; padding: 2px 6px; line-height: 1.25; }
+.cb.red { border-color: #c0392b; }
+.cb.red.on::after { border-color: #c0392b; }
+.gmbar { background: #b3261e; color: #fff; font: 800 8pt var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 5px 10px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+.hint td { vertical-align: top; padding: 6px 7px; border: 1px solid var(--rule); font-size: 8.6pt; line-height: 1.38; }
+.hint th { padding: 5px 7px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; text-align: left; }
+.hint td:first-child { font-weight: 700; width: 17%; background: var(--faint); }
+.hint td.h3 { background: #fdf1ef; }
 `;
 
 /* ------------------------------------------------------------- primitives */
 const page = (inner, cls = "") => `<section class="page ${cls}">${inner}</section>`;
-const cb = (on) => `<span class="cb ${on ? "on" : ""}"></span>`;
+const cb = (on, red = false) => `<span class="cb ${on ? "on" : ""} ${red ? "red" : ""}"></span>`;
+const ans = (v) => (v === undefined || v === null || v === "" ? "" : `<span class="ans">${v}</span>`);
+const gmbar = (label) => `<div class="gmbar"><span>Game makers only · ${label}</span><span>Do not place at stations</span></div>`;
 
 const emblem = {
   clinic: `<svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#1d3557"/><path d="M13 11c-3 0-5 2.5-5 6 0 4 2 6 3 10 .6 2.4 1 4 2.4 4 1.6 0 1.8-3 2.6-5.5.4-1.3 1-2 2-2s1.6.7 2 2c.8 2.5 1 5.5 2.6 5.5 1.4 0 1.8-1.6 2.4-4 1-4 3-6 3-10 0-3.5-2-6-5-6-2.4 0-3.4 1.4-5 1.4S15.4 11 13 11z" fill="#fff"/></svg>`,
@@ -238,20 +249,21 @@ function physicianNote() {
     <div class="sig" style="margin-top:22px"><div><span class="hand" style="font-size:12pt">Elena Ward, MD</span><small>Electronically signed 10/18/2026 16:20</small></div></div>`);
 }
 
-function riskForm() {
-  const f = (label, h = 24) => `<div class="grow"><div style="font-size:8.4pt;font-weight:600;margin-bottom:3px">${label}</div><div class="write" style="height:${h}px"></div></div>`;
-  return page(`${letterhead("clinic", "Form PER-114<br>Risk Assessment")}${phi}
+function riskForm(A = null) {
+  const f = (label, h = 24, v) => `<div class="grow"><div style="font-size:8.4pt;font-weight:600;margin-bottom:3px">${label}</div><div class="write" style="min-height:${h}px;height:auto">${ans(v)}</div></div>`;
+  const k = !!A;
+  return page(`${k ? gmbar("Answer key · Form PER-114") : ""}${letterhead("clinic", "Form PER-114<br>Risk Assessment")}${phi}
     <div class="doctitle">Periodontal Risk Assessment</div>${ptBanner(["Date", "11/02/2026"])}
     <div style="display:flex;flex-direction:column;gap:10px">
       <div class="sect" style="margin:4px 0 0">Systemic and behavioral risk factors</div>
-      <div class="row">${f("Relevant systemic condition")}${f("Most recent HbA1c")}${f("Cigarettes per day")}</div>
+      <div class="row">${f("Relevant systemic condition", 24, A?.cond)}${f("Most recent HbA1c", 24, A?.a1c)}${f("Cigarettes per day", 24, A?.cigs)}</div>
       <div><div style="font-size:8.4pt;font-weight:600;margin-bottom:4px">Grade modifiers present</div>
-        <div>${cb(0)} HbA1c 7.0% or higher &nbsp;&nbsp;&nbsp; ${cb(0)} 10 or more cigarettes per day &nbsp;&nbsp;&nbsp; ${cb(0)} None</div></div>
+        <div>${cb(k, k)} HbA1c 7.0% or higher &nbsp;&nbsp;&nbsp; ${cb(k, k)} 10 or more cigarettes per day &nbsp;&nbsp;&nbsp; ${cb(0)} None</div></div>
       <div class="sect" style="margin:6px 0 0">Alerts for treatment</div>
-      ${f("Allergies")}
-      ${f("Medications that affect dental treatment")}
+      ${f("Allergies", 24, A?.allergy)}
+      ${f("Medications that affect dental treatment", 24, A?.meds)}
       <div class="sect" style="margin:6px 0 0">Clinical impact</div>
-      ${f("How may these findings affect periodontal disease progression and healing?", 90)}
+      ${f("How may these findings affect periodontal disease progression and healing?", 90, A?.impact)}
     </div>
     <div class="sig" style="margin-top:22px"><div><div class="line"></div><small>Student provider(s)</small></div><div style="flex:.6"><div class="line"></div><small>Faculty</small></div></div>`);
 }
@@ -395,29 +407,32 @@ function classificationRef() {
     <div style="border:1.5px solid var(--ink);padding:6px 10px;margin-top:10px"><b>Diagnostic statement:</b> <span class="mono">[Localized / Generalized] periodontitis, Stage __, Grade __</span></div>`);
 }
 
-function diagnosisWorksheet() {
-  const w = (wd = "0.7in") => `<span class="write" style="display:inline-block;width:${wd};height:19px;vertical-align:-5px"></span>`;
+function diagnosisWorksheet(A = null) {
+  const k = !!A;
+  const w = (wd = "0.7in", v) => `<span class="write" style="display:inline-block;min-width:${wd};height:20px;vertical-align:-6px;text-align:center">${ans(v)}</span>`;
+  const c = (on) => cb(k && on, k);
   const row = (inner) => `<div style="margin:6px 0">${inner}</div>`;
-  return page(`${letterhead("clinic", "Form PER-125<br>Diagnosis Worksheet")}${phi}
+  const site = (h) => { const d = teeth[h.tooth][h.s]; return cal(d.pd[h.i], d.gm[h.i]); };
+  return page(`${k ? gmbar("Answer key · Form PER-125") : ""}${letterhead("clinic", "Form PER-125<br>Diagnosis Worksheet")}${phi}
     <div class="doctitle">Periodontal Diagnosis Worksheet</div>${ptBanner(["Date", "11/02/2026"])}
     <div class="sect">1 · Supplemental measurements (Form PER-121)</div>
-    ${row(`Measurement A CAL ${w()} mm &nbsp;&nbsp;&nbsp;&nbsp; Measurement B CAL ${w()} mm`)}
+    ${row(`Measurement A CAL ${w("0.7in", k && cal(calCards[0].pd, calCards[0].gm))} mm &nbsp;&nbsp;&nbsp;&nbsp; Measurement B CAL ${w("0.7in", k && cal(calCards[1].pd, calCards[1].gm))} mm`)}
     <div class="sect">2 · Periodontal chart (Form PER-120)</div>
-    <table class="grid"><tr>${highlighted.map((h) => `<th style="text-align:center">${h.label}</th>`).join("")}</tr><tr>${highlighted.map(() => `<td style="text-align:center;padding:6px">CAL ${w("0.45in")}</td>`).join("")}</tr></table>
-    ${row(`Worst interdental CAL ${w()} mm at tooth ${w("0.6in")} &nbsp;&nbsp; Teeth lost due to periodontitis ${w("0.5in")}`)}
-    ${row(`Teeth with interdental CAL ≥3 mm: <b>${stats.affected} of ${stats.present}</b> present = ${w("0.55in")} % &nbsp;→&nbsp; ${cb(0)}Localized &nbsp;${cb(0)}Generalized`)}
+    <table class="grid"><tr>${highlighted.map((h) => `<th style="text-align:center">${h.label}</th>`).join("")}</tr><tr>${highlighted.map((h) => `<td style="text-align:center;padding:6px">CAL ${w("0.45in", k && site(h))}</td>`).join("")}</tr></table>
+    ${row(`Worst interdental CAL ${w("0.7in", k && stats.worst)} mm at tooth ${w("0.6in", k && "#3 MB")} &nbsp;&nbsp; Teeth lost due to periodontitis ${w("0.5in", k && "1 (#14)")}`)}
+    ${row(`Teeth with interdental CAL ≥3 mm: <b>${stats.affected} of ${stats.present}</b> present = ${w("0.55in", k && stats.pct)} % &nbsp;→&nbsp; ${c(0)}Localized &nbsp;${c(1)}Generalized`)}
     <div class="sect">3 · Radiographic findings</div>
-    ${row(`Worst bone loss ${w("0.55in")} % at ${w("0.9in")} &nbsp;&nbsp; Reaches ${cb(0)}coronal ⅓ ${cb(0)}middle ⅓ ${cb(0)}apical ⅓`)}
-    ${row(`Complexity factors: ${cb(0)}PD ≥6 mm &nbsp;${cb(0)}Vertical bone loss ≥3 mm &nbsp;${cb(0)}Class II/III furcation &nbsp;${cb(0)}None`)}
+    ${row(`Worst bone loss ${w("0.55in", k && radiograph.worstPct)} % at ${w("0.9in", k && "#3 mesial")} &nbsp;&nbsp; Reaches ${c(0)}coronal ⅓ ${c(1)}middle ⅓ ${c(0)}apical ⅓`)}
+    ${row(`Complexity factors: ${c(1)}PD ≥6 mm &nbsp;${c(1)}Vertical bone loss ≥3 mm &nbsp;${c(1)}Class II/III furcation &nbsp;${c(0)}None`)}
     <div class="sect">4 · Stage and grade</div>
-    ${row(`<b>Stage</b> &nbsp;${cb(0)} I &nbsp;${cb(0)} II &nbsp;${cb(0)} III &nbsp;${cb(0)} IV`)}
-    ${row(`Bone loss ÷ age: ${w("0.5in")} % ÷ ${w("0.5in")} yr = ${w("0.6in")} &nbsp;&nbsp; Modifiers (Form PER-114): HbA1c ${w("0.55in")} · cigarettes/day ${w("0.5in")}`)}
-    ${row(`<b>Grade</b> &nbsp;${cb(0)} A &nbsp;${cb(0)} B &nbsp;${cb(0)} C`)}
+    ${row(`<b>Stage</b> &nbsp;${c(0)} I &nbsp;${c(0)} II &nbsp;${c(1)} III &nbsp;${c(0)} IV`)}
+    ${row(`Bone loss ÷ age: ${w("0.5in", k && radiograph.worstPct)} % ÷ ${w("0.5in", k && P.age)} yr = ${w("0.6in", k && "0.94")} &nbsp;&nbsp; Modifiers (Form PER-114): HbA1c ${w("0.55in", k && "8.2%")} · cigarettes/day ${w("0.5in", k && "12")}`)}
+    ${row(`<b>Grade</b> &nbsp;${c(0)} A &nbsp;${c(0)} B &nbsp;${c(1)} C`)}
     <div class="sect">5 · Diagnosis</div>
-    <div class="write" style="height:28px"></div>
+    <div class="write" style="height:28px">${ans(k && "Generalized periodontitis, Stage III, Grade C")}</div>
     <div style="border:1.5px solid var(--ink);margin-top:14px;padding:8px 12px;display:flex;align-items:center;gap:16px">
       <div class="grow"><b>Case code</b><div class="muted" style="font-size:8pt">Measurement A CAL · Measurement B CAL · Stage · Grade (A = 1, B = 2, C = 3)</div></div>
-      ${[0, 1, 2, 3].map(() => `<div class="write" style="width:0.5in;height:0.55in"></div>`).join("")}</div>`);
+      ${lockStation4().split("").map((d) => `<div class="write" style="width:0.5in;height:0.55in;display:grid;place-items:center">${k ? `<span class="ans" style="font-size:22pt">${d}</span>` : ""}</div>`).join("")}</div>`);
 }
 
 /* ------------------------------------------------------------- Station 6 */
@@ -429,9 +444,9 @@ const icons = {
   calendar: `<svg viewBox="0 0 120 80" width="1.5in"><rect x="28" y="14" width="64" height="56" rx="5" fill="none" stroke="#1d3557" stroke-width="4"/><line x1="28" y1="28" x2="92" y2="28" stroke="#1d3557" stroke-width="4"/>${[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${36 + c * 13}" y="${35 + r * 11}" width="7" height="6" fill="#9fb3c8"/>`).join("")).join("")}<path d="M40 8 v 12 M 80 8 v 12" stroke="#1d3557" stroke-width="4" stroke-linecap="round"/></svg>`,
 };
 
-function caseSummary() {
-  const f = (l, h = 24) => `<tr><td>${l}</td><td><div class="write" style="height:${h}px"></div></td></tr>`;
-  return page(`${letterhead("clinic", "Form PER-130<br>Treatment Planning")}${phi}
+function caseSummary(A = null) {
+  const f = (l, h = 24, v) => `<tr><td>${l}</td><td><div class="write" style="min-height:${h}px;height:auto">${ans(v)}</div></td></tr>`;
+  return page(`${A ? gmbar("Answer key · Form PER-130") : ""}${letterhead("clinic", "Form PER-130<br>Treatment Planning")}${phi}
     <div class="doctitle">Case Summary for Treatment Planning</div>${ptBanner(["Case conference", "11/09/2026"])}
     <div class="sect">History</div>
     <table class="kv"><tr><td>Chief complaint</td><td>${P.chief}</td></tr>
@@ -444,7 +459,7 @@ function caseSummary() {
     <table class="kv"><tr><td>Clinical</td><td>Generalized bleeding on probing; probing depths to 6 mm; Class II furcations #3 and #30; mobility #3, #15, #30, #31</td></tr>
       <tr><td>Radiographic</td><td>Bone loss into the middle third (worst #3 mesial); angular defect #19 distal; furcation radiolucency #30</td></tr></table>
     <div class="sect">To be completed by the treatment team</div>
-    <table class="kv">${f("Most recent HbA1c")}${f("Cigarettes per day")}${f("Periodontal diagnosis", 28)}${f("Confirm before each appointment", 44)}</table>
+    <table class="kv">${f("Most recent HbA1c", 24, A?.a1c)}${f("Cigarettes per day", 24, A?.cigs)}${f("Periodontal diagnosis", 28, A?.dx)}${f("Confirm before each appointment", 44, A?.confirm)}</table>
     <div class="sig" style="margin-top:20px"><div><div class="line"></div><small>Student provider(s)</small></div><div style="flex:.6"><div class="line"></div><small>Faculty</small></div></div>`);
 }
 
@@ -482,6 +497,18 @@ function boardLetter() {
     + page(`<div style="display:flex;flex-direction:column;gap:0.16in;padding-top:0.3in">
       <div class="row" style="justify-content:center;gap:0.2in;align-items:center">${slot(4)}${arrow}${slot(5)}</div>${considerations(false)}</div>`, "land");
 }
+function boardKey() {
+  const cell = (c) => `<div class="slot" style="border-style:solid;border-color:#c0392b;padding:10px;text-align:center"><div class="ph">Phase ${c.phase}</div><span class="ans">${c.title}</span><span class="ans" style="font-size:20pt">${c.letter}</span></div>`;
+  const col = (l, v) => `<div class="grow"><div style="font-weight:700;margin-bottom:4px;font-size:9pt">${l}</div><span class="ans" style="font-size:9.5pt">${v}</span></div>`;
+  return page(`${gmbar("Answer key · Treatment planning board")}
+    <div style="border:1.5px solid var(--ink);padding:6px 10px;display:flex;gap:20px;font-size:10pt"><b>Diagnosis</b>${ans("Generalized periodontitis, Stage III, Grade C")}<span style="margin-left:auto">HbA1c ${ans("8.2")} % · ${ans("12")} cigarettes/day</span></div>
+    <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin:0.15in 0;transform:scale(.78);transform-origin:top center;height:2.9in">${treatmentCardsData.map(cell).join(arrow)}</div>
+    <div style="border:1.5px solid var(--ink);padding:8px 12px"><div style="font-weight:700;font-size:10pt">Medical considerations: diabetes and tobacco use</div><div class="row" style="gap:22px;margin-top:6px">
+      ${col("Before and during therapy", "Smoking cessation counseling; coordinate glycemic control with Dr. Ward (HbA1c goal &lt;7%); confirm patient ate and took meds (glipizide → hypoglycemia); penicillin allergy if antimicrobials considered.")}
+      ${col("Expected healing and response", "Poorer, slower response to initial therapy; expect residual pockets; smoking masks bleeding on probing.")}
+      ${col("Maintenance and follow-up", "Grade C → shorter, individualized maintenance interval; reassess risk factors every visit; lifelong supportive care.")}</div></div>
+    <p style="margin-top:8px;font-size:9pt">Card backs in order spell <b class="mono">SMILE</b>. Accept an earlier referral if the team justifies it.</p>`, "land");
+}
 function certificate() {
   return page(`<div style="height:7.35in;border:5px double #1d3557;padding:0.5in;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px">
     ${emblem.clinic}<div style="font:600 10pt var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#1d3557">Tanner College of Dental Medicine · Department of Periodontics</div>
@@ -498,7 +525,7 @@ function gmKey() {
   const hl = highlighted.map((h) => { const d = teeth[h.tooth][h.s]; return `<tr><td>${h.label}</td><td class="mono">${d.pd[h.i]}</td><td class="mono">${d.gm[h.i] > 0 ? "+" : ""}${d.gm[h.i]}</td><td class="mono"><b>${cal(d.pd[h.i], d.gm[h.i])}</b></td></tr>`; }).join("");
   const [ca, cbv] = calCards.map((c) => cal(c.pd, c.gm));
   const why = ["Control risk factors and build home care first: oral hygiene, smoking cessation, coordinate the HbA1c goal (below 7%) with the physician.", "Remove plaque and calculus, including subgingival instrumentation.", "Reassess PD, bleeding, plaque and tissue response after healing.", "Residual deep sites, the #19 vertical defect and Class II furcations may need further therapy, surgery or referral.", "Individualized interval and lifelong monitoring; a treated periodontitis patient remains a periodontitis patient."];
-  return page(`<div style="border-bottom:2.5px solid var(--ink);padding-bottom:6px"><div style="font:700 7.6pt var(--sans);letter-spacing:.12em;color:var(--red)">GAME MASTER ONLY · DO NOT LEAVE AT THE STATION</div><h1 style="font-size:20pt">Answer Key · Stations 3, 4 and 6</h1></div>
+  return page(`<div style="border-bottom:2.5px solid var(--ink);padding-bottom:6px">${gmbar("Answer key")}<h1 style="font-size:20pt">Answer Key · Stations 3, 4 and 6</h1></div>
     <div class="sect">Station 3 · Patient Medical Mystery &nbsp;(documents 3A–3E)</div>
     <table class="grid"><tr><th>Form PER-114 field</th><th>Expected answer</th><th>Source</th></tr>
       <tr><td>Systemic condition</td><td><b>Type 2 diabetes</b>, poorly controlled</td><td>3A, 3B, 3D</td></tr>
@@ -541,6 +568,65 @@ function gmKey() {
       <tr><td><b>6</b></td><td>6A summary, 6B cards shuffled, 6C board, 6D certificate in the final box</td><td>Shuffle cards; new 6A; relock</td></tr></table>`);
 }
 
+/* ------------------------------------------------------- Game makers: answers and hints */
+const ANS3 = {
+  cond: "Type 2 diabetes (poorly controlled)", a1c: "8.2%", cigs: "12",
+  allergy: "Penicillin (hives)", meds: "Glipizide: hypoglycemia risk if a meal is skipped. Metformin ER, lisinopril, atorvastatin, OTC ibuprofen.",
+  impact: "Both are Grade C modifiers: higher risk of rapid progression. Poorer, slower healing after therapy. Hyperglycemia and periodontal inflammation worsen each other. Smoking reduces bleeding on probing, so inflammation can look milder than it is.",
+};
+const ANS6 = { a1c: "8.2%", cigs: "12", dx: "Generalized periodontitis, Stage III, Grade C", confirm: "1) Patient has eaten and taken diabetes meds (glipizide → hypoglycemia risk); check glucose if unsure. 2) Penicillin allergy." };
+
+function hintsDoc() {
+  const table = (rows) => `<table class="hint"><tr><th>Where the team is stuck</th><th>Hint 1 · nudge</th><th>Hint 2 · direction</th><th>Hint 3 · nearly the answer</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="h3">${r[3]}</td></tr>`).join("")}</table>`;
+  const S3 = [
+    ["Which systemic condition matters", "Look at what the patient takes, and why.", "Two of the four prescriptions on the pharmacy profile treat the same condition.", "Metformin and glipizide treat type 2 diabetes. The lab report confirms it is not controlled."],
+    ["Finding the HbA1c", "One document holds the results of a blood draw.", "Open the laboratory report and read its first section.", "8.2%, flagged H. The physician's note repeats it."],
+    ["Finding cigarettes per day", "The patient's own form says he smokes, but not how much. Who else asked?", "Read the Social history section of the physician's progress note.", "About 12 cigarettes a day for about 25 years."],
+    ["Grade modifiers", "Each risk factor has a cutoff that changes the grade.", "The Grade C cutoffs are HbA1c 7.0% or higher and 10 or more cigarettes a day.", "Both boxes should be checked."],
+    ["Allergies and medications", "Two documents list the patient's allergies.", "Read the pharmacist's counseling note about the newest prescription.", "Penicillin allergy. Glipizide can cause low blood sugar if the patient skips a meal."],
+    ["Chasing distractors (lipids, ibuprofen, alcohol)", "Is this a recognized grade modifier for periodontitis?", "The 2017 classification names only two grade modifiers.", "Only smoking and diabetes. The lipid values do not change the grade."],
+  ];
+  const S4 = [
+    ["Measurement cards A and B", "Is the gingival margin above or below the CEJ?", "A negative margin is recession. CAL = PD − GM, so subtracting a negative adds.", "A: 5 − (−2) = 7 mm. B: 6 − (+2) = 4 mm."],
+    ["Finding chart sites (e.g. #3 MB)", "Use the site row (D · B · M) printed above or below each tooth.", "Teeth on the patient's right read D-B-M left to right; teeth on the left read M-B-D.", "#3 MB is the third box under tooth 3 in the buccal rows: PD 5, GM −2."],
+    ["Shaded-site CAL values", "Same formula as the cards for every site.", "Watch the sign of each gingival margin.", "#3 MB 7 · #8 MF 3 · #15 DL 6 · #19 DL 4 · #27 F 4 · #30 DB 5."],
+    ["Worst interdental CAL", "Look at interdental sites (D and M) where PD is high and the margin is negative.", "Red 6s next to a −1 give 7.", "7 mm (#3 MB; also #3 DB, #13 DB, #15 MB, #31 DB)."],
+    ["Teeth lost to periodontitis", "Not every missing tooth was lost to gum disease.", "Read why each missing tooth was removed (chart header).", "One tooth, #14. The third molars were removed for impaction."],
+    ["Extent", "The tally is printed on the worksheet.", "Divide 17 by 27 and compare with the 30% cutoff.", "63%, so generalized."],
+    ["Radiographs", "The radiologist already interpreted the films.", "Read the Interpretation table under the images.", "45% at #3 mesial (middle third), vertical defect of 3 mm or more on #19 distal, furcation involvement on #30."],
+    ["Stage", "Start with the worst CAL: which stages allow 5 mm or more?", "Stages III and IV both do. What separates them is the number of teeth lost and functional problems.", "Stage III: one tooth lost, no rehabilitation needs. The complexity factors are present."],
+    ["Grade", "Calculate bone loss ÷ age first.", "45 ÷ 48 = 0.94, which alone is Grade B. Now apply the Station 3 modifiers.", "HbA1c 8.2% and 12 cigarettes a day raise it to Grade C."],
+    ["Lock code", "The code box lists the four parts in order.", "Convert the grade letter to a number: A = 1, B = 2, C = 3.", `${lockStation4()}`],
+  ];
+  const S6 = [
+    ["Where to start", "What must the patient change before therapy can work?", "Risk factors and home care come before instrumentation.", "Phase 1 is Patient Education and Risk-Factor Modification."],
+    ["Middle phases", "You can't judge results until healing has happened.", "Reevaluation always follows initial therapy.", "Phase 2 Initial Therapy, Phase 3 Reevaluation, Phase 4 Additional Treatment if Indicated."],
+    ["Where to end", "Periodontitis is never 'finished.'", "A treated periodontitis patient stays a periodontitis patient.", "Phase 5 is Supportive Periodontal Maintenance."],
+    ["Explaining diabetes and smoking", "Think about appointment day, healing, and long-term follow-up.", "One medication affects the appointment itself; both risk factors affect healing.", "Glipizide hypoglycemia risk; penicillin allergy; poorer healing; shorter maintenance interval for Grade C."],
+    ["Case summary checklist", "What could go wrong in the chair for this patient?", "Look at the pharmacist's note and the allergy line.", "Confirm meal and medication status (glucose), and the penicillin allergy."],
+    ["Final lock", "Flip the cards over once they are in order.", "Read the letters left to right.", "SMILE."],
+  ];
+  const log = `<table class="grid" style="font-size:9pt"><tr><th>Team / set</th><th>Station 3 hints</th><th>Station 4 hints</th><th>Station 6 hints</th><th>Total</th><th>Escape time</th><th>Notes</th></tr>
+    ${["A", "B", "C", "", ""].map((t) => `<tr style="height:34px"><td>${t}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</table>`;
+  return page(`${gmbar("Hints")}<h1 style="font-size:20pt">Hint Guide · Stations 3, 4 and 6</h1>
+      <div class="sect">How to give hints</div>
+      <ul style="margin:0;padding-left:18px;line-height:1.6">
+        <li>Offer a hint when a team asks, or when it has been stuck on the same step for about <b>3 minutes</b>.</li>
+        <li>Give hints <b>in order</b>: Hint 1 first, then Hint 2, then Hint 3. Read the hint aloud; don't hand over this sheet.</li>
+        <li>Hint 3 nearly gives the answer. Before giving it, ask the team to explain their reasoning so the review still happens.</li>
+        <li>Suggested rule: each hint adds 1 minute to the team's time. Record every hint in the log below for the research data.</li>
+        <li>Answers, lock codes and completed forms are in the separate <b>Game Makers Answer Key</b>.</li>
+      </ul>
+      <div class="sect">Lock codes at a glance</div>
+      <table class="grid" style="width:60%"><tr><td>Station 3 → 4 (optional)</td><td class="mono"><b>8212</b></td></tr><tr><td>Station 4 → 5</td><td class="mono"><b>${lockStation4()}</b></td></tr><tr><td>Station 6 final box</td><td class="mono"><b>SMILE</b></td></tr></table>
+      <div class="sect">Hint log</div>${log}`)
+    + page(`${gmbar("Hints · Station 3")}<h2 style="margin-bottom:8px">Station 3 · Patient Medical Mystery</h2>${table(S3)}
+      <p class="muted" style="margin-top:8px;font-size:8.4pt">Documents: 3A Medical History · 3B Medication Profile · 3C Laboratory Report · 3D Physician Progress Note · 3E Risk Assessment Form (students complete).</p>`)
+    + page(`${gmbar("Hints · Station 4")}<h2 style="margin-bottom:8px">Station 4 · Crack the Perio Code</h2>${table(S4)}`)
+    + page(`${gmbar("Hints · Station 6")}<h2 style="margin-bottom:8px">Station 6 · The Final Treatment Plan</h2>${table(S6)}
+      <p class="muted" style="margin-top:8px;font-size:8.4pt">Accept a reasonable earlier referral if the team justifies it with case complexity.</p>`);
+}
+
 /* ---------------------------------------------------------------- build */
 const docs = [
   ["3A_Medical_History", "Form PER-101", medHistory],
@@ -581,8 +667,11 @@ for (const [name, foot, fn] of docs) {
 }
 await pdf(path.join(PRINT, "6C_Treatment_Board_11x17_alternative.pdf"), boardTabloid(), "");
 execFileSync("pdfunite", [...files, path.join(OUT, "Perio_Panic_Stations_3-4-6_Print_Packet.pdf")]);
-await pdf(path.join(OUT, "Game_Master_Answer_Key.pdf"), gmKey(), "Game master answer key");
+const GM = path.join(OUT, "game-makers-only");
+fs.mkdirSync(GM, { recursive: true });
+await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), gmKey() + riskForm(ANS3) + diagnosisWorksheet(true) + caseSummary(ANS6) + boardKey(), "Game makers only · Answer key");
+await pdf(path.join(GM, "Game_Makers_Hint_Guide.pdf"), hintsDoc(), "Game makers only · Hint guide");
 await browser.close();
 const pages = (f) => execFileSync("pdfinfo", [f]).toString().match(/Pages:\s+(\d+)/)[1];
 for (const f of fs.readdirSync(PRINT)) console.log(f, pages(path.join(PRINT, f)));
-console.log("packet", pages(path.join(OUT, "Perio_Panic_Stations_3-4-6_Print_Packet.pdf")), "key", pages(path.join(OUT, "Game_Master_Answer_Key.pdf")), stats);
+console.log("packet", pages(path.join(OUT, "Perio_Panic_Stations_3-4-6_Print_Packet.pdf")), "key", pages(path.join(GM, "Game_Makers_Answer_Key.pdf")), "hints", pages(path.join(GM, "Game_Makers_Hint_Guide.pdf")), stats);
