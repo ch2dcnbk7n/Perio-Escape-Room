@@ -67,8 +67,8 @@ export const highlighted = [
 
 // The two clinical measurement cards that feed the lock.
 export const calCards = [
-  { id: "A", label: "Tooth #3, mesiobuccal", pd: 5, gm: -2, note: "Gingival margin 2 mm apical to the CEJ (recession)" },
-  { id: "B", label: "Tooth #19, distolingual", pd: 6, gm: 2, note: "Gingival margin 2 mm coronal to the CEJ (enlarged tissue)" },
+  { id: "A", tooth: 3, site: "Mesiobuccal", label: "Tooth #3, mesiobuccal", pd: 5, gm: -2, note: "Gingival margin 2 mm apical to the CEJ (recession)" },
+  { id: "B", tooth: 19, site: "Distolingual", label: "Tooth #19, distolingual", pd: 6, gm: 2, note: "Gingival margin 2 mm coronal to the CEJ (gingival enlargement)" },
 ];
 
 export const cal = (pd, gm) => pd - gm;
