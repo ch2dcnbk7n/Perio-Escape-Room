@@ -119,7 +119,7 @@ th, td { text-align: left; vertical-align: top; }
 /* ------------------------------------------------------------- primitives */
 const page = (inner, cls = "") => `<section class="page ${cls}">${inner}</section>`;
 const cb = (on, red = false) => `<span class="cb ${on ? "on" : ""} ${red ? "red" : ""}"></span>`;
-const ans = (v) => (v === undefined || v === null || v === "" ? "" : `<span class="ans">${v}</span>`);
+const ans = (v) => (v === undefined || v === null || v === "" || v === false ? "" : `<span class="ans">${v}</span>`);
 const gmbar = (label) => `<div class="gmbar"><span>Game makers only · ${label}</span><span>Do not place at stations</span></div>`;
 
 const emblem = {
@@ -443,7 +443,8 @@ function diagnosisWorksheet(A = null) {
     ${row(`Complexity factors: ${c(1)}PD ≥6 mm &nbsp;${c(1)}Vertical bone loss ≥3 mm &nbsp;${c(1)}Class II/III furcation &nbsp;${c(0)}None`)}
     <div class="sect">4 · Stage and grade</div>
     ${row(`<b>Stage</b> &nbsp;${c(0)} I &nbsp;${c(0)} II &nbsp;${c(1)} III &nbsp;${c(0)} IV`)}
-    ${row(`Bone loss ÷ age: ${w("0.5in", k && radiograph.worstPct)} % ÷ ${w("0.5in", k && P.age)} yr = ${w("0.6in", k && "0.94")} &nbsp;&nbsp; Modifiers (Form PER-114): HbA1c ${w("0.55in", k && "8.2%")} · cigarettes/day ${w("0.5in", k && "12")}`)}
+    ${row(`Bone loss ÷ age: ${w("0.5in", k && radiograph.worstPct)} % ÷ ${w("0.5in", k && P.age)} yr = ${w("0.6in", k && "0.94")}`)}
+    ${row(`Grade modifiers (Form PER-114): HbA1c ${w("0.55in", k && "8.2%")} · cigarettes/day ${w("0.5in", k && "12")}`)}
     ${row(`<b>Grade</b> &nbsp;${c(0)} A &nbsp;${c(0)} B &nbsp;${c(1)} C`)}
     <div class="sect">5 · Diagnosis</div>
     <div class="write" style="height:28px">${ans(k && "Generalized periodontitis, Stage III, Grade C")}</div>
@@ -498,14 +499,9 @@ function boardHead(big) {
 }
 const slot = (n) => `<div class="slot"><div class="ph">Phase ${n}</div><small>Place card</small></div>`;
 const arrow = `<div class="arrow">→</div>`;
-function considerations(big) {
-  const col = (l) => `<div class="grow"><div style="font-weight:700;margin-bottom:4px;font-size:9.5pt">${l}</div>${'<div class="line" style="height:26px"></div>'.repeat(5)}</div>`;
-  return `<div style="border:1.5px solid var(--ink);padding:8px 12px"><div style="font-weight:700;font-size:${big ? 11.5 : 10}pt">Medical considerations: diabetes and tobacco use</div><div class="row" style="gap:22px;margin-top:6px">${col("Before and during therapy")}${col("Expected healing and response")}${col("Maintenance and follow-up")}</div></div>`;
-}
 function boardLetter() {
   return page(`<div style="display:flex;flex-direction:column;gap:0.14in">${boardHead(false)}
-      <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin-top:0.04in">${[1, 2, 3, 4, 5].map(slot).join(arrow)}</div>
-      ${considerations(false)}</div>`, "land");
+      <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin-top:0.3in">${[1, 2, 3, 4, 5].map(slot).join(arrow)}</div></div>`, "land");
 }
 function boardKey() {
   const cell = (c) => `<div class="slot" style="border-style:solid;border-color:#c0392b;padding:8px;text-align:center"><div class="ph">Phase ${c.phase}</div><span class="ans" style="font-size:9.5pt">${c.title}</span><span class="ans" style="font-size:18pt">${c.letter}</span></div>`;
@@ -513,7 +509,7 @@ function boardKey() {
   return page(`${gmbar("Answer key · Treatment planning board")}
     <div style="border:1.5px solid var(--ink);padding:6px 10px;display:flex;gap:20px;font-size:10pt"><b>Diagnosis</b>${ans("Generalized periodontitis, Stage III, Grade C")}<span style="margin-left:auto">HbA1c ${ans("8.2")} % · ${ans("12")} cigarettes/day</span></div>
     <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin:0.15in 0">${treatmentCardsData.map(cell).join(arrow)}</div>
-    <div style="border:1.5px solid var(--ink);padding:8px 12px"><div style="font-weight:700;font-size:10pt">Medical considerations: diabetes and tobacco use</div><div class="row" style="gap:22px;margin-top:6px">
+    <div style="border:1.5px solid var(--ink);padding:8px 12px"><div style="font-weight:700;font-size:10pt">If the team explains how diabetes and smoking affect the plan (spoken, not on the board), listen for:</div><div class="row" style="gap:22px;margin-top:6px">
       ${col("Before and during therapy", "Smoking cessation counseling; coordinate glycemic control with Dr. Ward (HbA1c goal &lt;7%); confirm patient ate and took meds (glipizide → hypoglycemia); penicillin allergy if antimicrobials considered.")}
       ${col("Expected healing and response", "Poorer, slower response to initial therapy; expect residual pockets; smoking masks bleeding on probing.")}
       ${col("Maintenance and follow-up", "Grade C → shorter, individualized maintenance interval; reassess risk factors every visit; lifelong supportive care.")}</div></div>
