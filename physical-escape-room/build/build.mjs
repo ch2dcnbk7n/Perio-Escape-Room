@@ -459,6 +459,8 @@ function caseSummary(A = null) {
     <table class="kv"><tr><td>Clinical</td><td>Generalized bleeding on probing; probing depths to 6 mm; interdental CAL to 7 mm; Class II furcations #3 and #30; mobility (degree 1) #3, #15, #30, #31</td></tr>
       <tr><td>Occlusion / function</td><td>27 teeth present; stable occlusion; no drifting, flaring, bite collapse or chewing difficulty</td></tr>
       <tr><td>Radiographic</td><td>Bone loss into the middle third (worst #3 mesial); angular defect #19 distal; furcation radiolucency #30</td></tr></table>
+    <div class="sect">To be completed by the treatment team</div>
+    <table class="kv">${f("Most recent HbA1c <span class='muted'>(from Station 3)</span>", 40, A?.a1c)}${f("Cigarettes per day <span class='muted'>(from Station 3)</span>", 40, A?.cigs)}${f("Periodontal diagnosis <span class='muted'>(from Station 4)</span>", 50, A?.dx)}</table>
     <div class="sig" style="margin-top:20px"><div><div class="line"></div><small>Student provider(s)</small></div><div style="flex:.6"><div class="line"></div><small>Faculty</small></div></div>`);
 }
 
@@ -687,6 +689,7 @@ function quickKey() {
   ${block("Station 6 · The Final Treatment Plan", "SMILE", [
     r("Card order", treatmentCardsData.map((c) => `${c.phase} ${c.title.replace(" and Risk-Factor Modification", "")} (<b>${c.letter}</b>)`).join("<br>")),
     r("Listen for", "Before: smoking cessation, glucose control with physician, patient has eaten (glipizide), penicillin allergy · After: slower healing · Maintenance: shorter recall interval (Grade C)"),
+    r("Case summary boxes", "HbA1c 8.2% · 12 cigarettes/day · Generalized periodontitis, Stage III, Grade C"),
     r("Additional treatment", "When reevaluation shows residual deep pockets or bleeding: #19 vertical defect and Class II furcations may need surgery or referral"),
   ])}`);
 }
