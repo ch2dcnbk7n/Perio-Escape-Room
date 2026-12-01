@@ -16,7 +16,7 @@ Print-ready documents for the physical escape room *Perio Panic: The Race to Sav
 | 3D | Physician Progress Note | 1 | The only place 12 cigarettes/day appears |
 | 3E | Periodontal Risk Assessment (Form PER-114) | 1 | Blank form students fill in; travels to Station 4 |
 | 4A | Periodontal Chart (Form PER-120) | 1 | Landscape |
-| 4B | Radiographic Examination | 1 | Schematic films plus a radiologist's interpretation |
+| 4B | Radiographic Examination | 1 | Real radiographs from Wikimedia Commons (CC BY-SA) plus a radiologist's interpretation |
 | 4C | Supplemental Clinical Measurements (Form PER-121) | 1 | Measurements A and B feed the lock |
 | 4D | Staging and Grading Reference | 1 | Matches the DEN 624 lecture slides |
 | 4E | Periodontal Diagnosis Worksheet (Form PER-125) | 1 | Blank form students fill in |
@@ -44,3 +44,11 @@ CHROME_PATH=/path/to/chrome npm run build
 ```
 
 Requires a local Chrome or Chromium and `pdfunite` (poppler-utils).
+
+## Radiograph credits
+
+The films in `build/assets/` come from Wikimedia Commons. They were cropped and converted to grayscale, and are shared under the same licenses. Tooth numbers were assigned to fit the case.
+
+- R1: Geaninamiu, "Parodontită.jpg", CC BY-SA 4.0. Generalized horizontal bone loss, maxilla.
+- R2: Shaimaa Abdellatif, "Bone loss in periapical xray.jpg", CC BY-SA 4.0. Advanced bone loss with angular defects in a heavy smoker.
+- R3: DRosenbach, "-18 furcation.jpg", CC BY-SA 3.0. Furcation bone loss on a mandibular molar with a gutta-percha tracing point.

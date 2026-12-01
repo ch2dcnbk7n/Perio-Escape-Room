@@ -347,55 +347,30 @@ function measurements() {
     <div class="sig" style="margin-top:20px"><div><span class="hand">K. Morales, D3</span><small>Recorded by</small></div><div><span class="hand">L. Chen, DDS, MS</span><small>Verified by</small></div></div>`);
 }
 
-function xray(kind) {
-  const W = 640, Hh = 300, root = 150, cejY = 110;
-  const molar = (x, opts = {}) => {
-    const w = 118, furcY = cejY + 42;
-    return `<path d="M${x} ${cejY} C ${x - 4} 70, ${x + 4} 34, ${x + 20} 30 L ${x + w - 20} 30 C ${x + w - 4} 34, ${x + w + 4} 70, ${x + w} ${cejY} Z" fill="#e9eef0"/>
-      <path d="M${x + 4} ${cejY} L ${x + 14} ${cejY + root} Q ${x + 26} ${cejY + root + 8} ${x + 38} ${cejY + root} L ${x + 50} ${furcY} Q ${x + w / 2} ${furcY - 10} ${x + w - 50} ${furcY} L ${x + w - 38} ${cejY + root} Q ${x + w - 26} ${cejY + root + 8} ${x + w - 14} ${cejY + root} L ${x + w - 4} ${cejY} Z" fill="#d5dde0" opacity=".92"/>
-      <path d="M${x + 36} 62 Q ${x + w / 2} 50 ${x + w - 36} 62 L ${x + w - 36} ${cejY + 12} L ${x + 36} ${cejY + 12} Z" fill="#53656b"/>
-      ${opts.resto ? `<path d="M${x + 14} 30 L ${x + w - 14} 30 L ${x + w - 20} 58 L ${x + 20} 58 Z" fill="#ffffff"/>` : ""}`;
-  };
-  const premolar = (x) => { const w = 76; return `<path d="M${x} ${cejY} C ${x - 3} 70, ${x + 4} 36, ${x + w / 2} 30 C ${x + w - 4} 36, ${x + w + 3} 70, ${x + w} ${cejY} Z" fill="#e9eef0"/>
-      <path d="M${x + 6} ${cejY} L ${x + w / 2 - 6} ${cejY + root} Q ${x + w / 2} ${cejY + root + 8} ${x + w / 2 + 6} ${cejY + root} L ${x + w - 6} ${cejY} Z" fill="#d5dde0" opacity=".92"/>
-      <path d="M${x + w / 2 - 6} 66 L ${x + w / 2 + 6} 66 L ${x + w / 2 + 2} ${cejY + root - 10} L ${x + w / 2 - 2} ${cejY + root - 10} Z" fill="#53656b"/>`; };
-  const bone = (pts) => `<path d="M0 ${pts[0][1]} ${pts.map(([x, y]) => `L ${x} ${y}`).join(" ")} L ${W} ${pts[pts.length - 1][1]} L ${W} ${Hh + 40} L 0 ${Hh + 40} Z" fill="url(#bone)"/><path d="M0 ${pts[0][1]} ${pts.map(([x, y]) => `L ${x} ${y}`).join(" ")} L ${W} ${pts[pts.length - 1][1]}" fill="none" stroke="#a9b8bc" stroke-width="2"/><rect x="0" y="0" width="${W}" height="${Hh + 40}" fill="url(#trab)" opacity=".5"/>`;
-  const defs = `<defs><linearGradient id="bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9197"/><stop offset="1" stop-color="#9aabaf"/></linearGradient><pattern id="trab" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M0 3 L9 4 M4 0 L5 7" stroke="#b9c6c9" stroke-opacity=".35" stroke-width="1"/></pattern><radialGradient id="vig"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>`;
-  const pct = (p) => cejY + p * root;
-  let inner;
-  if (kind === "R1") {
-    const pts = [[0, pct(0.3)], [150, pct(0.3)], [175, pct(0.36)], [250, pct(0.45)], [330, pct(0.42)], [372, pct(0.4)], [430, pct(0.38)], [520, pct(0.36)]];
-    inner = `<g transform="translate(0 ${Hh}) scale(1 -1)">${bone(pts)}${premolar(70)}${molar(262)}${molar(420)}</g>`; // maxillary film: crowns toward the bottom
-  } else if (kind === "R2") {
-    const d = 3 * 11.5, base = pct(0.32);
-    const pts = [[0, pct(0.25)], [140, pct(0.27)], [230, pct(0.3)], [340, base], [372, base + 6], [382, base + d], [390, base + 4], [400, base], [500, pct(0.3)], [600, pct(0.28)]];
-    inner = `${bone(pts)}${premolar(60)}${molar(250)}${molar(410)}`;
-  } else {
-    const pts = [[0, pct(0.3)], [160, pct(0.32)], [300, pct(0.36)], [470, pct(0.3)], [600, pct(0.27)]];
-    inner = `${bone(pts)}${molar(80)}${molar(250, { resto: true })}${premolar(430)}<path d="M300 ${cejY + 40} L 318 ${cejY + 40} L 309 ${cejY + 82} Z" fill="#141c1f" opacity=".85"/>`;
-  }
-  return `<svg viewBox="0 0 ${W} ${Hh}" style="display:block;width:100%;background:#141c1f">${defs}${inner}<rect width="${W}" height="${Hh}" fill="url(#vig)"/><circle cx="${W - 18}" cy="18" r="5" fill="#cfd8db" opacity=".6"/></svg>`;
-}
-
+const asset = (f) => `data:image/jpeg;base64,${fs.readFileSync(new URL(`./assets/${f}`, import.meta.url)).toString("base64")}`;
+const FILMS = {
+  R1: { file: "R1_maxillary_horizontal_bone_loss.jpg", cap: "Maxillary right posterior (#2–#4)", credit: "Geaninamiu, “Parodontită.jpg”, CC BY-SA 4.0" },
+  R2: { file: "R2_mandibular_angular_defect.jpg", cap: "Periapical · mandibular left posterior (#18–#20)", credit: "Shaimaa Abdellatif, “Bone loss in periapical xray.jpg”, CC BY-SA 4.0" },
+  R3: { file: "R3_mandibular_molar_furcation.jpg", cap: "Periapical · mandibular right molars (#30–#31)", credit: "DRosenbach, “-18 furcation.jpg”, CC BY-SA 3.0" },
+};
 function radiographs() {
-  const film = (k, cap) => `<div><div style="background:#0d1214;padding:8px">${xray(k)}</div><div style="font-size:8pt;margin-top:3px"><b>${k}</b> · ${cap}</div></div>`;
+  const film = (k, h) => `<div><div style="background:#0b0f11;padding:6px;display:flex;justify-content:center"><img src="${asset(FILMS[k].file)}" style="height:${h};max-width:100%;display:block"></div><div style="font-size:7.8pt;margin-top:2px"><b>${k}</b> · ${FILMS[k].cap}</div></div>`;
   return page(`${letterhead("clinic", "Oral & Maxillofacial Radiology<br>Acquired 11/02/2026")}${phi}
-    <div class="doctitle">Radiographic Examination</div>${ptBanner(["Exposures", "Selected PAs"])}
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      ${film("R1", "Periapical · maxillary right posterior (#2–#4)")}
-      ${film("R2", "Periapical · mandibular left posterior (#18–#20)")}
-      ${film("R3", "Periapical · mandibular right posterior (#29–#31)")}
-      <div style="border:1px solid var(--rule);padding:8px 10px;font-size:8pt"><b>Technique</b><br>Paralleling technique, size 2 receptor, 70 kVp. Full-mouth series on file. Selected images shown.</div>
+    <div class="doctitle" style="margin-bottom:6px">Radiographic Examination</div>${ptBanner(["Exposures", "Selected images"])}
+    <div style="display:grid;grid-template-columns:2.75in 1fr;gap:10px">
+      ${film("R2", "4.1in")}
+      <div style="display:flex;flex-direction:column;gap:8px">${film("R1", "1.8in")}${film("R3", "1.8in")}</div>
     </div>
     <div class="sect">Interpretation</div>
     <table class="grid">
       <tr><th style="width:12%">Image</th><th>Findings</th></tr>
-      <tr><td>R1</td><td>Generalized crestal bone loss, predominantly horizontal. Most severe at <b>#3 mesial, approximately ${radiograph.worstPct}% of root length</b>, extending into the middle third of the root. Loss of crestal cortication.</td></tr>
-      <tr><td>R2</td><td>Horizontal bone loss in the coronal third with an <b>angular (vertical) defect on #19 distal</b>, approximately 3 mm apical to the adjacent crest. Widened PDL space at the crest.</td></tr>
-      <tr><td>R3</td><td><b>Radiolucency in the furcation of #30</b>, consistent with furcation involvement. Occlusal restoration #30. Horizontal bone loss in the coronal third.</td></tr>
-      <tr><td>Impression</td><td>Radiographic findings consistent with periodontitis. Clinical correlation with the periodontal chart is advised.</td></tr>
+      <tr><td>R1</td><td>Generalized horizontal bone loss of the maxillary teeth with loss of crestal cortication. Most severe at <b>#3 mesial, approximately ${radiograph.worstPct}% of root length</b>, extending into the middle third of the root.</td></tr>
+      <tr><td>R2</td><td>Advanced bone loss with an <b>angular (vertical) defect on #19 distal</b>, 3 mm or more apical to the adjacent crest. Irregular crest and widened PDL space.</td></tr>
+      <tr><td>R3</td><td><b>Radiolucency in the furcation of #30</b>, consistent with furcation involvement. Radiopaque gutta-percha tracing point placed in the adjacent pocket. Existing restorations.</td></tr>
+      <tr><td>Impression</td><td>Radiographic findings consistent with periodontitis with bone loss into the middle third of the root. Clinical correlation with the periodontal chart is advised.</td></tr>
     </table>
-    <div class="sig"><div><span class="hand">M. Patel, DMD, MS</span><small>Interpreting radiologist</small></div><div style="flex:.6"><span class="hand">11/03/2026</span><small>Date</small></div></div>`);
+    <div class="sig" style="margin-top:12px"><div><span class="hand">M. Patel, DMD, MS</span><small>Interpreting radiologist</small></div><div style="flex:.6"><span class="hand">11/03/2026</span><small>Date</small></div></div>
+    <p style="font-size:6pt;color:#8a949b;margin-top:8px">Images via Wikimedia Commons, cropped and converted to grayscale: R1 ${FILMS.R1.credit}; R2 ${FILMS.R2.credit}; R3 ${FILMS.R3.credit}. Adapted images shared under the same licenses.</p>`);
 }
 
 function classificationRef() {
@@ -540,7 +515,7 @@ function gmKey() {
       <tr><td>Worst interdental CAL</td><td><b>${s.worst} mm</b> (#3 MB, #3 DB, #13 DB, #15 MB, #31 DB)</td></tr>
       <tr><td>Teeth lost to periodontitis</td><td>1 (#14); third molars do not count</td></tr>
       <tr><td>Extent</td><td>${s.affected} of ${s.present} = ${s.pct}% → <b>generalized</b></td></tr>
-      <tr><td>Radiographs</td><td>${radiograph.worstPct}% at #3 M (middle third); vertical defect ≈3 mm #19 D; furcation #30</td></tr>
+      <tr><td>Radiographs</td><td>${radiograph.worstPct}% at #3 M (middle third); vertical defect ≥3 mm #19 D; furcation #30</td></tr>
       <tr><td>Stage</td><td><b>III</b>: CAL ≥5 mm, middle third, ≤4 teeth lost, complexity present. Not IV: one tooth lost, no functional problems.</td></tr>
       <tr><td>Grade</td><td>45 ÷ 48 = <b>0.94</b> (Grade B by ratio) → modifiers raise it to <b>Grade C</b></td></tr>
       <tr><td>Diagnosis</td><td><b>Generalized periodontitis, Stage III, Grade C</b></td></tr></table></div>
