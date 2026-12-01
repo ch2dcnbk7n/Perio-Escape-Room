@@ -459,8 +459,6 @@ function caseSummary(A = null) {
     <table class="kv"><tr><td>Clinical</td><td>Generalized bleeding on probing; probing depths to 6 mm; interdental CAL to 7 mm; Class II furcations #3 and #30; mobility (degree 1) #3, #15, #30, #31</td></tr>
       <tr><td>Occlusion / function</td><td>27 teeth present; stable occlusion; no drifting, flaring, bite collapse or chewing difficulty</td></tr>
       <tr><td>Radiographic</td><td>Bone loss into the middle third (worst #3 mesial); angular defect #19 distal; furcation radiolucency #30</td></tr></table>
-    <div class="sect">To be completed by the treatment team</div>
-    <table class="kv">${f("Most recent HbA1c", 38, A?.a1c)}${f("Cigarettes per day", 38, A?.cigs)}${f("Periodontal diagnosis", 48, A?.dx)}${f("Confirm before each appointment", 90, A?.confirm)}</table>
     <div class="sig" style="margin-top:20px"><div><div class="line"></div><small>Student provider(s)</small></div><div style="flex:.6"><div class="line"></div><small>Faculty</small></div></div>`);
 }
 
@@ -548,7 +546,6 @@ function gmKey() {
       <li><b>Before and during therapy:</b> smoking cessation counseling; physician coordination for glycemic control; confirm the patient has eaten and taken medications (glipizide hypoglycemia risk); penicillin allergy if antimicrobials are considered.</li>
       <li><b>Healing and response:</b> both factors are associated with a poorer, slower response to initial therapy; smoking reduces bleeding on probing and can hide inflammation.</li>
       <li><b>Maintenance:</b> Grade C supports a shorter, individualized interval and close monitoring.</li>
-      <li><b>Confirm before each appointment</b> (6A): blood glucose / meal and medication status, and the penicillin allergy.</li>
     </ul>
     <div class="sect">Setup per team</div>
     <table class="grid"><tr><th>Station</th><th>Set out</th><th>Reset</th></tr>
@@ -592,7 +589,6 @@ function hintsDoc() {
     ["Middle phases", "You can't judge a treatment until the tissues have had time to heal.", "Some decisions depend on how well the first round of treatment worked.", "Ask which card can only happen after another card's results are known."],
     ["Where to end", "Is periodontitis ever cured?", "Even after successful treatment, a periodontitis patient needs ongoing care.", "The last phase never really ends."],
     ["Explaining diabetes and smoking", "Think about before, during and after treatment.", "Before: what could go wrong in the chair? After: how will healing differ? Long term: how often should the patient come back?", "Your Station 3 card applies here: both the treatment alerts and the grade."],
-    ["Case summary checklist", "What two things would you check before seating this patient for treatment?", "Look again at the allergy line and the pharmacist's counseling note.", "One check is about a drug the team might give; the other is about a drug the patient takes and whether he has eaten."],
     ["Final lock", "The cards have something printed on the back.", "The order of the cards matters.", "Turn the cards over in phase order and read them left to right."],
   ];
   const log = `<table class="grid" style="font-size:9pt"><tr><th>Team / set</th><th>Station 3 hints</th><th>Station 4 hints</th><th>Station 6 hints</th><th>Total</th><th>Escape time</th><th>Notes</th></tr>
@@ -645,7 +641,6 @@ function pocketHintCard() {
         ${li("Middle", "You can't judge treatment before healing. Which card depends on another's results?")}
         ${li("End", "Periodontitis is managed for life.")}
         ${li("Explain", "Before: chair safety. After: healing. Long term: how often to recall.")}
-        ${li("Checklist", "One drug the team might give; one drug he takes and whether he ate.")}
         ${li("Lock", "Flip the cards in phase order.")}
       </ul></div>
     </div></div>`;
@@ -760,7 +755,7 @@ await pdf(path.join(PRINT, "Optional_Completion_Certificate.pdf"), certificate()
 execFileSync("pdfunite", [...files, path.join(OUT, "Perio_Panic_Stations_3-4-6_Print_Packet.pdf")]);
 const GM = path.join(OUT, "game-makers-only");
 fs.mkdirSync(GM, { recursive: true });
-await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), gmKey() + riskForm(ANS3) + diagnosisWorksheet(true) + caseSummary(ANS6) + boardKey(), "Game makers only · Answer key");
+await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), gmKey() + riskForm(ANS3) + diagnosisWorksheet(true) + boardKey(), "Game makers only · Answer key");
 await pdf(path.join(GM, "Game_Makers_Hint_Guide.pdf"), hintsDoc(), "Game makers only · Hint guide");
 await pdf(path.join(GM, "Game_Makers_Pocket_Hint_Card.pdf"), pocketHintCard(), "");
 await pdf(path.join(GM, "Game_Makers_Answer_Cue_Card.pdf"), pocketCard(), "");
