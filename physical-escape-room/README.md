@@ -4,12 +4,12 @@ Print-ready documents for the physical escape room *Perio Panic: The Race to Sav
 
 ## Files
 
-- `Perio_Panic_Stations_3-4-6_Print_Packet.pdf`: everything students handle, 16 pages. Print one copy per team set.
+- `Perio_Panic_Stations_3-4-6_Print_Packet.pdf`: everything students handle, 13 pages. Print one copy per team set.
 - `game-makers-only/Game_Makers_Answer_Key.pdf` (7 pages): answers, lock codes, the chart with every CAL filled in, completed copies of forms 3E, 4E and 6A and the treatment board (answers in red), and setup notes.
 - `game-makers-only/Game_Makers_Hint_Guide.pdf` (4 pages): three hints for every step at Stations 3, 4 and 6 (the concept, where to look, how to work it out). No hint gives the answer. Includes a hint log for recording each team's hints.
 - `game-makers-only/Game_Makers_Pocket_Hint_Card.pdf` (1 page): the same hints in short form, on two identical half-page cards. Cut along the dashed line.
 - `game-makers-only/Game_Makers_Answer_Cue_Card.pdf` (1 page): short memory cues for the answers themselves, for the game makers only.
-- `print/`: each document as its own PDF, for printing or reprinting single items.
+- `print/`: each document as its own PDF, for printing or reprinting single items. `Optional_Completion_Certificate.pdf` is also here; it is not in the packet.
 
 Keep everything in `game-makers-only/` away from the stations.
 
@@ -26,9 +26,8 @@ Keep everything in `game-makers-only/` away from the stations.
 | 4D | Staging and Grading Reference | 1 | Matches the DEN 624 lecture slides |
 | 4E | Periodontal Diagnosis Worksheet (Form PER-125) | 1 | Blank form students fill in |
 | 6A | Case Summary for Treatment Planning (Form PER-130) | 1 | |
-| 6B | Treatment Cards | 2 | Print **double-sided, flip on long edge**; cut and laminate |
-| 6C | Treatment Planning Board | 2 | Two letter sheets taped side by side, or the 11×17 alternative in `print/` |
-| 6D | Completion Certificate | 1 | Landscape |
+| 6B | Treatment Cards | 1 | Single-sided. Cut out each strip, fold on the red line so the letter is on the back, then glue or laminate |
+| 6C | Treatment Planning Board | 1 | Landscape; the card slots match the card size |
 
 Each document carries a small footer noting it is a simulated record for DEN 624 instruction.
 

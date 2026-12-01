@@ -90,17 +90,21 @@ th, td { text-align: left; vertical-align: top; }
 .chart .t0 { border-left: 2px solid #5e6a72 !important; }
 
 /* Cards and board */
-.cardgrid { display: grid; grid-template-columns: repeat(3, 2.9in); grid-auto-rows: 3.5in; gap: 0.22in 0.3in; justify-content: center; }
-.tcard { width: 2.9in; height: 3.5in; padding: 0.18in; display: flex; flex-direction: column; gap: 8px; border: 1px solid #9aa4ab; }
-.tcard .ic { height: 1.1in; background: var(--faint); display: grid; place-items: center; }
-.tcard h3 { font-size: 12pt; }
-.tcard p { font-size: 9.5pt; color: #2f3b45; }
-.tback { width: 2.9in; height: 3.5in; display: grid; place-items: center; background: var(--navy); color: #fff; border: 1px solid #9aa4ab; }
-.tback .L { font: 800 90pt/1 var(--sans); }
-.slot { width: 2.9in; height: 3.5in; border: 2px dashed #7f8a93; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); }
-.slot .ph { font: 800 22pt var(--sans); color: var(--navy); }
+.strips { display: flex; justify-content: center; gap: 0.2in; margin-top: 0.1in; }
+.strip { display: flex; flex-direction: column; border: 1px dashed #7f8a93; }
+.fold { height: 0; border-top: 1.5px dashed #b3261e; position: relative; }
+.fold span { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); background: #fff; padding: 0 3px; font-size: 5.5pt; color: #b3261e; letter-spacing: .08em; white-space: nowrap; }
+.tcard { width: 1.8in; height: 2.45in; padding: 0.1in; display: flex; flex-direction: column; gap: 5px; }
+.tcard .ic { height: 0.62in; background: var(--faint); display: grid; place-items: center; }
+.tcard .ic svg { width: 0.95in; height: auto; }
+.tcard h3 { font-size: 9.4pt; line-height: 1.15; }
+.tcard p { font-size: 7.6pt; line-height: 1.32; color: #2f3b45; }
+.tback { width: 1.8in; height: 2.45in; display: grid; place-items: center; background: var(--navy); color: #fff; transform: rotate(180deg); }
+.tback .L { font: 800 64pt/1 var(--sans); }
+.slot { width: 1.8in; height: 2.45in; border: 2px dashed #7f8a93; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); }
+.slot .ph { font: 800 15pt var(--sans); color: var(--navy); }
 .slot small { font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; }
-.arrow { font: 800 22pt var(--sans); color: var(--navy); align-self: center; }
+.arrow { font: 800 16pt var(--sans); color: var(--navy); align-self: center; }
 .ans { font-family: var(--serif); font-style: italic; font-weight: 700; color: #c0392b; font-size: 10.5pt; }
 .write .ans { display: inline-block; padding: 2px 6px; line-height: 1.25; }
 .cb.red { border-color: #c0392b; }
@@ -331,15 +335,27 @@ function perioChart(answers = false) {
 }
 
 function calFigure(pd, gm) {
-  const s = 12, cej = 60, gmY = cej - gm * s, base = gmY + pd * s;
-  const ann = (y1, y2, x, txt, col) => `<line x1="${x}" y1="${y1 + 2}" x2="${x}" y2="${y2 - 2}" stroke="${col}" stroke-width="1.4"/><line x1="${x - 4}" y1="${y1}" x2="${x + 4}" y2="${y1}" stroke="${col}" stroke-width="1.4"/><line x1="${x - 4}" y1="${y2}" x2="${x + 4}" y2="${y2}" stroke="${col}" stroke-width="1.4"/><text x="${x + 7}" y="${(y1 + y2) / 2 + 4}" font-size="10.5" font-family="Inter" font-weight="700" fill="${col}">${txt}</text>`;
-  return `<svg viewBox="0 0 230 190" width="2.1in" height="1.74in">
-    <rect x="40" y="0" width="30" height="${cej}" fill="#f4f1e8" stroke="#15202b"/><rect x="40" y="${cej}" width="30" height="${190 - cej}" fill="#e8dcc0" stroke="#15202b"/>
-    <path d="M70 ${gmY} q 40 6 60 30 L130 190 L70 190 Z" fill="#e9b7ae"/>
-    <line x1="30" y1="${cej}" x2="150" y2="${cej}" stroke="#15202b" stroke-dasharray="4 3"/><text x="2" y="${cej + 4}" font-size="10" font-family="Inter">CEJ</text>
-    <line x1="70" y1="${base}" x2="150" y2="${base}" stroke="#1d3557" stroke-width="1.3"/><text x="152" y="${base + 4}" font-size="9" font-family="Inter" fill="#1d3557">base of pocket</text>
-    <line x1="70" y1="${gmY}" x2="140" y2="${gmY}" stroke="#b3261e" stroke-width="1.3"/><text x="142" y="${gmY - 3}" font-size="9" font-family="Inter" fill="#b3261e">gingival margin</text>
-    ${ann(gmY, base, 104, "PD " + pd, "#1d3557")}${gm !== 0 ? ann(Math.min(cej, gmY), Math.max(cej, gmY), 22, Math.abs(gm), "#b3261e") : ""}
+  // Side view, 12 px per mm. Tooth on the left half, all line labels on the right, measurement brackets on the far left.
+  const k = 12, cej = 62, gmY = cej - gm * k, base = gmY + pd * k, H = 210;
+  const tx = 96, tw = 30, gx = tx + tw;                       // tooth x, width, gingiva starts at the root surface
+  const lab = (y, txt, col, w = 600) => `<text x="214" y="${y + 3.5}" font-size="10" font-family="Inter" font-weight="${w}" fill="${col}">${txt}</text>`;
+  const bracket = (y1, y2, x, txt, col) => `<g stroke="${col}" stroke-width="1.5"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><line x1="${x - 5}" y1="${y1}" x2="${x + 5}" y2="${y1}"/><line x1="${x - 5}" y1="${y2}" x2="${x + 5}" y2="${y2}"/></g>
+    <line x1="${x + 5}" y1="${y1}" x2="${tx}" y2="${y1}" stroke="${col}" stroke-width=".8" stroke-dasharray="2 2"/><line x1="${x + 5}" y1="${y2}" x2="${tx}" y2="${y2}" stroke="${col}" stroke-width=".8" stroke-dasharray="2 2"/>
+    <text x="${x - 8}" y="${(y1 + y2) / 2 + 4}" text-anchor="end" font-size="10.5" font-family="Inter" font-weight="700" fill="${col}">${txt}</text>`;
+  // Keep the three right-hand labels from touching each other.
+  const ys = [{ y: cej, t: "CEJ", c: "#15202b" }, { y: gmY, t: "Gingival margin", c: "#b3261e" }, { y: base, t: "Base of pocket", c: "#1d3557" }].sort((p, q) => p.y - q.y);
+  for (let i = 1; i < ys.length; i++) ys[i].ly = Math.max(ys[i].y, (ys[i - 1].ly ?? ys[i - 1].y) + 14);
+  ys[0].ly = ys[0].y;
+  return `<svg viewBox="0 0 300 ${H}" width="2.6in" height="${(2.6 * H) / 300}in">
+    <rect x="${tx}" y="0" width="${tw}" height="${cej}" fill="#f4f1e8" stroke="#15202b"/>
+    <rect x="${tx}" y="${cej}" width="${tw}" height="${H - cej}" fill="#e8dcc0" stroke="#15202b"/>
+    <path d="M${gx} ${gmY} q 34 4 52 26 L ${gx + 52} ${H} L ${gx} ${H} Z" fill="#e9b7ae"/>
+    <line x1="${gx}" y1="${cej}" x2="206" y2="${cej}" stroke="#15202b" stroke-dasharray="4 3"/>
+    <line x1="${gx}" y1="${gmY}" x2="206" y2="${gmY}" stroke="#b3261e" stroke-width="1.4"/>
+    <line x1="${gx}" y1="${base}" x2="206" y2="${base}" stroke="#1d3557" stroke-width="1.4"/>
+    ${ys.map((o) => (o.ly !== o.y ? `<line x1="206" y1="${o.y}" x2="212" y2="${o.ly}" stroke="${o.c}" stroke-width=".8"/>` : "") + lab(o.ly, o.t, o.c)).join("")}
+    ${bracket(gmY, base, 80, `PD ${pd}`, "#1d3557")}
+    ${gm !== 0 ? bracket(Math.min(cej, gmY), Math.max(cej, gmY), 40, `${Math.abs(gm)} mm`, "#b3261e") : ""}
   </svg>`;
 }
 
@@ -361,24 +377,25 @@ function measurements() {
 
 const asset = (f) => `data:image/jpeg;base64,${fs.readFileSync(new URL(`./assets/${f}`, import.meta.url)).toString("base64")}`;
 const FILMS = {
-  R1: { file: "R1_maxillary_horizontal_bone_loss.jpg", cap: "Maxillary right posterior (#2–#4)", credit: "Geaninamiu, “Parodontită.jpg”, CC BY-SA 4.0" },
-  R2: { file: "R2_mandibular_angular_defect.jpg", cap: "Periapical · mandibular left posterior (#18–#20)", credit: "Shaimaa Abdellatif, “Bone loss in periapical xray.jpg”, CC BY-SA 4.0" },
-  R3: { file: "R3_mandibular_molar_furcation.jpg", cap: "Periapical · mandibular right molars (#30–#31)", credit: "DRosenbach, “-18 furcation.jpg”, CC BY-SA 3.0" },
+  R1: { file: "R1_maxillary_horizontal_bone_loss.jpg", cap: "Panoramic detail · maxillary anterior and premolar region", credit: "Geaninamiu, “Parodontită.jpg”, CC BY-SA 4.0" },
+  R2: { file: "R2_mandibular_angular_defect.jpg", cap: "Periapical · mandibular premolar region", credit: "Shaimaa Abdellatif, “Bone loss in periapical xray.jpg”, CC BY-SA 4.0" },
+  R3: { file: "R3_mandibular_molar_furcation.jpg", cap: "Periapical · mandibular right molars", credit: "DRosenbach, “-18 furcation.jpg”, CC BY-SA 3.0" },
 };
 function radiographs() {
   const film = (k, h) => `<div><div style="background:#0b0f11;padding:6px;display:flex;justify-content:center"><img src="${asset(FILMS[k].file)}" style="height:${h};max-width:100%;display:block"></div><div style="font-size:7.8pt;margin-top:2px"><b>${k}</b> · ${FILMS[k].cap}</div></div>`;
   return page(`${letterhead("clinic", "Oral & Maxillofacial Radiology<br>Acquired 11/02/2026")}${phi}
     <div class="doctitle" style="margin-bottom:6px">Radiographic Examination</div>${ptBanner(["Exposures", "Selected images"])}
-    <div style="display:grid;grid-template-columns:2.75in 1fr;gap:10px">
-      ${film("R2", "4.1in")}
-      <div style="display:flex;flex-direction:column;gap:8px">${film("R1", "1.8in")}${film("R3", "1.8in")}</div>
+    <div style="display:grid;grid-template-columns:2.4in 1fr;gap:10px">
+      ${film("R2", "3.25in")}
+      <div style="display:flex;flex-direction:column;gap:8px">${film("R1", "1.38in")}${film("R3", "1.38in")}</div>
     </div>
     <div class="sect">Interpretation</div>
-    <table class="grid">
+    <table class="grid" style="font-size:8.8pt">
       <tr><th style="width:12%">Image</th><th>Findings</th></tr>
-      <tr><td>R1</td><td>Generalized horizontal bone loss of the maxillary teeth with loss of crestal cortication. Most severe at <b>#3 mesial, approximately ${radiograph.worstPct}% of root length</b>, extending into the middle third of the root.</td></tr>
-      <tr><td>R2</td><td>Advanced bone loss with an <b>angular (vertical) defect on #19 distal</b>, 3 mm or more apical to the adjacent crest. Irregular crest and widened PDL space.</td></tr>
-      <tr><td>R3</td><td><b>Radiolucency in the furcation of #30</b>, consistent with furcation involvement. Radiopaque gutta-percha tracing point placed in the adjacent pocket. Existing restorations.</td></tr>
+      <tr><td>R1</td><td>Generalized <b>horizontal</b> bone loss across the maxillary anterior and premolar teeth. Interdental crests are blunted, lack cortication, and sit well apical to the CEJs, reaching the middle third of the roots.</td></tr>
+      <tr><td>R2</td><td>Advanced bone loss around the mandibular premolars, extending into the middle third of the roots, with <b>angular (vertical) defects</b> between adjacent teeth. Spur-like radiopaque deposits on the root surface consistent with <b>subgingival calculus</b>. Coronal radiolucency consistent with caries; existing restorations.</td></tr>
+      <tr><td>R3</td><td><b>Radiolucency in the furcation</b> of the mandibular first molar, consistent with furcation involvement; early furcation radiolucency on the adjacent molar. A <b>gutta-percha point</b> placed in the interproximal pocket traces the depth of the defect. Existing occlusal restorations.</td></tr>
+      <tr><td>Full-mouth series</td><td>Greatest bone loss at <b>#3 mesial, approximately ${radiograph.worstPct}% of root length</b> (middle third). Angular defect 3 mm or more on <b>#19 distal</b>. Furcation involvement on <b>#30</b>. Selected images shown above.</td></tr>
       <tr><td>Impression</td><td>Radiographic findings consistent with periodontitis with bone loss into the middle third of the root. Clinical correlation with the periodontal chart is advised.</td></tr>
     </table>
     <div class="sig" style="margin-top:12px"><div><span class="hand">M. Patel, DMD, MS</span><small>Interpreting radiologist</small></div><div style="flex:.6"><span class="hand">11/03/2026</span><small>Date</small></div></div>
@@ -464,14 +481,12 @@ function caseSummary(A = null) {
 }
 
 function cardSheets() {
+  // One page: each card is a strip with its front on top and its letter below, printed upside down.
+  // Cut out the strip, fold on the red line so the letter is on the back, and laminate.
   const cards = cardPrintOrder.map((p) => treatmentCardsData.find((c) => c.phase === p));
-  const front = (c) => `<div class="tcard"><div class="ic">${icons[c.icon]}</div><h3>${c.title}</h3><p>${c.body}</p></div>`;
-  const back = (c) => (c ? `<div class="tback"><div class="L">${c.letter}</div></div>` : `<div></div>`);
-  // Backs are mirrored per row so each letter lands behind its card when printed double-sided (flip on long edge).
-  const rows = [cards.slice(0, 3), cards.slice(3)];
-  const mirrored = rows.flatMap((r) => { const x = [...r]; while (x.length < 3) x.push(null); return x.reverse(); });
-  return page(`<div class="cardgrid" style="margin-top:0.15in">${cards.map(front).join("")}</div>`, "land")
-    + page(`<div class="cardgrid" style="margin-top:0.15in">${mirrored.map(back).join("")}</div>`, "land");
+  const strip = (c) => `<div class="strip"><div class="tcard"><div class="ic">${icons[c.icon]}</div><h3>${c.title}</h3><p>${c.body}</p></div><div class="fold"><span>FOLD</span></div><div class="tback"><div class="L">${c.letter}</div></div></div>`;
+  return page(`<div class="row" style="justify-content:space-between;align-items:baseline;font-size:8pt;color:var(--muted)"><span><b style="color:var(--ink)">Treatment cards</b> · cut along the dashed outline, fold on the red line, glue or laminate</span><span>Single-sided printing</span></div>
+    <div class="strips">${cards.map(strip).join("")}</div>`, "land");
 }
 
 function boardHead(big) {
@@ -484,25 +499,20 @@ function boardHead(big) {
 const slot = (n) => `<div class="slot"><div class="ph">Phase ${n}</div><small>Place card</small></div>`;
 const arrow = `<div class="arrow">→</div>`;
 function considerations(big) {
-  const col = (l) => `<div class="grow"><div style="font-weight:700;margin-bottom:4px;font-size:${big ? 10 : 9}pt">${l}</div><div class="line"></div><div class="line"></div></div>`;
+  const col = (l) => `<div class="grow"><div style="font-weight:700;margin-bottom:4px;font-size:9.5pt">${l}</div>${'<div class="line" style="height:26px"></div>'.repeat(5)}</div>`;
   return `<div style="border:1.5px solid var(--ink);padding:8px 12px"><div style="font-weight:700;font-size:${big ? 11.5 : 10}pt">Medical considerations: diabetes and tobacco use</div><div class="row" style="gap:22px;margin-top:6px">${col("Before and during therapy")}${col("Expected healing and response")}${col("Maintenance and follow-up")}</div></div>`;
 }
-function boardTabloid() {
-  return page(`<div style="display:flex;flex-direction:column;gap:0.18in">${boardHead(true)}
-    <div class="row" style="justify-content:center;gap:0.16in;align-items:center">${[1, 2, 3, 4, 5].map(slot).join(arrow)}</div>${considerations(true)}</div>`, "tab");
-}
 function boardLetter() {
-  return page(`<div style="display:flex;flex-direction:column;gap:0.16in">${boardHead(false)}
-      <div class="row" style="justify-content:center;gap:0.2in;align-items:center">${slot(1)}${arrow}${slot(2)}${arrow}${slot(3)}${arrow}</div></div>`, "land")
-    + page(`<div style="display:flex;flex-direction:column;gap:0.16in;padding-top:0.3in">
-      <div class="row" style="justify-content:center;gap:0.2in;align-items:center">${slot(4)}${arrow}${slot(5)}</div>${considerations(false)}</div>`, "land");
+  return page(`<div style="display:flex;flex-direction:column;gap:0.14in">${boardHead(false)}
+      <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin-top:0.04in">${[1, 2, 3, 4, 5].map(slot).join(arrow)}</div>
+      ${considerations(false)}</div>`, "land");
 }
 function boardKey() {
-  const cell = (c) => `<div class="slot" style="border-style:solid;border-color:#c0392b;padding:10px;text-align:center"><div class="ph">Phase ${c.phase}</div><span class="ans">${c.title}</span><span class="ans" style="font-size:20pt">${c.letter}</span></div>`;
+  const cell = (c) => `<div class="slot" style="border-style:solid;border-color:#c0392b;padding:8px;text-align:center"><div class="ph">Phase ${c.phase}</div><span class="ans" style="font-size:9.5pt">${c.title}</span><span class="ans" style="font-size:18pt">${c.letter}</span></div>`;
   const col = (l, v) => `<div class="grow"><div style="font-weight:700;margin-bottom:4px;font-size:9pt">${l}</div><span class="ans" style="font-size:9.5pt">${v}</span></div>`;
   return page(`${gmbar("Answer key · Treatment planning board")}
     <div style="border:1.5px solid var(--ink);padding:6px 10px;display:flex;gap:20px;font-size:10pt"><b>Diagnosis</b>${ans("Generalized periodontitis, Stage III, Grade C")}<span style="margin-left:auto">HbA1c ${ans("8.2")} % · ${ans("12")} cigarettes/day</span></div>
-    <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin:0.15in 0;transform:scale(.78);transform-origin:top center;height:2.9in">${treatmentCardsData.map(cell).join(arrow)}</div>
+    <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin:0.15in 0">${treatmentCardsData.map(cell).join(arrow)}</div>
     <div style="border:1.5px solid var(--ink);padding:8px 12px"><div style="font-weight:700;font-size:10pt">Medical considerations: diabetes and tobacco use</div><div class="row" style="gap:22px;margin-top:6px">
       ${col("Before and during therapy", "Smoking cessation counseling; coordinate glycemic control with Dr. Ward (HbA1c goal &lt;7%); confirm patient ate and took meds (glipizide → hypoglycemia); penicillin allergy if antimicrobials considered.")}
       ${col("Expected healing and response", "Poorer, slower response to initial therapy; expect residual pockets; smoking masks bleeding on probing.")}
@@ -550,7 +560,7 @@ function gmKey() {
       <div style="border:2px solid var(--ink);text-align:center;margin-top:10px;padding:6px"><div style="font:700 7pt var(--sans);letter-spacing:.1em">LOCK COMBINATION</div><div style="font:800 28pt var(--mono);letter-spacing:.12em">${lockStation4()}</div><div class="muted" style="font-size:7.5pt">A ${ca} · B ${cbv} · Stage 3 · Grade C = 3</div></div></div></div>
     <p style="font-size:8.4pt;margin-top:4px">Watch for: subtracting recession (A = 3), adding a coronal margin (B = 8), staging from PD alone, stopping at Grade B, counting third molars as periodontal tooth loss.</p>`)
   + perioChart(true)
-  + page(`<div class="sect" style="margin-top:0">Station 6 · The Final Treatment Plan &nbsp;(documents 6A–6D)</div>
+  + page(`<div class="sect" style="margin-top:0">Station 6 · The Final Treatment Plan &nbsp;(documents 6A–6C)</div>
     <table class="grid"><tr><th>Phase</th><th>Card</th><th>Back</th><th>Rationale</th></tr>
       ${treatmentCardsData.map((c) => `<tr><td><b>${c.phase}</b></td><td>${c.title}</td><td class="mono"><b>${c.letter}</b></td><td>${why[c.phase - 1]}</td></tr>`).join("")}</table>
     <p style="margin-top:6px">In order, the card backs spell <b class="mono">SMILE</b>. Use a 5-letter word lock set to SMILE, or give your own combination once the plan and explanation are correct. Accept an earlier referral if the team justifies it.</p>
@@ -565,7 +575,7 @@ function gmKey() {
     <table class="grid"><tr><th>Station</th><th>Set out</th><th>Reset</th></tr>
       <tr><td><b>3</b></td><td>3A–3D in a folder or four envelopes; blank 3E form</td><td>Collect 3E (it travels to Station 4); new blank 3E</td></tr>
       <tr><td><b>4</b></td><td>4A chart, 4B radiographs, 4C measurements, 4D reference, blank 4E; lock set to <b class="mono">${lockStation4()}</b></td><td>New 4E; scramble the lock</td></tr>
-      <tr><td><b>6</b></td><td>6A summary, 6B cards shuffled, 6C board, 6D certificate in the final box</td><td>Shuffle cards; new 6A; relock</td></tr></table>`);
+      <tr><td><b>6</b></td><td>6A summary, 6B cards shuffled, 6C board; optional certificate in the final box</td><td>Shuffle cards; new 6A; relock</td></tr></table>`);
 }
 
 /* ------------------------------------------------------- Game makers: answers and hints */
@@ -743,9 +753,8 @@ const docs = [
   ["4D_Staging_Grading_Reference", "Clinic reference card", classificationRef],
   ["4E_Diagnosis_Worksheet", "Form PER-125", diagnosisWorksheet],
   ["6A_Case_Summary", "Form PER-130", caseSummary],
-  ["6B_Treatment_Cards_print_double_sided", "", cardSheets],
-  ["6C_Treatment_Board_letter_2_sheets", "", boardLetter],
-  ["6D_Certificate", "", certificate],
+  ["6B_Treatment_Cards", "", cardSheets],
+  ["6C_Treatment_Board", "", boardLetter],
 ];
 
 const html = (body) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}</body></html>`;
@@ -768,7 +777,7 @@ for (const [name, foot, fn] of docs) {
   await pdf(f, fn(), foot);
   files.push(f);
 }
-await pdf(path.join(PRINT, "6C_Treatment_Board_11x17_alternative.pdf"), boardTabloid(), "");
+await pdf(path.join(PRINT, "Optional_Completion_Certificate.pdf"), certificate(), "");
 execFileSync("pdfunite", [...files, path.join(OUT, "Perio_Panic_Stations_3-4-6_Print_Packet.pdf")]);
 const GM = path.join(OUT, "game-makers-only");
 fs.mkdirSync(GM, { recursive: true });
