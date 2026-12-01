@@ -484,18 +484,6 @@ function boardLetter() {
   return page(`<div style="display:flex;flex-direction:column;gap:0.14in">${boardHead(false)}
       <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin-top:0.3in">${[1, 2, 3, 4, 5].map(slot).join(arrow)}</div></div>`, "land");
 }
-function boardKey() {
-  const cell = (c) => `<div class="slot" style="border-style:solid;border-color:#c0392b;padding:8px;text-align:center"><div class="ph">Phase ${c.phase}</div><span class="ans" style="font-size:9.5pt">${c.title}</span><span class="ans" style="font-size:18pt">${c.letter}</span></div>`;
-  const col = (l, v) => `<div class="grow"><div style="font-weight:700;margin-bottom:4px;font-size:9pt">${l}</div><span class="ans" style="font-size:9.5pt">${v}</span></div>`;
-  return page(`${gmbar("Answer key · Treatment planning board")}
-    <div style="border:1.5px solid var(--ink);padding:6px 10px;display:flex;gap:20px;font-size:10pt"><b>Diagnosis</b>${ans("Generalized periodontitis, Stage III, Grade C")}<span style="margin-left:auto">HbA1c ${ans("8.2")} % · ${ans("12")} cigarettes/day</span></div>
-    <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin:0.15in 0">${treatmentCardsData.map(cell).join(arrow)}</div>
-    <div style="border:1.5px solid var(--ink);padding:8px 12px"><div style="font-weight:700;font-size:10pt">If the team explains how diabetes and smoking affect the plan (spoken, not on the board), listen for:</div><div class="row" style="gap:22px;margin-top:6px">
-      ${col("Before and during therapy", "Smoking cessation counseling; coordinate glycemic control with Dr. Ward (HbA1c goal &lt;7%); confirm patient ate and took meds (glipizide → hypoglycemia); penicillin allergy if antimicrobials considered.")}
-      ${col("Expected healing and response", "Poorer, slower response to initial therapy; expect residual pockets; smoking masks bleeding on probing.")}
-      ${col("Maintenance and follow-up", "Grade C → shorter, individualized maintenance interval; reassess risk factors every visit; lifelong supportive care.")}</div></div>
-    <p style="margin-top:8px;font-size:9pt">Card backs in order spell <b class="mono">SMILE</b>. Accept an earlier referral if the team justifies it.</p>`, "land");
-}
 function certificate() {
   return page(`<div style="height:7.35in;border:5px double #1d3557;padding:0.5in;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px">
     ${emblem.clinic}<div style="font:600 10pt var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#1d3557">Tanner College of Dental Medicine · Department of Periodontics</div>
@@ -506,62 +494,7 @@ function certificate() {
     <p class="muted" style="font-size:8.5pt;margin-top:8px">Perio Panic: The Race to Save the Smile · DEN 624 Periodontology I</p></div>`, "land");
 }
 
-/* ------------------------------------------------------- Game master key */
-function gmKey() {
-  const s = stats;
-  const hl = highlighted.map((h) => { const d = teeth[h.tooth][h.s]; return `<tr><td>${h.label}</td><td class="mono">${d.pd[h.i]}</td><td class="mono">${d.gm[h.i] > 0 ? "+" : ""}${d.gm[h.i]}</td><td class="mono"><b>${cal(d.pd[h.i], d.gm[h.i])}</b></td></tr>`; }).join("");
-  const [ca, cbv] = calCards.map((c) => cal(c.pd, c.gm));
-  const why = ["Control risk factors and build home care first: oral hygiene, smoking cessation, coordinate the HbA1c goal (below 7%) with the physician.", "Remove plaque and calculus, including subgingival instrumentation.", "Reassess PD, bleeding, plaque and tissue response after healing.", "Residual deep sites, the #19 vertical defect and Class II furcations may need further therapy, surgery or referral.", "Individualized interval and lifelong monitoring; a treated periodontitis patient remains a periodontitis patient."];
-  return page(`<div style="border-bottom:2.5px solid var(--ink);padding-bottom:6px">${gmbar("Answer key")}<h1 style="font-size:20pt">Answer Key · Stations 3, 4 and 6</h1></div>
-    <div class="sect">Station 3 · Patient Medical Mystery &nbsp;(documents 3A–3E)</div>
-    <table class="grid"><tr><th>Form PER-114 field</th><th>Expected answer</th><th>Source</th></tr>
-      <tr><td>Systemic condition</td><td><b>Type 2 diabetes</b>, poorly controlled</td><td>3A, 3B, 3D</td></tr>
-      <tr><td>HbA1c</td><td><b>8.2%</b></td><td>3C lab report (also 3D)</td></tr>
-      <tr><td>Cigarettes per day</td><td><b>12</b> (≈15 pack-years)</td><td>3D physician note only</td></tr>
-      <tr><td>Grade modifiers</td><td><b>Both</b>: HbA1c ≥7.0% and ≥10 cigarettes/day</td><td>Reasoning</td></tr>
-      <tr><td>Allergies / medications</td><td>Penicillin allergy; glipizide (hypoglycemia risk if meals skipped)</td><td>3A, 3B</td></tr>
-      <tr><td>Clinical impact</td><td>Greater risk of rapid progression; poorer, slower healing; glycemic control and periodontal inflammation affect each other; smoking masks bleeding on probing</td><td>Reasoning</td></tr></table>
-    <p style="font-size:8.6pt;margin-top:4px">Release to Station 4 after checking the form. Optional 4-digit lock: <b class="mono">8212</b> (HbA1c 8.2, 12 cigarettes).</p>
-    <div class="sect">Station 4 · Crack the Perio Code &nbsp;(documents 4A–4E)</div>
-    <div class="row" style="gap:16px"><div class="grow"><table class="grid">
-      <tr><td>Measurement A · #3 MB</td><td>PD 5, GM −2 → <b>CAL 7 mm</b></td></tr>
-      <tr><td>Measurement B · #19 DL</td><td>PD 6, GM +2 → <b>CAL 4 mm</b></td></tr>
-      <tr><td>Worst interdental CAL</td><td><b>${s.worst} mm</b> (#3 MB, #3 DB, #13 DB, #15 MB, #31 DB)</td></tr>
-      <tr><td>Teeth lost to periodontitis</td><td>1 (#14); third molars do not count</td></tr>
-      <tr><td>Extent</td><td>${s.affected} of ${s.present} = ${s.pct}% → <b>generalized</b></td></tr>
-      <tr><td>Radiographs</td><td>${radiograph.worstPct}% at #3 M (middle third); vertical defect ≥3 mm #19 D; furcation #30</td></tr>
-      <tr><td>Stage</td><td><b>III</b>: CAL ≥5 mm, middle third, ≤4 teeth lost, complexity present. Not IV: one tooth lost; history and chart record no chewing difficulty, drifting, flaring or bite collapse; mobility only degree 1.</td></tr>
-      <tr><td>Grade</td><td>45 ÷ 48 = <b>0.94</b> (Grade B by ratio) → modifiers raise it to <b>Grade C</b></td></tr>
-      <tr><td>Diagnosis</td><td><b>Generalized periodontitis, Stage III, Grade C</b></td></tr></table></div>
-      <div style="width:2.4in"><table class="grid"><tr><th>Site</th><th>PD</th><th>GM</th><th>CAL</th></tr>${hl}</table>
-      <div style="border:2px solid var(--ink);text-align:center;margin-top:10px;padding:6px"><div style="font:700 7pt var(--sans);letter-spacing:.1em">LOCK COMBINATION</div><div style="font:800 28pt var(--mono);letter-spacing:.12em">${lockStation4()}</div><div class="muted" style="font-size:7.5pt">A ${ca} · B ${cbv} · Stage 3 · Grade C = 3</div></div></div></div>
-    <p style="font-size:8.4pt;margin-top:4px">Watch for: subtracting recession (A = 3), adding a coronal margin (B = 8), staging from PD alone, stopping at Grade B, counting third molars as periodontal tooth loss.</p>`)
-  + perioChart(true)
-  + page(`<div class="sect" style="margin-top:0">Station 6 · The Final Treatment Plan &nbsp;(documents 6A–6C)</div>
-    <table class="grid"><tr><th>Phase</th><th>Card</th><th>Back</th><th>Rationale</th></tr>
-      ${treatmentCardsData.map((c) => `<tr><td><b>${c.phase}</b></td><td>${c.title}</td><td class="mono"><b>${c.letter}</b></td><td>${why[c.phase - 1]}</td></tr>`).join("")}</table>
-    <p style="margin-top:6px">In order, the card backs spell <b class="mono">SMILE</b>. Use a 5-letter word lock set to SMILE, or give your own combination once the plan and explanation are correct. Accept an earlier referral if the team justifies it.</p>
-    <div class="sect">Medical considerations the team should name</div>
-    <ul style="margin:0;padding-left:18px;line-height:1.55">
-      <li><b>Before and during therapy:</b> smoking cessation counseling; physician coordination for glycemic control; confirm the patient has eaten and taken medications (glipizide hypoglycemia risk); penicillin allergy if antimicrobials are considered.</li>
-      <li><b>Healing and response:</b> both factors are associated with a poorer, slower response to initial therapy; smoking reduces bleeding on probing and can hide inflammation.</li>
-      <li><b>Maintenance:</b> Grade C supports a shorter, individualized interval and close monitoring.</li>
-    </ul>
-    <div class="sect">Setup per team</div>
-    <table class="grid"><tr><th>Station</th><th>Set out</th><th>Reset</th></tr>
-      <tr><td><b>3</b></td><td>3A–3D in a folder or four envelopes; blank 3E form</td><td>Collect 3E (it travels to Station 4); new blank 3E</td></tr>
-      <tr><td><b>4</b></td><td>4A chart, 4B radiographs, 4C measurements, 4D reference, blank 4E; lock set to <b class="mono">${lockStation4()}</b></td><td>New 4E; scramble the lock</td></tr>
-      <tr><td><b>6</b></td><td>6A summary, 6B cards shuffled, 6C board; optional certificate in the final box</td><td>Shuffle cards; new 6A; relock</td></tr></table>`);
-}
-
 /* ------------------------------------------------------- Game makers: answers and hints */
-const ANS3 = {
-  cond: "Type 2 diabetes (poorly controlled)", a1c: "8.2%", cigs: "12",
-  allergy: "Penicillin (hives)", meds: "Glipizide: hypoglycemia risk if a meal is skipped. Metformin ER, lisinopril, atorvastatin, OTC ibuprofen.",
-  impact: "Both are Grade C modifiers: higher risk of rapid progression. Poorer, slower healing after therapy. Hyperglycemia and periodontal inflammation worsen each other. Smoking reduces bleeding on probing, so inflammation can look milder than it is.",
-};
-const ANS6 = { a1c: "8.2%", cigs: "12", dx: "Generalized periodontitis, Stage III, Grade C", confirm: "1) Patient has eaten and taken diabetes meds (glipizide → hypoglycemia risk); check glucose if unsure. 2) Penicillin allergy." };
-
 function hintsDoc() {
   const table = (rows) => `<table class="hint"><tr><th>Where the team is stuck</th><th>Hint 1 · the concept</th><th>Hint 2 · where to look</th><th>Hint 3 · how to work it out</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="h3">${r[3]}</td></tr>`).join("")}</table>`;
   const S3 = [
@@ -601,7 +534,7 @@ function hintsDoc() {
         <li>No hint gives the answer. Hint 1 explains the concept, Hint 2 points to where to look, and Hint 3 shows how to work it out. The team still finds the answer.</li>
         <li>If a team is still stuck after Hint 3, ask them to talk through their reasoning aloud. Their explanation usually shows where they went wrong.</li>
         <li>Suggested rule: each hint adds 1 minute to the team's time. Record every hint in the log below for the research data.</li>
-        <li>Answers, lock codes and completed forms are in the separate <b>Game Makers Answer Key</b>.</li>
+        <li>Answers and lock codes are in the separate one-page <b>Game Makers Answer Key</b>.</li>
       </ul>
       <div class="sect">Hint log</div>${log}`)
     + page(`${gmbar("Hints · Station 3")}<h2 style="margin-bottom:8px">Station 3 · Patient Medical Mystery</h2>${table(S3)}
@@ -714,6 +647,50 @@ function pocketCard() {
   </style>${one}<div class="cutline"><span>✂ cut here · one card each</span></div>${one}`);
 }
 
+/* ------------------------------------------------------- One-page answer key */
+function quickKey() {
+  const [ca, cbv] = calCards.map((c) => cal(c.pd, c.gm));
+  const site = (h) => { const d = teeth[h.tooth][h.s]; return `${h.label.replace(" (mid)", "")} <b>${cal(d.pd[h.i], d.gm[h.i])}</b>`; };
+  const r = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  const block = (title, code, rows) => `<div class="qk"><div class="qk-h"><span>${title}</span><span class="qk-code">${code}</span></div><table>${rows.join("")}</table></div>`;
+  return page(`<style>
+    .qk { border: 1.5px solid var(--ink); margin-top: 9px; }
+    .qk-h { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: #fff; padding: 4px 10px; font: 800 10.5pt var(--sans); }
+    .qk-code { font: 800 13pt var(--mono); letter-spacing: .14em; color: #ffd7d2; }
+    .qk table { width: 100%; border-collapse: collapse; }
+    .qk td { padding: 3.5px 10px; border-top: 1px solid var(--rule); font-size: 9.3pt; line-height: 1.35; vertical-align: top; }
+    .qk td:first-child { width: 25%; color: var(--muted); font-weight: 600; }
+    .qk .warn td:last-child { color: #b3261e; }
+  </style>
+  ${gmbar("Answer key")}
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><h1 style="font-size:19pt">Answer Key · Stations 3, 4, 6</h1><span class="muted" style="font-size:9pt">Robert Delaney · 48 · type 2 diabetes · smoker</span></div>
+  <div style="border:2px solid #b3261e;padding:6px 10px;margin-top:6px;font-size:10.2pt"><b>Diagnosis:</b> Generalized periodontitis, Stage III, Grade C &nbsp;·&nbsp; <b>Locks:</b> <span class="mono">8212</span> (optional) → <span class="mono">${lockStation4()}</span> → <span class="mono">SMILE</span></div>
+  ${block("Station 3 · Patient Medical Mystery", "8212", [
+    r("Condition", "Type 2 diabetes, poorly controlled (metformin + glipizide)"),
+    r("HbA1c", "8.2% (lab report)"),
+    r("Cigarettes/day", "12 (physician note only; intake form just says “smoker”)"),
+    r("Grade modifiers", "Both: HbA1c ≥7% and ≥10 cigarettes/day"),
+    r("Alerts", "Penicillin allergy · glipizide can cause low blood sugar if a meal is skipped"),
+    r("Impact", "Faster progression, slower/poorer healing; smoking hides bleeding on probing"),
+  ])}
+  ${block("Station 4 · Crack the Perio Code", lockStation4(), [
+    r("Measurements", `A: 5 − (−2) = <b>${ca}</b> &nbsp;·&nbsp; B: 6 − (+2) = <b>${cbv}</b>`),
+    r("Chart sites (CAL)", highlighted.map(site).join(" · ")),
+    r("Worst CAL / teeth lost", `${stats.worst} mm at #3 MB · 1 tooth lost to perio (#14; third molars don't count)`),
+    r("Extent", `${stats.affected} of ${stats.present} = ${stats.pct}% → generalized`),
+    r("Radiographs", `${radiograph.worstPct}% at #3 mesial (middle third) · vertical defect #19 D · furcation #30`),
+    r("Complexity", "PD ≥6 mm ✓ · vertical ≥3 mm ✓ · Class II furcation ✓"),
+    r("Stage", "<b>III</b>. Not IV: one tooth lost, no chewing/bite problems, mobility only degree 1"),
+    r("Grade", "45 ÷ 48 = 0.94 → B by ratio → modifiers raise it to <b>C</b>"),
+    `<tr class="warn"><td>Common errors</td><td>A = 3 (subtracted recession) · B = 8 (added coronal margin) · stopping at Grade B</td></tr>`,
+  ])}
+  ${block("Station 6 · The Final Treatment Plan", "SMILE", [
+    r("Card order", treatmentCardsData.map((c) => `${c.phase} ${c.title.replace(" and Risk-Factor Modification", "")} (<b>${c.letter}</b>)`).join("<br>")),
+    r("Listen for", "Before: smoking cessation, glucose control with physician, patient has eaten (glipizide), penicillin allergy · After: slower healing · Maintenance: shorter recall interval (Grade C)"),
+    r("Additional treatment", "When reevaluation shows residual deep pockets or bleeding: #19 vertical defect and Class II furcations may need surgery or referral"),
+  ])}`);
+}
+
 /* ------------------------------------------------------- Station instruction sheets */
 const STATION_STEPS = [
   { n: 3, title: "Patient Medical Mystery", steps: [
@@ -797,7 +774,7 @@ await pdf(path.join(OUT, "Station_Instructions_3-4-6.pdf"), stationSheets(), "")
 execFileSync("pdfunite", [...files, path.join(OUT, "Perio_Panic_Stations_3-4-6_Print_Packet.pdf")]);
 const GM = path.join(OUT, "game-makers-only");
 fs.mkdirSync(GM, { recursive: true });
-await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), gmKey() + riskForm(ANS3) + diagnosisWorksheet(true) + boardKey(), "Game makers only · Answer key");
+await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), quickKey(), "Game makers only · Answer key");
 await pdf(path.join(GM, "Game_Makers_Hint_Guide.pdf"), hintsDoc(), "Game makers only · Hint guide");
 await pdf(path.join(GM, "Game_Makers_Pocket_Hint_Card.pdf"), pocketHintCard(), "");
 await pdf(path.join(GM, "Game_Makers_Answer_Cue_Card.pdf"), pocketCard(), "");
