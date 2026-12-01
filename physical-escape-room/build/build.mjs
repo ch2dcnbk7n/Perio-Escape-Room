@@ -672,7 +672,8 @@ function quickKey() {
     r("HbA1c", "8.2% (lab report)"),
     r("Cigarettes/day", "12 (physician note only; intake form just says “smoker”)"),
     r("Grade modifiers", "Both: HbA1c ≥7% and ≥10 cigarettes/day"),
-    r("Alerts", "Penicillin allergy · glipizide can cause low blood sugar if a meal is skipped"),
+    r("Allergies", "Penicillin"),
+    r("Medications", "Glipizide: can cause low blood sugar if a meal is skipped"),
     r("Impact", "Faster progression, slower/poorer healing; smoking hides bleeding on probing"),
   ])}
   ${block("Station 4 · Crack the Perio Code", lockStation4(), [
