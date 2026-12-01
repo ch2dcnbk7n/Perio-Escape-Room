@@ -65,10 +65,9 @@ export const highlighted = [
   { tooth: 30, s: "F", i: 0, label: "#30 DB" },
 ];
 
-// The two clinical measurement cards that feed the lock.
+// The clinical measurement that feeds the first digit of the Station 4 lock.
 export const calCards = [
   { id: "A", tooth: 3, site: "Mesiobuccal", label: "Tooth #3, mesiobuccal", pd: 5, gm: -2, note: "Gingival margin 2 mm apical to the CEJ (recession)" },
-  { id: "B", tooth: 19, site: "Distolingual", label: "Tooth #19, distolingual", pd: 6, gm: 2, note: "Gingival margin 2 mm coronal to the CEJ (gingival enlargement)" },
 ];
 
 export const cal = (pd, gm) => pd - gm;
@@ -91,10 +90,8 @@ export function chartStats() {
 
 export const radiograph = { worstPct: 45, worstSite: "#3 mesial" };
 
-export const lockStation4 = () => {
-  const [a, b] = calCards.map((c) => cal(c.pd, c.gm));
-  return `${a}${b}33`;
-};
+// Three-digit lock: Measurement A CAL, stage number, grade number (A = 1, B = 2, C = 3).
+export const lockStation4 = () => `${cal(calCards[0].pd, calCards[0].gm)}33`;
 
 export const treatmentCards = [
   { phase: 1, letter: "S", title: "Patient Education and Risk-Factor Modification", body: "Oral hygiene instruction, smoking cessation counseling and diabetes management coordination.", icon: "brush" },

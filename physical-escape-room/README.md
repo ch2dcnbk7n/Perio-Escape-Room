@@ -23,7 +23,7 @@ Keep everything in `game-makers-only/` away from the stations.
 | 3E | Periodontal Risk Assessment (Form PER-114) | 1 | Blank form students fill in; travels to Station 4 |
 | 4A | Periodontal Chart (Form PER-120) | 1 | Landscape |
 | 4B | Radiographic Examination | 1 | Real radiographs from Wikimedia Commons (CC BY-SA) plus the full-mouth series findings |
-| 4C | Supplemental Clinical Measurements (Form PER-121) | 1 | Measurements A and B feed the lock |
+| 4C | Supplemental Clinical Measurements (Form PER-121) | 1 | Measurement A gives the first digit of the lock |
 | 4D | Grading Reference | 1 | Grade table, extent cutoff and diagnosis format; staging is left for students to recall |
 | 4E | Periodontal Diagnosis Worksheet (Form PER-125) | 1 | Blank form students fill in |
 | 6A | Case Summary for Treatment Planning (Form PER-130) | 1 | |
@@ -35,7 +35,7 @@ Each document carries a small footer noting it is a simulated record for DEN 624
 ## Answers at a glance
 
 - Station 3: type 2 diabetes, HbA1c 8.2%, 12 cigarettes/day; both Grade C modifiers apply. Optional lock: **8212**.
-- Station 4: Measurement A CAL 7, Measurement B CAL 4. Diagnosis is **generalized periodontitis, Stage III, Grade C**. Lock: **7433**.
+- Station 4: Measurement A CAL 7. Diagnosis is **generalized periodontitis, Stage III, Grade C**. Lock (3 digits): **733** = Measurement A CAL, stage, grade (C = 3).
 - Station 6: education and risk-factor modification → initial therapy → reevaluation → additional treatment → maintenance. The card backs spell **SMILE**.
 
 ## Editing

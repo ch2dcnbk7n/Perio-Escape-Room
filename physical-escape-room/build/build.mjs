@@ -415,7 +415,7 @@ function diagnosisWorksheet(A = null) {
   return page(`${k ? gmbar("Answer key · Form PER-125") : ""}${letterhead("clinic", "Form PER-125<br>Diagnosis Worksheet")}${phi}
     <div class="doctitle">Periodontal Diagnosis Worksheet</div>${ptBanner(["Date", "11/02/2026"])}
     <div class="sect">1 · Supplemental measurements (Form PER-121)</div>
-    ${row(`Measurement A CAL ${w("0.7in", k && cal(calCards[0].pd, calCards[0].gm))} mm &nbsp;&nbsp;&nbsp;&nbsp; Measurement B CAL ${w("0.7in", k && cal(calCards[1].pd, calCards[1].gm))} mm`)}
+    ${row(`Measurement A CAL ${w("0.7in", k && cal(calCards[0].pd, calCards[0].gm))} mm`)}
     <div class="sect">2 · Periodontal chart (Form PER-120)</div>
     <table class="grid"><tr>${highlighted.map((h) => `<th style="text-align:center">${h.label}</th>`).join("")}</tr><tr>${highlighted.map((h) => `<td style="text-align:center;padding:6px">CAL ${w("0.45in", k && site(h))}</td>`).join("")}</tr></table>
     ${row(`Worst interdental CAL ${w("0.7in", k && stats.worst)} mm at tooth ${w("0.6in", k && "#3 MB")} &nbsp;&nbsp; Teeth lost due to periodontitis ${w("0.5in", k && "1 (#14)")}`)}
@@ -431,7 +431,7 @@ function diagnosisWorksheet(A = null) {
     <div class="sect">5 · Diagnosis</div>
     <div class="write" style="height:${k ? 32 : 46}px">${ans(k && "Generalized periodontitis, Stage III, Grade C")}</div>
     <div style="border:1.5px solid var(--ink);margin-top:14px;padding:8px 12px;display:flex;align-items:center;gap:16px">
-      <div class="grow"><b>Case code</b><div class="muted" style="font-size:8pt">Measurement A CAL · Measurement B CAL · Stage · Grade (A = 1, B = 2, C = 3)</div></div>
+      <div class="grow"><b>Case code</b><div class="muted" style="font-size:8pt">Measurement A CAL · Stage · Grade (A = 1, B = 2, C = 3)</div></div>
       ${lockStation4().split("").map((d) => `<div class="write" style="width:0.7in;height:${k ? "0.55in" : "0.75in"};display:grid;place-items:center">${k ? `<span class="ans" style="font-size:22pt">${d}</span>` : ""}</div>`).join("")}</div>`);
 }
 
@@ -510,7 +510,7 @@ function hintsDoc() {
     ["Explaining the clinical impact", "Think about two things: how fast the disease may progress, and how well the tissues will heal.", "Diabetes and periodontal inflammation make each other worse. Smoking reduces blood flow to the gums.", "How might reduced blood flow change what the team sees when probing, especially bleeding?"],
   ];
   const S4 = [
-    ["Measurement cards A and B", "CAL is measured from the CEJ, not from the gum line. Where is the gum line compared with the CEJ?", "If the gum has receded below the CEJ, the probe reading misses that distance, so add it. If the gum sits above the CEJ, the reading includes extra tissue, so subtract it.", "These forms record recession as a negative number, so one formula works for every site: CAL = PD − GM. Watch the sign carefully."],
+    ["Measurement A", "CAL is measured from the CEJ, not from the gum line. Where is the gum line compared with the CEJ?", "If the gum has receded below the CEJ, the probe reading misses that distance, so add it. If the gum sits above the CEJ, the reading includes extra tissue, so subtract it.", "These forms record recession as a negative number, so one formula works for every site: CAL = PD − GM. Watch the sign carefully."],
     ["Reading chart sites (e.g. #3 MB)", "Each tooth has three boxes on the buccal side and three on the lingual side.", "The site row labels each box D, B (or L) and M. Teeth on the patient's right show distal first; teeth on the left show mesial first.", "Find the tooth number, then the buccal or lingual rows, then the D/B/M column. Read both the probing depth and the gingival margin in that column."],
     ["Worst interdental CAL", "Staging uses the single worst interdental site: mesial or distal, never the middle of the tooth.", "The deepest pocket is not always the worst attachment loss. A moderate pocket with recession can be worse.", "Scan for interdental sites where a deep probing depth sits next to a negative gingival margin, and calculate those first."],
     ["Teeth lost to periodontitis", "Only teeth lost because of periodontitis count toward staging.", "The chart header explains why each missing tooth was removed.", "Teeth removed for other reasons, such as impaction, don't count."],
@@ -518,7 +518,7 @@ function hintsDoc() {
     ["Radiographs", "You don't need to measure the films. A radiologist has already interpreted them.", "Read the full-mouth series findings under the images. They list the measured sites.", "Look for three things: how far down the root the bone loss goes, whether any defect is angular, and whether bone is missing between the roots of a molar."],
     ["Stage", "Staging isn't on the reference card; recall it from lecture. Start with the worst interdental CAL and the radiographic bone loss. Which stages do they fit?", "When two stages fit, complexity factors (deep pockets, vertical defects, furcations) and tooth loss decide between them.", "Count the teeth lost to periodontitis, then check the medical history and the chart for functional problems such as chewing difficulty, bite collapse or drifting."],
     ["Grade", "Grade estimates how fast the disease is progressing. Start with bone loss relative to age.", "Divide the worst bone loss percentage from the radiographs by the patient's age, then use the reference card.", "Now bring in your Station 3 card. Risk factors can raise the grade even when the ratio alone points lower."],
-    ["Lock code", "The code box on the worksheet lists the four parts in order.", "Every digit is a number you have already worked out on this worksheet.", "The stage is a Roman numeral and the grade is a letter. Convert both to plain numbers (A = 1, B = 2, and so on)."],
+    ["Lock code", "The code box on the worksheet lists the three parts in order.", "Every digit is a number you have already worked out on this worksheet.", "The stage is a Roman numeral and the grade is a letter. Convert both to plain numbers (A = 1, B = 2, and so on)."],
   ];
   const S6 = [
     ["Where to start", "Can treatment succeed if the cause and the risk factors are still there?", "Think about what the patient must understand and change before the first cleaning.", "The first phase is about the patient, not the teeth."],
@@ -616,9 +616,8 @@ function pocketCard() {
         ${li("“Pills and penicillin”", "Glipizide drops sugar; penicillin allergy")}
         ${li("“Ask the doctor”", "Cigarette count is only in the physician note")}
       </ul></div>
-      <div><h4>Station 4 <em>7433</em></h4><ul>
+      <div><h4>Station 4 <em>${lockStation4()}</em></h4><ul>
         ${li("7 “Recession adds”", "A: 5 + 2")}
-        ${li("4 “Coronal subtracts”", "B: 6 − 2")}
         ${li("3 “Stage three”", "")}
         ${li("3 “C is third”", "A = 1, B = 2, C = 3")}
         ${li("“Tooth 3 is the worst”", "7 mm at #3")}
@@ -660,7 +659,7 @@ function pocketCard() {
 
 /* ------------------------------------------------------- One-page answer key */
 function quickKey() {
-  const [ca, cbv] = calCards.map((c) => cal(c.pd, c.gm));
+  const ca = cal(calCards[0].pd, calCards[0].gm);
   const site = (h) => { const d = teeth[h.tooth][h.s]; return `${h.label.replace(" (mid)", "")} <b>${cal(d.pd[h.i], d.gm[h.i])}</b>`; };
   const r = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
   const block = (title, code, rows) => `<div class="qk"><div class="qk-h"><span>${title}</span><span class="qk-code">${code}</span></div><table>${rows.join("")}</table></div>`;
@@ -686,7 +685,8 @@ function quickKey() {
     r("Impact", "Faster progression, slower/poorer healing; smoking hides bleeding on probing"),
   ])}
   ${block("Station 4 · Crack the Perio Code", lockStation4(), [
-    r("Measurements", `A: 5 − (−2) = <b>${ca}</b> &nbsp;·&nbsp; B: 6 − (+2) = <b>${cbv}</b>`),
+    r("Measurement A", `5 − (−2) = <b>${ca}</b> mm`),
+    r("Code", `<b>${lockStation4()}</b> = Measurement A CAL ${ca} · Stage 3 · Grade C = 3`),
     r("Chart sites (CAL)", highlighted.map(site).join(" · ")),
     r("Worst CAL / teeth lost", `${stats.worst} mm at #3 MB · 1 tooth lost to perio (#14; third molars don't count)`),
     r("Extent", `${stats.affected} of ${stats.present} = ${stats.pct}% → generalized`),
@@ -694,7 +694,7 @@ function quickKey() {
     r("Complexity", "PD ≥6 mm ✓ · vertical ≥3 mm ✓ · Class II furcation ✓"),
     r("Stage", "<b>III</b>. Not IV: one tooth lost, no chewing/bite problems, mobility only degree 1"),
     r("Grade", "45 ÷ 48 = 0.94 → B by ratio → modifiers raise it to <b>C</b>"),
-    `<tr class="warn"><td>Common errors</td><td>A = 3 (subtracted recession) · B = 8 (added coronal margin) · stopping at Grade B</td></tr>`,
+    `<tr class="warn"><td>Common errors</td><td>Measurement A = 3 (subtracted recession) · stopping at Grade B · code order wrong</td></tr>`,
   ])}
   ${block("Station 6 · The Final Treatment Plan", "SMILE", [
     r("Card order", treatmentCardsData.map((c) => `${c.phase} ${c.title.replace(" and Risk-Factor Modification", "")} (<b>${c.letter}</b>)`).join("<br>")),
@@ -718,7 +718,7 @@ const STATION_STEPS = [
     "Review the patient’s chart, case clarification, radiographs, and supplemental measurements.",
     "Calculate CAL: <b>CAL = probing depth − signed gingival margin.</b> Negative means apical; positive means coronal.",
     "Complete the diagnosis worksheet and determine the stage and grade.",
-    "Build the code in this order: <b>Measurement A CAL → Measurement B CAL → Stage → Grade.</b> Convert Grade A = 1, B = 2, C = 3.",
+    "Build the code in this order: <b>Measurement A CAL → Stage → Grade.</b> Convert Grade A = 1, B = 2, C = 3.",
     "Show your answers to the game master.",
     "Unlock the box and continue to Station 5.",
   ] },
