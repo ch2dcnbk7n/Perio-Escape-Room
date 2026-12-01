@@ -627,6 +627,61 @@ function hintsDoc() {
       <p class="muted" style="margin-top:8px;font-size:8.4pt">Accept a reasonable earlier referral if the team justifies it with case complexity.</p>`);
 }
 
+function pocketCard() {
+  const li = (cue, ans) => `<li><b>${cue}</b> <span>${ans}</span></li>`;
+  const one = `<div class="pc">
+    <div class="pc-top"><span>Perio Panic · Game makers only</span><span>Cues for Stations 3, 4, 6</span></div>
+    <div class="pc-case">48-year-old diabetic smoker → <b>Generalized periodontitis, Stage III, Grade C</b></div>
+    <div class="pc-cols">
+      <div><h4>Station 3 <em>8212</em></h4><ul>
+        ${li("“Sugar”", "Two diabetes pills = type 2 diabetes")}
+        ${li("“8-2-1-2”", "HbA1c 8.2%, then 12 cigarettes/day")}
+        ${li("“Both over the line”", "HbA1c ≥7% and ≥10 cigs → both Grade C")}
+        ${li("“Pills and penicillin”", "Glipizide drops sugar; penicillin allergy")}
+        ${li("“Ask the doctor”", "Cigarette count is only in the physician note")}
+      </ul></div>
+      <div><h4>Station 4 <em>7433</em></h4><ul>
+        ${li("7 “Recession adds”", "A: 5 + 2")}
+        ${li("4 “Coronal subtracts”", "B: 6 − 2")}
+        ${li("3 “Stage three”", "")}
+        ${li("3 “C is third”", "A = 1, B = 2, C = 3")}
+        ${li("“Tooth 3 is the worst”", "7 mm at #3")}
+        ${li("“Only one counts”", "#14 lost; wisdom teeth don't count")}
+        ${li("“Almost 1, still bumped”", "45 ÷ 48 = 0.94 → B, modifiers → C")}
+        ${li("“Most of the mouth”", "17 of 27 teeth → generalized")}
+        ${li("“3, 19, 30”", "Bone loss · vertical defect · furcation")}
+      </ul></div>
+      <div><h4>Station 6 <em>SMILE</em></h4><ul class="smile">
+        ${li("S", "Start with the patient · education")}
+        ${li("M", "Mechanical cleaning · initial therapy")}
+        ${li("I", "Inspect again · reevaluation")}
+        ${li("L", "Later, if needed · additional treatment")}
+        ${li("E", "Every few months · maintenance")}
+      </ul>
+      <div class="pc-sub">Explanation: <b>“Eat, Allergy, Heal, Recall”</b></div>
+      <div class="pc-small">Ate (glipizide) · penicillin allergy · slower healing · shorter recalls</div></div>
+    </div></div>`;
+  return page(`<style>
+    .pc { height: 4.62in; border: 1.5px solid var(--ink); padding: 0.14in 0.18in; display: flex; flex-direction: column; gap: 6px; }
+    .pc-top { display: flex; justify-content: space-between; background: #b3261e; color: #fff; font: 800 7.4pt var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; }
+    .pc-case { font-size: 11.5pt; border-bottom: 1.5px solid var(--ink); padding-bottom: 5px; }
+    .pc-cols { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 14px; flex: 1; }
+    .pc h4 { margin: 0 0 4px; font: 800 12pt var(--sans); color: #1d3557; display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+    .pc h4 em { font: 800 12pt var(--mono); font-style: normal; color: #b3261e; letter-spacing: .08em; }
+    .pc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+    .pc li { font-size: 9.2pt; line-height: 1.32; }
+    .pc li b { color: var(--ink); }
+    .pc li span { color: var(--muted); display: block; }
+    .pc ul.smile li { display: flex; gap: 6px; align-items: baseline; }
+    .pc ul.smile li b { font: 800 16pt var(--sans); color: #b3261e; width: 20px; flex: 0 0 20px; }
+    .pc ul.smile li span { display: inline; color: var(--ink); }
+    .pc-sub { margin-top: 10px; font-size: 9.6pt; }
+    .pc-small { font-size: 8.6pt; color: var(--muted); }
+    .cutline { border-top: 1.5px dashed #7f8a93; margin: 0.16in 0; position: relative; }
+    .cutline span { position: absolute; left: 50%; top: -7px; transform: translateX(-50%); background: #fff; padding: 0 6px; font-size: 7pt; color: var(--muted); }
+  </style>${one}<div class="cutline"><span>✂ cut here · one card each</span></div>${one}`);
+}
+
 /* ---------------------------------------------------------------- build */
 const docs = [
   ["3A_Medical_History", "Form PER-101", medHistory],
@@ -671,6 +726,7 @@ const GM = path.join(OUT, "game-makers-only");
 fs.mkdirSync(GM, { recursive: true });
 await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), gmKey() + riskForm(ANS3) + diagnosisWorksheet(true) + caseSummary(ANS6) + boardKey(), "Game makers only · Answer key");
 await pdf(path.join(GM, "Game_Makers_Hint_Guide.pdf"), hintsDoc(), "Game makers only · Hint guide");
+await pdf(path.join(GM, "Game_Makers_Pocket_Card.pdf"), pocketCard(), "");
 await browser.close();
 const pages = (f) => execFileSync("pdfinfo", [f]).toString().match(/Pages:\s+(\d+)/)[1];
 for (const f of fs.readdirSync(PRINT)) console.log(f, pages(path.join(PRINT, f)));
