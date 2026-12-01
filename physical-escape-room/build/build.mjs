@@ -577,34 +577,34 @@ const ANS3 = {
 const ANS6 = { a1c: "8.2%", cigs: "12", dx: "Generalized periodontitis, Stage III, Grade C", confirm: "1) Patient has eaten and taken diabetes meds (glipizide → hypoglycemia risk); check glucose if unsure. 2) Penicillin allergy." };
 
 function hintsDoc() {
-  const table = (rows) => `<table class="hint"><tr><th>Where the team is stuck</th><th>Hint 1 · nudge</th><th>Hint 2 · direction</th><th>Hint 3 · nearly the answer</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="h3">${r[3]}</td></tr>`).join("")}</table>`;
+  const table = (rows) => `<table class="hint"><tr><th>Where the team is stuck</th><th>Hint 1 · the concept</th><th>Hint 2 · where to look</th><th>Hint 3 · how to work it out</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="h3">${r[3]}</td></tr>`).join("")}</table>`;
   const S3 = [
-    ["Which systemic condition matters", "Look at what the patient takes, and why.", "Two of the four prescriptions on the pharmacy profile treat the same condition.", "Metformin and glipizide treat type 2 diabetes. The lab report confirms it is not controlled."],
-    ["Finding the HbA1c", "One document holds the results of a blood draw.", "Open the laboratory report and read its first section.", "8.2%, flagged H. The physician's note repeats it."],
-    ["Finding cigarettes per day", "The patient's own form says he smokes, but not how much. Who else asked?", "Read the Social history section of the physician's progress note.", "About 12 cigarettes a day for about 25 years."],
-    ["Grade modifiers", "Each risk factor has a cutoff that changes the grade.", "The Grade C cutoffs are HbA1c 7.0% or higher and 10 or more cigarettes a day.", "Both boxes should be checked."],
-    ["Allergies and medications", "Two documents list the patient's allergies.", "Read the pharmacist's counseling note about the newest prescription.", "Penicillin allergy. Glipizide can cause low blood sugar if the patient skips a meal."],
-    ["Chasing distractors (lipids, ibuprofen, alcohol)", "Is this a recognized grade modifier for periodontitis?", "The 2017 classification names only two grade modifiers.", "Only smoking and diabetes. The lipid values do not change the grade."],
+    ["Which systemic condition matters", "Some systemic conditions change how periodontitis behaves. Is there one in this record that affects blood sugar and healing?", "Every prescription is a clue to a diagnosis. On the pharmacy profile, work out what each medication treats.", "Group the medications by the condition they treat. Look for the condition that has more than one medication and an abnormal lab value to go with it."],
+    ["Finding the HbA1c", "HbA1c reflects average blood sugar over the last 2–3 months. It comes from a blood test, not from the patient.", "Find the document from the laboratory. Results outside the normal range are flagged H (high) or L (low).", "Read the interpretation comment at the bottom of the lab report and decide whether this patient is at the goal it gives."],
+    ["Finding cigarettes per day", "The patient admits he smokes on his intake form, but he never says how much.", "Another clinician interviewed him more recently. Which document did that clinician write?", "Clinicians record tobacco use under Social history. The pack-years estimate there is calculated from the number you need."],
+    ["Grade modifiers", "The 2017 classification names two risk factors that can raise a patient's grade.", "Each has a cutoff: smoking 10 or more cigarettes a day, and HbA1c 7.0% or higher.", "Compare each of the patient's numbers with its own cutoff, one at a time. More than one box can apply."],
+    ["Allergies and medications", "Think about what could go wrong in the dental chair: a reaction to a drug the team gives, or a problem from a drug he already takes.", "Check the allergy lines and the pharmacist's counseling notes.", "One of his newer medications comes with a warning about skipping meals. Why would that matter during a long dental appointment?"],
+    ["Chasing distractors (lipids, ibuprofen, alcohol)", "Not every abnormal finding changes a periodontal grade.", "Only two systemic factors are grade modifiers in the 2017 system.", "If a finding is not one of those two, note it but don't let it change the grade."],
+    ["Explaining the clinical impact", "Think about two things: how fast the disease may progress, and how well the tissues will heal.", "Diabetes and periodontal inflammation make each other worse. Smoking reduces blood flow to the gums.", "How might reduced blood flow change what the team sees when probing, especially bleeding?"],
   ];
   const S4 = [
-    ["Measurement cards A and B", "Is the gingival margin above or below the CEJ?", "A negative margin is recession. CAL = PD − GM, so subtracting a negative adds.", "A: 5 − (−2) = 7 mm. B: 6 − (+2) = 4 mm."],
-    ["Finding chart sites (e.g. #3 MB)", "Use the site row (D · B · M) printed above or below each tooth.", "Teeth on the patient's right read D-B-M left to right; teeth on the left read M-B-D.", "#3 MB is the third box under tooth 3 in the buccal rows: PD 5, GM −2."],
-    ["Shaded-site CAL values", "Same formula as the cards for every site.", "Watch the sign of each gingival margin.", "#3 MB 7 · #8 MF 3 · #15 DL 6 · #19 DL 4 · #27 F 4 · #30 DB 5."],
-    ["Worst interdental CAL", "Look at interdental sites (D and M) where PD is high and the margin is negative.", "Red 6s next to a −1 give 7.", "7 mm (#3 MB; also #3 DB, #13 DB, #15 MB, #31 DB)."],
-    ["Teeth lost to periodontitis", "Not every missing tooth was lost to gum disease.", "Read why each missing tooth was removed (chart header).", "One tooth, #14. The third molars were removed for impaction."],
-    ["Extent", "The tally is printed on the worksheet.", "Divide 17 by 27 and compare with the 30% cutoff.", "63%, so generalized."],
-    ["Radiographs", "The radiologist already interpreted the films.", "Read the Interpretation table under the images.", "45% at #3 mesial (middle third), vertical defect of 3 mm or more on #19 distal, furcation involvement on #30."],
-    ["Stage", "Start with the worst CAL: which stages allow 5 mm or more?", "Stages III and IV both do. What separates them is the number of teeth lost and functional problems.", "Stage III: one tooth lost, no rehabilitation needs. The complexity factors are present."],
-    ["Grade", "Calculate bone loss ÷ age first.", "45 ÷ 48 = 0.94, which alone is Grade B. Now apply the Station 3 modifiers.", "HbA1c 8.2% and 12 cigarettes a day raise it to Grade C."],
-    ["Lock code", "The code box lists the four parts in order.", "Convert the grade letter to a number: A = 1, B = 2, C = 3.", `${lockStation4()}`],
+    ["Measurement cards A and B", "CAL is measured from the CEJ, not from the gum line. Where is the gum line compared with the CEJ?", "If the gum has receded below the CEJ, the probe reading misses that distance, so add it. If the gum sits above the CEJ, the reading includes extra tissue, so subtract it.", "These forms record recession as a negative number, so one formula works for every site: CAL = PD − GM. Watch the sign carefully."],
+    ["Reading chart sites (e.g. #3 MB)", "Each tooth has three boxes on the buccal side and three on the lingual side.", "The site row labels each box D, B (or L) and M. Teeth on the patient's right show distal first; teeth on the left show mesial first.", "Find the tooth number, then the buccal or lingual rows, then the D/B/M column. Read both the probing depth and the gingival margin in that column."],
+    ["Worst interdental CAL", "Staging uses the single worst interdental site: mesial or distal, never the middle of the tooth.", "The deepest pocket is not always the worst attachment loss. A moderate pocket with recession can be worse.", "Scan for interdental sites where a deep probing depth sits next to a negative gingival margin, and calculate those first."],
+    ["Teeth lost to periodontitis", "Only teeth lost because of periodontitis count toward staging.", "The chart header explains why each missing tooth was removed.", "Teeth removed for other reasons, such as impaction, don't count."],
+    ["Extent", "Extent describes how many teeth are involved, not how severe the disease is.", "The cutoff is 30% of the teeth present.", "Turn the tally on your worksheet into a percentage and compare it with 30%."],
+    ["Radiographs", "You don't need to measure the films. A radiologist has already interpreted them.", "Read the Interpretation table under the images. Each film shows one key finding.", "Look for three things: how far down the root the bone loss goes, whether any defect is angular, and whether bone is missing between the roots of a molar."],
+    ["Stage", "Start with the worst interdental CAL and the radiographic bone loss. Which stages do they fit?", "When two stages fit, complexity factors (deep pockets, vertical defects, furcations) and tooth loss decide between them.", "On the reference card, count the teeth lost to periodontitis and check whether the patient has functional problems such as bite collapse or drifting."],
+    ["Grade", "Grade estimates how fast the disease is progressing. Start with bone loss relative to age.", "Divide the worst bone loss percentage from the radiographs by the patient's age, then use the reference card.", "Now bring in your Station 3 card. Risk factors can raise the grade even when the ratio alone points lower."],
+    ["Lock code", "The code box on the worksheet lists the four parts in order.", "Every digit is a number you have already worked out on this worksheet.", "The stage is a Roman numeral and the grade is a letter. Convert both to plain numbers (A = 1, B = 2, and so on)."],
   ];
   const S6 = [
-    ["Where to start", "What must the patient change before therapy can work?", "Risk factors and home care come before instrumentation.", "Phase 1 is Patient Education and Risk-Factor Modification."],
-    ["Middle phases", "You can't judge results until healing has happened.", "Reevaluation always follows initial therapy.", "Phase 2 Initial Therapy, Phase 3 Reevaluation, Phase 4 Additional Treatment if Indicated."],
-    ["Where to end", "Periodontitis is never 'finished.'", "A treated periodontitis patient stays a periodontitis patient.", "Phase 5 is Supportive Periodontal Maintenance."],
-    ["Explaining diabetes and smoking", "Think about appointment day, healing, and long-term follow-up.", "One medication affects the appointment itself; both risk factors affect healing.", "Glipizide hypoglycemia risk; penicillin allergy; poorer healing; shorter maintenance interval for Grade C."],
-    ["Case summary checklist", "What could go wrong in the chair for this patient?", "Look at the pharmacist's note and the allergy line.", "Confirm meal and medication status (glucose), and the penicillin allergy."],
-    ["Final lock", "Flip the cards over once they are in order.", "Read the letters left to right.", "SMILE."],
+    ["Where to start", "Can treatment succeed if the cause and the risk factors are still there?", "Think about what the patient must understand and change before the first cleaning.", "The first phase is about the patient, not the teeth."],
+    ["Middle phases", "You can't judge a treatment until the tissues have had time to heal.", "Some decisions depend on how well the first round of treatment worked.", "Ask which card can only happen after another card's results are known."],
+    ["Where to end", "Is periodontitis ever cured?", "Even after successful treatment, a periodontitis patient needs ongoing care.", "The last phase never really ends."],
+    ["Explaining diabetes and smoking", "Think about before, during and after treatment.", "Before: what could go wrong in the chair? After: how will healing differ? Long term: how often should the patient come back?", "Your Station 3 card applies here: both the treatment alerts and the grade."],
+    ["Case summary checklist", "What two things would you check before seating this patient for treatment?", "Look again at the allergy line and the pharmacist's counseling note.", "One check is about a drug the team might give; the other is about a drug the patient takes and whether he has eaten."],
+    ["Final lock", "The cards have something printed on the back.", "The order of the cards matters.", "Turn the cards over in phase order and read them left to right."],
   ];
   const log = `<table class="grid" style="font-size:9pt"><tr><th>Team / set</th><th>Station 3 hints</th><th>Station 4 hints</th><th>Station 6 hints</th><th>Total</th><th>Escape time</th><th>Notes</th></tr>
     ${["A", "B", "C", "", ""].map((t) => `<tr style="height:34px"><td>${t}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</table>`;
@@ -613,18 +613,66 @@ function hintsDoc() {
       <ul style="margin:0;padding-left:18px;line-height:1.6">
         <li>Offer a hint when a team asks, or when it has been stuck on the same step for about <b>3 minutes</b>.</li>
         <li>Give hints <b>in order</b>: Hint 1 first, then Hint 2, then Hint 3. Read the hint aloud; don't hand over this sheet.</li>
-        <li>Hint 3 nearly gives the answer. Before giving it, ask the team to explain their reasoning so the review still happens.</li>
+        <li>No hint gives the answer. Hint 1 explains the concept, Hint 2 points to where to look, and Hint 3 shows how to work it out. The team still finds the answer.</li>
+        <li>If a team is still stuck after Hint 3, ask them to talk through their reasoning aloud. Their explanation usually shows where they went wrong.</li>
         <li>Suggested rule: each hint adds 1 minute to the team's time. Record every hint in the log below for the research data.</li>
         <li>Answers, lock codes and completed forms are in the separate <b>Game Makers Answer Key</b>.</li>
       </ul>
-      <div class="sect">Lock codes at a glance</div>
-      <table class="grid" style="width:60%"><tr><td>Station 3 → 4 (optional)</td><td class="mono"><b>8212</b></td></tr><tr><td>Station 4 → 5</td><td class="mono"><b>${lockStation4()}</b></td></tr><tr><td>Station 6 final box</td><td class="mono"><b>SMILE</b></td></tr></table>
       <div class="sect">Hint log</div>${log}`)
     + page(`${gmbar("Hints · Station 3")}<h2 style="margin-bottom:8px">Station 3 · Patient Medical Mystery</h2>${table(S3)}
       <p class="muted" style="margin-top:8px;font-size:8.4pt">Documents: 3A Medical History · 3B Medication Profile · 3C Laboratory Report · 3D Physician Progress Note · 3E Risk Assessment Form (students complete).</p>`)
     + page(`${gmbar("Hints · Station 4")}<h2 style="margin-bottom:8px">Station 4 · Crack the Perio Code</h2>${table(S4)}`)
     + page(`${gmbar("Hints · Station 6")}<h2 style="margin-bottom:8px">Station 6 · The Final Treatment Plan</h2>${table(S6)}
       <p class="muted" style="margin-top:8px;font-size:8.4pt">Accept a reasonable earlier referral if the team justifies it with case complexity.</p>`);
+}
+
+function pocketHintCard() {
+  const li = (step, hint) => `<li><b>${step}</b> <span>${hint}</span></li>`;
+  const one = `<div class="pc">
+    <div class="pc-top"><span>Perio Panic · Game makers only</span><span>Hints · none give the answer</span></div>
+    <div class="pc-case">Give the smallest hint that gets the team moving again. Ask them to explain their thinking first.</div>
+    <div class="pc-cols">
+      <div><h4>Station 3</h4><ul>
+        ${li("Condition", "Each prescription points to a diagnosis. What do they treat?")}
+        ${li("HbA1c", "It's a blood test. Find the flagged value and compare it with the goal on the report.")}
+        ${li("Cigarettes", "He never says how many. Who else interviewed him? Check Social history.")}
+        ${li("Modifiers", "Two factors, each with a cutoff (smoking ≥10/day, HbA1c ≥7%). Check each one.")}
+        ${li("Alerts", "What could go wrong in the chair? Allergies and the pharmacist's warning.")}
+        ${li("Distractors", "Only smoking and diabetes change the grade.")}
+      </ul></div>
+      <div><h4>Station 4</h4><ul>
+        ${li("CAL", "Measure from the CEJ. Recession: add it. Gum above the CEJ: subtract it. Watch the sign.")}
+        ${li("Chart", "Tooth → buccal or lingual rows → D/B/M column.")}
+        ${li("Worst site", "Interdental only. Deep pocket plus recession is worst.")}
+        ${li("Teeth lost", "Only teeth lost to perio count. Read why each is missing.")}
+        ${li("Extent", "Turn the tally into a % and compare with 30%.")}
+        ${li("X-rays", "Read the findings: how deep? angular? between roots?")}
+        ${li("Stage", "Worst CAL and bone loss first; complexity and tooth loss decide.")}
+        ${li("Grade", "Bone loss ÷ age, then add the Station 3 risk factors.")}
+        ${li("Code", "Follow the order in the code box; turn numerals and letters into numbers.")}
+      </ul></div>
+      <div><h4>Station 6</h4><ul>
+        ${li("Start", "Fix the cause and the patient's habits before treating the teeth.")}
+        ${li("Middle", "You can't judge treatment before healing. Which card depends on another's results?")}
+        ${li("End", "Periodontitis is managed for life.")}
+        ${li("Explain", "Before: chair safety. After: healing. Long term: how often to recall.")}
+        ${li("Checklist", "One drug the team might give; one drug he takes and whether he ate.")}
+        ${li("Lock", "Flip the cards in phase order.")}
+      </ul></div>
+    </div></div>`;
+  return page(`<style>
+    .pc { height: 4.62in; border: 1.5px solid var(--ink); padding: 0.14in 0.18in; display: flex; flex-direction: column; gap: 6px; }
+    .pc-top { display: flex; justify-content: space-between; background: #1d3557; color: #fff; font: 800 7.4pt var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; }
+    .pc-case { font-size: 9pt; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding-bottom: 5px; }
+    .pc-cols { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 14px; flex: 1; }
+    .pc h4 { margin: 0 0 4px; font: 800 11.5pt var(--sans); color: #1d3557; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+    .pc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+    .pc li { font-size: 9.1pt; line-height: 1.32; }
+    .pc li b { color: var(--ink); }
+    .pc li span { color: #3a4650; }
+    .cutline { border-top: 1.5px dashed #7f8a93; margin: 0.16in 0; position: relative; }
+    .cutline span { position: absolute; left: 50%; top: -7px; transform: translateX(-50%); background: #fff; padding: 0 6px; font-size: 7pt; color: var(--muted); }
+  </style>${one}<div class="cutline"><span>✂ cut here · one card each</span></div>${one}`);
 }
 
 function pocketCard() {
@@ -726,7 +774,8 @@ const GM = path.join(OUT, "game-makers-only");
 fs.mkdirSync(GM, { recursive: true });
 await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), gmKey() + riskForm(ANS3) + diagnosisWorksheet(true) + caseSummary(ANS6) + boardKey(), "Game makers only · Answer key");
 await pdf(path.join(GM, "Game_Makers_Hint_Guide.pdf"), hintsDoc(), "Game makers only · Hint guide");
-await pdf(path.join(GM, "Game_Makers_Pocket_Card.pdf"), pocketCard(), "");
+await pdf(path.join(GM, "Game_Makers_Pocket_Hint_Card.pdf"), pocketHintCard(), "");
+await pdf(path.join(GM, "Game_Makers_Answer_Cue_Card.pdf"), pocketCard(), "");
 await browser.close();
 const pages = (f) => execFileSync("pdfinfo", [f]).toString().match(/Pages:\s+(\d+)/)[1];
 for (const f of fs.readdirSync(PRINT)) console.log(f, pages(path.join(PRINT, f)));
