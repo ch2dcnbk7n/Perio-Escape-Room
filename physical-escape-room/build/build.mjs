@@ -260,14 +260,14 @@ function riskForm(A = null) {
     <div class="doctitle">Periodontal Risk Assessment</div>${ptBanner(["Date", "11/02/2026"])}
     <div style="display:flex;flex-direction:column;gap:10px">
       <div class="sect" style="margin:4px 0 0">Systemic and behavioral risk factors</div>
-      <div class="row">${f("Relevant systemic condition", 24, A?.cond)}${f("Most recent HbA1c", 24, A?.a1c)}${f("Cigarettes per day", 24, A?.cigs)}</div>
+      <div class="row">${f("Relevant systemic condition", 44, A?.cond)}${f("Most recent HbA1c", 44, A?.a1c)}${f("Cigarettes per day", 44, A?.cigs)}</div>
       <div><div style="font-size:8.4pt;font-weight:600;margin-bottom:4px">Grade modifiers present</div>
         <div>${cb(k, k)} HbA1c 7.0% or higher &nbsp;&nbsp;&nbsp; ${cb(k, k)} 10 or more cigarettes per day &nbsp;&nbsp;&nbsp; ${cb(0)} None</div></div>
       <div class="sect" style="margin:6px 0 0">Alerts for treatment</div>
-      ${f("Allergies", 24, A?.allergy)}
-      ${f("Medications that affect dental treatment", 24, A?.meds)}
+      ${f("Allergies", 44, A?.allergy)}
+      ${f("Medications that affect dental treatment", 56, A?.meds)}
       <div class="sect" style="margin:6px 0 0">Clinical impact</div>
-      ${f("How may these findings affect periodontal disease progression and healing?", 90, A?.impact)}
+      ${f("How may these findings affect periodontal disease progression and healing?", 170, A?.impact)}
     </div>
     <div class="sig" style="margin-top:22px"><div><div class="line"></div><small>Student provider(s)</small></div><div style="flex:.6"><div class="line"></div><small>Faculty</small></div></div>`);
 }
@@ -362,7 +362,7 @@ function calFigure(pd, gm) {
 function measurements() {
   const block = (c) => `<div class="row" style="border:1px solid var(--rule);padding:10px 12px;align-items:center;gap:18px">${calFigure(c.pd, c.gm)}
     <div class="grow"><div style="font:700 7.4pt var(--sans);letter-spacing:.1em;color:var(--muted)">MEASUREMENT ${c.id}</div><div style="font-size:13pt;font-weight:700;margin:2px 0 6px">Tooth #${c.tooth} · ${c.site}</div>
-    <table class="kv"><tr><td>Probing depth</td><td class="mono"><b>${c.pd} mm</b></td></tr><tr><td>Gingival margin</td><td class="mono"><b>${c.gm > 0 ? "+" : ""}${c.gm} mm</b></td></tr><tr><td>Note</td><td>${c.note}</td></tr><tr><td><b style="color:var(--ink)">CAL</b></td><td><span class="write" style="width:0.9in;display:inline-block;vertical-align:middle"></span> mm</td></tr></table></div></div>`;
+    <table class="kv"><tr><td>Probing depth</td><td class="mono"><b>${c.pd} mm</b></td></tr><tr><td>Gingival margin</td><td class="mono"><b>${c.gm > 0 ? "+" : ""}${c.gm} mm</b></td></tr><tr><td><b style="color:var(--ink)">CAL</b></td><td><span class="write" style="width:1.3in;height:36px;display:inline-block;vertical-align:middle"></span> mm</td></tr></table></div></div>`;
   return page(`${letterhead("clinic", "Form PER-121<br>Supplemental Measurements")}${phi}
     <div class="doctitle">Supplemental Clinical Measurements</div>${ptBanner(["Recorded", "11/02/2026"])}
     <div style="display:flex;flex-direction:column;gap:12px">${calCards.map(block).join("")}</div>
@@ -408,9 +408,9 @@ function classificationRef() {
 
 function diagnosisWorksheet(A = null) {
   const k = !!A;
-  const w = (wd = "0.7in", v) => `<span class="write" style="display:inline-block;min-width:${wd};height:20px;vertical-align:-6px;text-align:center">${ans(v)}</span>`;
+  const w = (wd = "0.7in", v) => `<span class="write" style="display:inline-block;min-width:calc(${wd} * 1.45);height:30px;vertical-align:-11px;text-align:center;line-height:26px">${ans(v)}</span>`;
   const c = (on) => cb(k && on, k);
-  const row = (inner) => `<div style="margin:6px 0">${inner}</div>`;
+  const row = (inner) => `<div style="margin:${k ? 3 : 6}px 0;line-height:${k ? 1.6 : 1.9}">${inner}</div>`;
   const site = (h) => { const d = teeth[h.tooth][h.s]; return cal(d.pd[h.i], d.gm[h.i]); };
   return page(`${k ? gmbar("Answer key · Form PER-125") : ""}${letterhead("clinic", "Form PER-125<br>Diagnosis Worksheet")}${phi}
     <div class="doctitle">Periodontal Diagnosis Worksheet</div>${ptBanner(["Date", "11/02/2026"])}
@@ -429,10 +429,10 @@ function diagnosisWorksheet(A = null) {
     ${row(`Grade modifiers (Form PER-114): HbA1c ${w("0.55in", k && "8.2%")} · cigarettes/day ${w("0.5in", k && "12")}`)}
     ${row(`<b>Grade</b> &nbsp;${c(0)} A &nbsp;${c(0)} B &nbsp;${c(1)} C`)}
     <div class="sect">5 · Diagnosis</div>
-    <div class="write" style="height:28px">${ans(k && "Generalized periodontitis, Stage III, Grade C")}</div>
+    <div class="write" style="height:${k ? 32 : 46}px">${ans(k && "Generalized periodontitis, Stage III, Grade C")}</div>
     <div style="border:1.5px solid var(--ink);margin-top:14px;padding:8px 12px;display:flex;align-items:center;gap:16px">
       <div class="grow"><b>Case code</b><div class="muted" style="font-size:8pt">Measurement A CAL · Measurement B CAL · Stage · Grade (A = 1, B = 2, C = 3)</div></div>
-      ${lockStation4().split("").map((d) => `<div class="write" style="width:0.5in;height:0.55in;display:grid;place-items:center">${k ? `<span class="ans" style="font-size:22pt">${d}</span>` : ""}</div>`).join("")}</div>`);
+      ${lockStation4().split("").map((d) => `<div class="write" style="width:0.7in;height:${k ? "0.55in" : "0.75in"};display:grid;place-items:center">${k ? `<span class="ans" style="font-size:22pt">${d}</span>` : ""}</div>`).join("")}</div>`);
 }
 
 /* ------------------------------------------------------------- Station 6 */
@@ -460,7 +460,7 @@ function caseSummary(A = null) {
       <tr><td>Occlusion / function</td><td>27 teeth present; stable occlusion; no drifting, flaring, bite collapse or chewing difficulty</td></tr>
       <tr><td>Radiographic</td><td>Bone loss into the middle third (worst #3 mesial); angular defect #19 distal; furcation radiolucency #30</td></tr></table>
     <div class="sect">To be completed by the treatment team</div>
-    <table class="kv">${f("Most recent HbA1c", 24, A?.a1c)}${f("Cigarettes per day", 24, A?.cigs)}${f("Periodontal diagnosis", 28, A?.dx)}${f("Confirm before each appointment", 44, A?.confirm)}</table>
+    <table class="kv">${f("Most recent HbA1c", 38, A?.a1c)}${f("Cigarettes per day", 38, A?.cigs)}${f("Periodontal diagnosis", 48, A?.dx)}${f("Confirm before each appointment", 90, A?.confirm)}</table>
     <div class="sig" style="margin-top:20px"><div><div class="line"></div><small>Student provider(s)</small></div><div style="flex:.6"><div class="line"></div><small>Faculty</small></div></div>`);
 }
 
@@ -478,7 +478,7 @@ function boardHead(big) {
     <div class="row" style="align-items:center;margin:6px 0 10px;gap:16px;font-size:${big ? 11 : 9.5}pt">
       <div class="doctitle" style="margin:0;font-size:${big ? 22 : 15}pt">Periodontal Treatment Plan</div>
       <div style="margin-left:auto">Patient: <b>Delaney, Robert</b> · 48 / M · MRN ${P.id}</div></div>
-    <div style="border:1.5px solid var(--ink);padding:6px 10px;display:flex;gap:20px;font-size:${big ? 11 : 9.5}pt"><b>Diagnosis</b><span>______________ periodontitis, Stage ____ , Grade ____</span><span style="margin-left:auto">HbA1c _____ % · _____ cigarettes/day</span></div>`;
+    <div style="border:1.5px solid var(--ink);padding:6px 10px;display:flex;gap:20px;font-size:${big ? 11 : 9.5}pt"><b>Diagnosis</b><span><span style="display:inline-block;width:1.7in;border-bottom:1px solid #7f8a93;height:22px"></span> periodontitis, Stage <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span> Grade <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span></span><span style="margin-left:auto">HbA1c <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span> % · <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span> cigarettes/day</span></div>`;
 }
 const slot = (n) => `<div class="slot"><div class="ph">Phase ${n}</div><small>Place card</small></div>`;
 const arrow = `<div class="arrow">→</div>`;
