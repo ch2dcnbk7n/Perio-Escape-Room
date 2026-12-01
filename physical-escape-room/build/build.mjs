@@ -504,7 +504,8 @@ function hintsDoc() {
     ["Finding the HbA1c", "HbA1c reflects average blood sugar over the last 2–3 months. It comes from a blood test, not from the patient.", "Find the document from the laboratory. Results outside the normal range are flagged H (high) or L (low).", "Read the interpretation comment at the bottom of the lab report and decide whether this patient is at the goal it gives."],
     ["Finding cigarettes per day", "The patient admits he smokes on his intake form, but he never says how much.", "Another clinician interviewed him more recently. Which document did that clinician write?", "Clinicians record tobacco use under Social history. The pack-years estimate there is calculated from the number you need."],
     ["Grade modifiers", "The 2017 classification names two risk factors that can raise a patient's grade.", "Each has a cutoff: smoking 10 or more cigarettes a day, and HbA1c 7.0% or higher.", "Compare each of the patient's numbers with its own cutoff, one at a time. More than one box can apply."],
-    ["Allergies and medications", "Think about what could go wrong in the dental chair: a reaction to a drug the team gives, or a problem from a drug he already takes.", "Check the allergy lines and the pharmacist's counseling notes.", "One of his newer medications comes with a warning about skipping meals. Why would that matter during a long dental appointment?"],
+    ["Allergies", "Think about drugs the dental team might give him.", "Two documents list his allergies: the medical history and the pharmacy profile.", "Look for a reaction recorded next to a drug name."],
+    ["Medications that affect treatment", "Think about a problem one of his own drugs could cause in the dental chair.", "Read the pharmacist's counseling note about his newest prescription.", "That medication comes with a warning about skipping meals. Why would that matter during a long appointment?"],
     ["Chasing distractors (lipids, ibuprofen, alcohol)", "Not every abnormal finding changes a periodontal grade.", "Only two systemic factors are grade modifiers in the 2017 system.", "If a finding is not one of those two, note it but don't let it change the grade."],
     ["Explaining the clinical impact", "Think about two things: how fast the disease may progress, and how well the tissues will heal.", "Diabetes and periodontal inflammation make each other worse. Smoking reduces blood flow to the gums.", "How might reduced blood flow change what the team sees when probing, especially bleeding?"],
   ];
@@ -515,7 +516,7 @@ function hintsDoc() {
     ["Teeth lost to periodontitis", "Only teeth lost because of periodontitis count toward staging.", "The chart header explains why each missing tooth was removed.", "Teeth removed for other reasons, such as impaction, don't count."],
     ["Extent", "Extent describes how many teeth are involved, not how severe the disease is.", "The cutoff is 30% of the teeth present.", "Turn the tally on your worksheet into a percentage and compare it with 30%."],
     ["Radiographs", "You don't need to measure the films. A radiologist has already interpreted them.", "Read the full-mouth series findings under the images. They list the measured sites.", "Look for three things: how far down the root the bone loss goes, whether any defect is angular, and whether bone is missing between the roots of a molar."],
-    ["Stage", "Start with the worst interdental CAL and the radiographic bone loss. Which stages do they fit?", "When two stages fit, complexity factors (deep pockets, vertical defects, furcations) and tooth loss decide between them.", "Count the teeth lost to periodontitis, then check the medical history and the chart for functional problems such as chewing difficulty, bite collapse or drifting."],
+    ["Stage", "Staging isn't on the reference card; recall it from lecture. Start with the worst interdental CAL and the radiographic bone loss. Which stages do they fit?", "When two stages fit, complexity factors (deep pockets, vertical defects, furcations) and tooth loss decide between them.", "Count the teeth lost to periodontitis, then check the medical history and the chart for functional problems such as chewing difficulty, bite collapse or drifting."],
     ["Grade", "Grade estimates how fast the disease is progressing. Start with bone loss relative to age.", "Divide the worst bone loss percentage from the radiographs by the patient's age, then use the reference card.", "Now bring in your Station 3 card. Risk factors can raise the grade even when the ratio alone points lower."],
     ["Lock code", "The code box on the worksheet lists the four parts in order.", "Every digit is a number you have already worked out on this worksheet.", "The stage is a Roman numeral and the grade is a letter. Convert both to plain numbers (A = 1, B = 2, and so on)."],
   ];
@@ -524,6 +525,8 @@ function hintsDoc() {
     ["Middle phases", "You can't judge a treatment until the tissues have had time to heal.", "Some decisions depend on how well the first round of treatment worked.", "Ask which card can only happen after another card's results are known."],
     ["Where to end", "Is periodontitis ever cured?", "Even after successful treatment, a periodontitis patient needs ongoing care.", "The last phase never really ends."],
     ["Explaining diabetes and smoking", "Think about before, during and after treatment.", "Before: what could go wrong in the chair? After: how will healing differ? Long term: how often should the patient come back?", "Your Station 3 card applies here: both the treatment alerts and the grade."],
+    ["Case summary boxes", "These boxes collect answers you already have.", "HbA1c and cigarettes come from your Station 3 form; the diagnosis comes from your Station 4 worksheet.", "Copy them exactly as you found them."],
+    ["When additional treatment is needed", "Initial therapy doesn't fix every site.", "Reevaluation shows which sites still have deep pockets or bleeding.", "Look back at the chart and radiographs: which defects are hard to clean without surgery?"],
     ["Final lock", "The cards have something printed on the back.", "The order of the cards matters.", "Turn the cards over in phase order and read them left to right."],
   ];
   const log = `<table class="grid" style="font-size:9pt"><tr><th>Team / set</th><th>Station 3 hints</th><th>Station 4 hints</th><th>Station 6 hints</th><th>Total</th><th>Escape time</th><th>Notes</th></tr>
@@ -557,8 +560,11 @@ function pocketHintCard() {
         ${li("HbA1c", "It's a blood test. Find the flagged value and compare it with the goal on the report.")}
         ${li("Cigarettes", "He never says how many. Who else interviewed him? Check Social history.")}
         ${li("Modifiers", "Two factors, each with a cutoff (smoking ≥10/day, HbA1c ≥7%). Check each one.")}
-        ${li("Alerts", "What could go wrong in the chair? Allergies and the pharmacist's warning.")}
+        ${li("Allergies", "Two documents list them. What could the team not give him?")}
+        ${li("Medications", "Read the pharmacist's note on his newest prescription.")}
+        ${li("Impact", "How fast could it progress, and how well will he heal?")}
         ${li("Distractors", "Only smoking and diabetes change the grade.")}
+        ${li("Move on", "Completed Risk Assessment form → Station 4.")}
       </ul></div>
       <div><h4>Station 4</h4><ul>
         ${li("CAL", "Measure from the CEJ. Recession: add it. Gum above the CEJ: subtract it. Watch the sign.")}
@@ -566,27 +572,30 @@ function pocketHintCard() {
         ${li("Worst site", "Interdental only. Deep pocket plus recession is worst.")}
         ${li("Teeth lost", "Only teeth lost to perio count. Read why each is missing.")}
         ${li("Extent", "Turn the tally into a % and compare with 30%.")}
-        ${li("X-rays", "Read the findings: how deep? angular? between roots?")}
-        ${li("Stage", "Worst CAL and bone loss first; complexity and tooth loss decide.")}
+        ${li("X-rays", "Read the full-mouth series findings under the films.")}
+        ${li("Stage", "Recall the stages from lecture. CAL and bone loss first; tooth loss and function decide.")}
         ${li("Grade", "Bone loss ÷ age, then add the Station 3 risk factors.")}
         ${li("Code", "Follow the order in the code box; turn numerals and letters into numbers.")}
+        ${li("Move on", "Case code opens the lock → Station 5.")}
       </ul></div>
       <div><h4>Station 6</h4><ul>
+        ${li("Case summary", "Copy your answers from Stations 3 and 4 into the boxes.")}
         ${li("Start", "Fix the cause and the patient's habits before treating the teeth.")}
         ${li("Middle", "You can't judge treatment before healing. Which card depends on another's results?")}
         ${li("End", "Periodontitis is managed for life.")}
         ${li("Explain", "Before: chair safety. After: healing. Long term: how often to recall.")}
+        ${li("Extra treatment", "What if some sites haven't healed at reevaluation?")}
         ${li("Lock", "Flip the cards in phase order.")}
       </ul></div>
     </div></div>`;
   return page(`<style>
     .pc { height: 4.62in; border: 1.5px solid var(--ink); padding: 0.14in 0.18in; display: flex; flex-direction: column; gap: 6px; }
     .pc-top { display: flex; justify-content: space-between; background: #1d3557; color: #fff; font: 800 7.4pt var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; }
-    .pc-case { font-size: 9pt; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding-bottom: 5px; }
+    .pc-case { font-size: 8.2pt; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding-bottom: 5px; }
     .pc-cols { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 14px; flex: 1; }
-    .pc h4 { margin: 0 0 4px; font: 800 11.5pt var(--sans); color: #1d3557; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
-    .pc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
-    .pc li { font-size: 9.1pt; line-height: 1.32; }
+    .pc h4 { margin: 0 0 3px; font: 800 10.5pt var(--sans); color: #1d3557; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+    .pc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.5px; }
+    .pc li { font-size: 7.9pt; line-height: 1.26; }
     .pc li b { color: var(--ink); }
     .pc li span { color: #3a4650; }
     .cutline { border-top: 1.5px dashed #7f8a93; margin: 0.16in 0; position: relative; }
