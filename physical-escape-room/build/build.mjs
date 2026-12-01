@@ -714,6 +714,47 @@ function pocketCard() {
   </style>${one}<div class="cutline"><span>✂ cut here · one card each</span></div>${one}`);
 }
 
+/* ------------------------------------------------------- Station instruction sheets */
+const STATION_STEPS = [
+  { n: 3, title: "Patient Medical Mystery", steps: [
+    "Review the patient’s medical history, medications, lab report, and physician’s note.",
+    "Identify the relevant medical condition, HbA1c, and cigarettes smoked per day.",
+    "Complete the Periodontal Risk Assessment form.",
+    "Explain how these findings affect periodontal disease and healing.",
+    "Show your answers to the game master.",
+    "Carry your completed risk form to Station 4.",
+  ] },
+  { n: 4, title: "Crack the Perio Code", steps: [
+    "Review the patient’s chart, case clarification, radiographs, and supplemental measurements.",
+    "Calculate CAL: <b>CAL = probing depth − signed gingival margin.</b> Negative means apical; positive means coronal.",
+    "Complete the diagnosis worksheet and determine the stage and grade.",
+    "Build the code in this order: <b>Measurement A CAL → Measurement B CAL → Stage → Grade.</b> Convert Grade A = 1, B = 2, C = 3.",
+    "Show your answers to the game master.",
+    "Unlock the box and continue to Station 5.",
+  ] },
+  { n: 6, title: "The Final Treatment Plan", steps: [
+    "Review the patient summary and periodontal diagnosis.",
+    "Read all five treatment cards.",
+    "Arrange the cards in the correct treatment sequence on the board.",
+    "Explain how diabetes and smoking affect the plan and when additional treatment is needed.",
+    "Show your plan to the game master.",
+    "Turn the cards over in the correct order to reveal the final word and complete the escape room.",
+  ] },
+];
+function stationSheets() {
+  return STATION_STEPS.map((st) => page(`<div style="height:9.75in;display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1d3557;padding-bottom:10px">
+      <div style="font:700 10pt var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#1d3557">Perio Panic · The Race to Save the Smile</div>
+      <div style="font:600 9pt var(--sans);color:var(--muted)">DEN 624 Periodontology I</div></div>
+    <div style="margin:0.42in 0 0.42in;display:flex;align-items:center;gap:0.3in">
+      <div style="width:1.35in;height:1.35in;border-radius:50%;background:#1d3557;color:#fff;display:grid;place-items:center;font:800 64pt/1 var(--sans);flex:0 0 auto">${st.n}</div>
+      <div><div style="font:800 15pt var(--sans);letter-spacing:.14em;color:var(--muted);text-transform:uppercase">Station ${st.n}</div>
+      <h1 style="font:800 36pt/1.06 var(--sans);text-transform:uppercase;color:var(--ink);margin-top:2px">${st.title}</h1></div></div>
+    <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.3in;flex:1">
+      ${st.steps.map((t, i) => `<li style="display:flex;gap:0.22in;align-items:flex-start"><span style="flex:0 0 0.62in;height:0.62in;border:3px solid #1d3557;border-radius:50%;display:grid;place-items:center;font:800 21pt var(--sans);color:#1d3557">${i + 1}</span><span style="font:400 20.5pt/1.36 var(--sans);padding-top:5px">${t}</span></li>`).join("")}
+    </ol></div>`)).join("");
+}
+
 /* ---------------------------------------------------------------- build */
 const docs = [
   ["3A_Medical_History", "Form PER-101", medHistory],
@@ -752,6 +793,7 @@ for (const [name, foot, fn] of docs) {
   files.push(f);
 }
 await pdf(path.join(PRINT, "Optional_Completion_Certificate.pdf"), certificate(), "");
+await pdf(path.join(OUT, "Station_Instructions_3-4-6.pdf"), stationSheets(), "");
 execFileSync("pdfunite", [...files, path.join(OUT, "Perio_Panic_Stations_3-4-6_Print_Packet.pdf")]);
 const GM = path.join(OUT, "game-makers-only");
 fs.mkdirSync(GM, { recursive: true });
