@@ -21,9 +21,9 @@ Keep everything in `game-makers-only/` away from the stations.
 | 3D | Physician Progress Note | 1 | The only place 12 cigarettes/day appears |
 | 3E | Periodontal Risk Assessment (Form PER-114) | 1 | Blank form students fill in; travels to Station 4 |
 | 4A | Periodontal Chart (Form PER-120) | 1 | Landscape |
-| 4B | Radiographic Examination | 1 | Real radiographs from Wikimedia Commons (CC BY-SA) plus a radiologist's interpretation |
+| 4B | Radiographic Examination | 1 | Real radiographs from Wikimedia Commons (CC BY-SA) plus the full-mouth series findings |
 | 4C | Supplemental Clinical Measurements (Form PER-121) | 1 | Measurements A and B feed the lock |
-| 4D | Staging and Grading Reference | 1 | Matches the DEN 624 lecture slides |
+| 4D | Grading Reference | 1 | Grade table, extent cutoff and diagnosis format; staging is left for students to recall |
 | 4E | Periodontal Diagnosis Worksheet (Form PER-125) | 1 | Blank form students fill in |
 | 6A | Case Summary for Treatment Planning (Form PER-130) | 1 | |
 | 6B | Treatment Cards | 1 | Single-sided. Cut out each strip, fold on the red line so the letter is on the back, then glue or laminate |

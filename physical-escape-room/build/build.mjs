@@ -60,7 +60,7 @@ th, td { text-align: left; vertical-align: top; }
 .grid td { padding: 4px 6px; border-bottom: 1px solid var(--rule); }
 .cb { display: inline-block; width: 9px; height: 9px; border: 1.1px solid var(--ink); vertical-align: -1px; margin-right: 4px; position: relative; }
 .cb.on::after { content: ""; position: absolute; left: 2px; top: -1px; width: 3.5px; height: 6.5px; border: solid var(--ink); border-width: 0 1.6px 1.6px 0; transform: rotate(40deg); }
-.yn td { padding: 3px 6px; border-bottom: 1px solid #e2e6ea; font-size: 8.8pt; }
+.yn td { padding: 2px 6px; border-bottom: 1px solid #e2e6ea; font-size: 8.6pt; }
 .yn td.c { width: 30px; text-align: center; }
 .yn th { font-size: 6.6pt; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; }
 .hand { font-family: var(--serif); font-style: italic; color: #1f3a8a; font-size: 10.5pt; }
@@ -151,7 +151,7 @@ function medHistory() {
   const right = [
     ["Do you currently smoke or use tobacco?", 1], ["Do you drink alcohol?", 1], ["Are you under a physician's care now?", 1],
     ["Hospitalized in the last 5 years?", 0], ["Do your gums bleed when you brush?", 1], ["Have you lost a tooth because it was loose?", 1],
-    ["Do you have a dry mouth?", 0], ["Bad breath or a bad taste in your mouth?", 1], ["Ever taken a bisphosphonate (bone medication)?", 0], ["Pregnant or nursing?", null],
+    ["Do you have a dry mouth?", 0], ["Bad breath or a bad taste in your mouth?", 1], ["Ever taken a bisphosphonate (bone medication)?", 0], ["Any trouble chewing, or has your bite changed?", 0], ["Have any teeth shifted, spread apart or flared?", 0], ["Pregnant or nursing?", null],
   ];
   const yn = (rows) => `<table class="yn"><tr><th></th><th class="c">Yes</th><th class="c">No</th></tr>${rows.map(([q, v]) => `<tr><td>${q}</td><td class="c">${v === null ? "<span class='muted'>N/A</span>" : cb(v === 1)}</td><td class="c">${v === null ? "" : cb(v === 0)}</td></tr>`).join("")}</table>`;
   return page(`${letterhead("clinic", "Form PER-101<br>Health History Questionnaire")}${phi}
@@ -322,7 +322,7 @@ function perioChart(answers = false) {
   return page(`${letterhead("clinic", `Form PER-120<br>Comprehensive Periodontal Examination${answers ? "<br><b style='color:#b3261e'>ANSWER KEY · CAL completed</b>" : ""}`)}
     <div class="row" style="align-items:center;margin:6px 0 6px"><div class="doctitle" style="margin:0">Periodontal Chart</div>
       <div class="pt" style="margin:0 0 0 auto;flex:1;max-width:7.4in"><div><b>Patient name</b>Delaney, Robert</div><div><b>Date of birth</b>${P.dob}</div><div><b>Age / Sex</b>48 / M</div><div><b>MRN</b>${P.id}</div><div><b>Exam date</b>11/02/2026</div></div></div>
-    <div style="font-size:7.4pt;margin-bottom:5px"><b>Missing:</b> #1, #16, #17, #32 (third molars, extracted age 19, impacted) · <b>#14</b> (extracted 2023, mobile tooth with gingival swelling)</div>
+    <div style="font-size:7.4pt;margin-bottom:5px"><b>Missing:</b> #1, #16, #17, #32 (third molars, extracted age 19, impacted) · <b>#14</b> (extracted 2023, mobile tooth with gingival swelling) &nbsp;·&nbsp; <b>Occlusion/function:</b> stable; no drifting, flaring or bite collapse; no masticatory complaints; #14 ridge without significant defect</div>
     <div style="font:700 7pt var(--sans);letter-spacing:.1em;margin:2px 0">MAXILLARY</div>
     ${chartArch(MAX, true, answers)}
     <div style="font:700 7pt var(--sans);letter-spacing:.1em;margin:7px 0 2px">MANDIBULAR</div>
@@ -366,12 +366,6 @@ function measurements() {
   return page(`${letterhead("clinic", "Form PER-121<br>Supplemental Measurements")}${phi}
     <div class="doctitle">Supplemental Clinical Measurements</div>${ptBanner(["Recorded", "11/02/2026"])}
     <div style="display:flex;flex-direction:column;gap:12px">${calCards.map(block).join("")}</div>
-    <div class="sect">Recording convention</div>
-    <table class="grid"><tr><th>Gingival margin position</th><th>Recorded as</th><th>Clinical attachment loss</th></tr>
-      <tr><td>At the CEJ</td><td class="mono">0</td><td>CAL = probing depth</td></tr>
-      <tr><td>Apical to the CEJ (recession)</td><td class="mono">negative (−)</td><td>CAL = probing depth + recession</td></tr>
-      <tr><td>Coronal to the CEJ</td><td class="mono">positive (+)</td><td>CAL = probing depth − coronal distance</td></tr></table>
-    <p style="margin-top:6px">With the signed convention every site uses one formula: <b class="mono">CAL = PD − GM</b>.</p>
     <div class="sig" style="margin-top:20px"><div><span class="hand">K. Morales, D3</span><small>Recorded by</small></div><div><span class="hand">L. Chen, DDS, MS</span><small>Verified by</small></div></div>`);
 }
 
@@ -385,18 +379,13 @@ function radiographs() {
   const film = (k, h) => `<div><div style="background:#0b0f11;padding:6px;display:flex;justify-content:center"><img src="${asset(FILMS[k].file)}" style="height:${h};max-width:100%;display:block"></div><div style="font-size:7.8pt;margin-top:2px"><b>${k}</b> · ${FILMS[k].cap}</div></div>`;
   return page(`${letterhead("clinic", "Oral & Maxillofacial Radiology<br>Acquired 11/02/2026")}${phi}
     <div class="doctitle" style="margin-bottom:6px">Radiographic Examination</div>${ptBanner(["Exposures", "Selected images"])}
-    <div style="display:grid;grid-template-columns:2.4in 1fr;gap:10px">
-      ${film("R2", "3.25in")}
-      <div style="display:flex;flex-direction:column;gap:8px">${film("R1", "1.38in")}${film("R3", "1.38in")}</div>
+    <div style="display:grid;grid-template-columns:2.75in 1fr;gap:10px">
+      ${film("R2", "4.05in")}
+      <div style="display:flex;flex-direction:column;gap:8px">${film("R1", "1.78in")}${film("R3", "1.78in")}</div>
     </div>
     <div class="sect">Interpretation</div>
     <table class="grid" style="font-size:8.8pt">
-      <tr><th style="width:12%">Image</th><th>Findings</th></tr>
-      <tr><td>R1</td><td>Generalized <b>horizontal</b> bone loss across the maxillary anterior and premolar teeth. Interdental crests are blunted, lack cortication, and sit well apical to the CEJs, reaching the middle third of the roots.</td></tr>
-      <tr><td>R2</td><td>Advanced bone loss around the mandibular premolars, extending into the middle third of the roots, with <b>angular (vertical) defects</b> between adjacent teeth. Spur-like radiopaque deposits on the root surface consistent with <b>subgingival calculus</b>. Coronal radiolucency consistent with caries; existing restorations.</td></tr>
-      <tr><td>R3</td><td><b>Radiolucency in the furcation</b> of the mandibular first molar, consistent with furcation involvement; early furcation radiolucency on the adjacent molar. A <b>gutta-percha point</b> placed in the interproximal pocket traces the depth of the defect. Existing occlusal restorations.</td></tr>
-      <tr><td>Full-mouth series</td><td>Greatest bone loss at <b>#3 mesial, approximately ${radiograph.worstPct}% of root length</b> (middle third). Angular defect 3 mm or more on <b>#19 distal</b>. Furcation involvement on <b>#30</b>. Selected images shown above.</td></tr>
-      <tr><td>Impression</td><td>Radiographic findings consistent with periodontitis with bone loss into the middle third of the root. Clinical correlation with the periodontal chart is advised.</td></tr>
+      <tr><td style="width:16%;font-weight:700">Full-mouth series</td><td>Greatest bone loss at <b>#3 mesial, approximately ${radiograph.worstPct}% of root length</b> (middle third). Angular defect 3 mm or more on <b>#19 distal</b>. Furcation involvement on <b>#30</b>. Selected images shown above.</td></tr>
     </table>
     <div class="sig" style="margin-top:12px"><div><span class="hand">M. Patel, DMD, MS</span><small>Interpreting radiologist</small></div><div style="flex:.6"><span class="hand">11/03/2026</span><small>Date</small></div></div>
     <p style="font-size:6pt;color:#8a949b;margin-top:8px">Images via Wikimedia Commons, cropped and converted to grayscale: R1 ${FILMS.R1.credit}; R2 ${FILMS.R2.credit}; R3 ${FILMS.R3.credit}. Adapted images shared under the same licenses.</p>`);
@@ -404,15 +393,8 @@ function radiographs() {
 
 function classificationRef() {
   return page(`${letterhead("clinic", "Clinic Reference Card<br>Rev. 08/2026")}
-    <div class="doctitle" style="margin-top:10px">Staging and Grading of Periodontitis</div>
-    <p class="muted" style="margin-top:-6px;margin-bottom:6px">2017 World Workshop classification (AAP/EFP, published 2018). Stage describes severity and complexity of management; grade describes the rate of progression.</p>
-    <div class="sect">Stage · determined by the worst interdental site</div>
-    <table class="grid"><tr><th>Stage</th><th>Interdental CAL</th><th>Radiographic bone loss</th><th>Tooth loss due to periodontitis</th><th>Complexity</th></tr>
-      <tr><td><b>I</b> Initial</td><td>1–2 mm</td><td>Coronal third (&lt;15%)</td><td>None</td><td>Max PD ≤4 mm; mostly horizontal bone loss</td></tr>
-      <tr><td><b>II</b> Moderate</td><td>3–4 mm</td><td>Coronal third (15–33%)</td><td>None</td><td>Max PD ≤5 mm; mostly horizontal bone loss</td></tr>
-      <tr><td><b>III</b> Severe</td><td>≥5 mm</td><td>Middle third of root and beyond</td><td>≤4 teeth</td><td>PD ≥6 mm; vertical bone loss ≥3 mm; Class II or III furcation; moderate ridge defect</td></tr>
-      <tr><td><b>IV</b> Advanced</td><td>≥5 mm</td><td>Middle third of root and beyond</td><td>≥5 teeth</td><td>Stage III complexity plus masticatory dysfunction, secondary occlusal trauma (mobility degree ≥2), severe ridge defects, bite collapse, drifting or flaring</td></tr></table>
-    <p style="font-size:8.4pt;margin-top:4px">Complexity factors can shift the stage higher. Staging is based on CAL and radiographic bone loss, not probing depth alone.</p>
+    <div class="doctitle" style="margin-top:10px">Grading of Periodontitis</div>
+    <p class="muted" style="margin-top:-6px;margin-bottom:6px">2017 World Workshop classification (AAP/EFP, published 2018). Grade describes the rate of progression and the risk of future progression.</p>
     <div class="sect">Grade · assume Grade B unless evidence points otherwise</div>
     <table class="grid"><tr><th>Grade</th><th>Direct evidence (5 years)</th><th>Bone loss ÷ age</th><th>Phenotype</th><th>Smoking</th><th>Diabetes</th></tr>
       <tr><td><b>A</b> Slow</td><td>No bone loss</td><td>&lt;0.25</td><td>Heavy biofilm, low destruction</td><td>Non-smoker</td><td>Normoglycemic</td></tr>
@@ -474,7 +456,8 @@ function caseSummary(A = null) {
       <tr><td>Social history</td><td>Long-haul truck driver; alcohol 2–3 beers on weekends</td></tr>
       <tr><td>Dental history</td><td>Third molars extracted at 19. #14 extracted 2023 (mobility, gingival swelling).</td></tr></table>
     <div class="sect">Examination</div>
-    <table class="kv"><tr><td>Clinical</td><td>Generalized bleeding on probing; probing depths to 6 mm; Class II furcations #3 and #30; mobility #3, #15, #30, #31</td></tr>
+    <table class="kv"><tr><td>Clinical</td><td>Generalized bleeding on probing; probing depths to 6 mm; interdental CAL to 7 mm; Class II furcations #3 and #30; mobility (degree 1) #3, #15, #30, #31</td></tr>
+      <tr><td>Occlusion / function</td><td>27 teeth present; stable occlusion; no drifting, flaring, bite collapse or chewing difficulty</td></tr>
       <tr><td>Radiographic</td><td>Bone loss into the middle third (worst #3 mesial); angular defect #19 distal; furcation radiolucency #30</td></tr></table>
     <div class="sect">To be completed by the treatment team</div>
     <table class="kv">${f("Most recent HbA1c", 24, A?.a1c)}${f("Cigarettes per day", 24, A?.cigs)}${f("Periodontal diagnosis", 28, A?.dx)}${f("Confirm before each appointment", 44, A?.confirm)}</table>
@@ -549,7 +532,7 @@ function gmKey() {
       <tr><td>Teeth lost to periodontitis</td><td>1 (#14); third molars do not count</td></tr>
       <tr><td>Extent</td><td>${s.affected} of ${s.present} = ${s.pct}% → <b>generalized</b></td></tr>
       <tr><td>Radiographs</td><td>${radiograph.worstPct}% at #3 M (middle third); vertical defect ≥3 mm #19 D; furcation #30</td></tr>
-      <tr><td>Stage</td><td><b>III</b>: CAL ≥5 mm, middle third, ≤4 teeth lost, complexity present. Not IV: one tooth lost, no functional problems.</td></tr>
+      <tr><td>Stage</td><td><b>III</b>: CAL ≥5 mm, middle third, ≤4 teeth lost, complexity present. Not IV: one tooth lost; history and chart record no chewing difficulty, drifting, flaring or bite collapse; mobility only degree 1.</td></tr>
       <tr><td>Grade</td><td>45 ÷ 48 = <b>0.94</b> (Grade B by ratio) → modifiers raise it to <b>Grade C</b></td></tr>
       <tr><td>Diagnosis</td><td><b>Generalized periodontitis, Stage III, Grade C</b></td></tr></table></div>
       <div style="width:2.4in"><table class="grid"><tr><th>Site</th><th>PD</th><th>GM</th><th>CAL</th></tr>${hl}</table>
@@ -599,8 +582,8 @@ function hintsDoc() {
     ["Worst interdental CAL", "Staging uses the single worst interdental site: mesial or distal, never the middle of the tooth.", "The deepest pocket is not always the worst attachment loss. A moderate pocket with recession can be worse.", "Scan for interdental sites where a deep probing depth sits next to a negative gingival margin, and calculate those first."],
     ["Teeth lost to periodontitis", "Only teeth lost because of periodontitis count toward staging.", "The chart header explains why each missing tooth was removed.", "Teeth removed for other reasons, such as impaction, don't count."],
     ["Extent", "Extent describes how many teeth are involved, not how severe the disease is.", "The cutoff is 30% of the teeth present.", "Turn the tally on your worksheet into a percentage and compare it with 30%."],
-    ["Radiographs", "You don't need to measure the films. A radiologist has already interpreted them.", "Read the Interpretation table under the images. Each film shows one key finding.", "Look for three things: how far down the root the bone loss goes, whether any defect is angular, and whether bone is missing between the roots of a molar."],
-    ["Stage", "Start with the worst interdental CAL and the radiographic bone loss. Which stages do they fit?", "When two stages fit, complexity factors (deep pockets, vertical defects, furcations) and tooth loss decide between them.", "On the reference card, count the teeth lost to periodontitis and check whether the patient has functional problems such as bite collapse or drifting."],
+    ["Radiographs", "You don't need to measure the films. A radiologist has already interpreted them.", "Read the full-mouth series findings under the images. They list the measured sites.", "Look for three things: how far down the root the bone loss goes, whether any defect is angular, and whether bone is missing between the roots of a molar."],
+    ["Stage", "Start with the worst interdental CAL and the radiographic bone loss. Which stages do they fit?", "When two stages fit, complexity factors (deep pockets, vertical defects, furcations) and tooth loss decide between them.", "Count the teeth lost to periodontitis, then check the medical history and the chart for functional problems such as chewing difficulty, bite collapse or drifting."],
     ["Grade", "Grade estimates how fast the disease is progressing. Start with bone loss relative to age.", "Divide the worst bone loss percentage from the radiographs by the patient's age, then use the reference card.", "Now bring in your Station 3 card. Risk factors can raise the grade even when the ratio alone points lower."],
     ["Lock code", "The code box on the worksheet lists the four parts in order.", "Every digit is a number you have already worked out on this worksheet.", "The stage is a Roman numeral and the grade is a letter. Convert both to plain numbers (A = 1, B = 2, and so on)."],
   ];
@@ -746,7 +729,7 @@ const docs = [
   ["4A_Periodontal_Chart", "Form PER-120", () => perioChart(false)],
   ["4B_Radiographic_Examination", "Oral & Maxillofacial Radiology", radiographs],
   ["4C_Supplemental_Measurements", "Form PER-121", measurements],
-  ["4D_Staging_Grading_Reference", "Clinic reference card", classificationRef],
+  ["4D_Grading_Reference", "Clinic reference card", classificationRef],
   ["4E_Diagnosis_Worksheet", "Form PER-125", diagnosisWorksheet],
   ["6A_Case_Summary", "Form PER-130", caseSummary],
   ["6B_Treatment_Cards", "", cardSheets],
