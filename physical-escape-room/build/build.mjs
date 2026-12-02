@@ -552,78 +552,78 @@ function hintsDoc() {
 function allStationsHintCard() {
   const H = {
     1: ["The Missing Periodontium", [
-      ["Puzzle", "Build the tooth first, then add the tissues around the root."],
-      ["Gingiva", "Which tissue can you see without an X-ray?"],
-      ["Junctional epith.", "Where does soft tissue actually attach to the tooth?"],
-      ["PDL", "The tooth isn't fused to bone. What connects them?"],
-      ["Cementum", "Those fibers need something on the root to attach to."],
-      ["Alveolar bone", "What forms the socket?"],
-      ["Functions", "Easy pairs first. Which tissue could cushion chewing force?"],
-      ["Move on", "Show the finished puzzle and cards to the game master."]]],
+      ["Puzzle", "Build the tooth first (crown on top, root below), then fit the tissues around the root: soft tissue at the top, bone at the bottom."],
+      ["Gingiva", "The pink tissue at the top of the picture. It's the only one of the five you can see in a patient's mouth."],
+      ["Junctional epith.", "Follow the gum down into the sulcus. The thin band at the very bottom, touching the tooth near the CEJ, is the one."],
+      ["PDL", "Look for the thin line between the root and the bone. It's made of fibers, not hard tissue."],
+      ["Cementum", "The thin outer coat of the root, from the CEJ to the apex. The PDL fibers anchor into it."],
+      ["Alveolar bone", "The hard tissue that forms the socket around the root."],
+      ["Functions", "Match the key words: “houses the teeth” goes with whatever forms the socket; “absorbs functional forces” goes with the fibers. Use the same logic for the other three."],
+      ["Move on", "Show the finished puzzle and matched cards to the game master."]]],
     2: ["Disease Progression Mystery", [
-      ["Order", "Read the time frames: days, then weeks, then beyond."],
-      ["Descriptions", "Each stage has a main cell type. Neutrophils → T cells → plasma cells."],
-      ["Clinical signs", "Which stage may still look normal? When do redness and bleeding appear?"],
-      ["Last stage", "What separates gingivitis from periodontitis?"],
-      ["Combination", "Flip the cards in board order and read left to right."],
+      ["Order", "Use the time printed on each card: 2–4 days, then 4–7 days, then 2–3 weeks, then progression."],
+      ["Cells", "Neutrophils arrive first, T lymphocytes next, and plasma cells take over the chronic stage. Match each card by the cell it names."],
+      ["Clinical signs", "The first lesion may look normal in the mouth. Redness and bleeding show up once lymphocytes build up."],
+      ["Last stage", "Find the description that mentions attachment loss and bone loss. That's where gingivitis becomes periodontitis."],
+      ["Combination", "Flip the cards over left to right in your final order. Each back has one digit."],
       ["Move on", "The combination opens the patient's medical record → Station 3."]]],
     3: ["Patient Medical Mystery", [
-      ["Condition", "Each prescription points to a diagnosis. What do they treat?"],
-      ["HbA1c", "It's a blood test. Find the flagged value and compare it with the goal on the report."],
-      ["Cigarettes", "He never says how many. Who else interviewed him? Check Social history."],
-      ["Modifiers", "Two factors, each with a cutoff (smoking ≥10/day, HbA1c ≥7%). Check each one."],
-      ["Allergies", "Two documents list them. What could the team not give him?"],
-      ["Medications", "Read the pharmacist's note on his newest prescription."],
-      ["Impact", "How fast could it progress, and how well will he heal?"],
-      ["Distractors", "Only smoking and diabetes change the grade."],
+      ["Condition", "Evidence B, pharmacy profile: two of the prescriptions treat the same disease. The lab report and the doctor's note confirm it."],
+      ["HbA1c", "Evidence C, lab report: it's the first result, flagged H. Compare it with the goal printed in the comment at the bottom."],
+      ["Cigarettes", "Evidence D, physician's progress note: the number is in the Social history paragraph."],
+      ["Modifiers", "Check each one separately: is HbA1c 7% or higher? Is it 10 or more cigarettes a day? Tick every box that's true."],
+      ["Allergies", "Read the Allergies line on the medical history or the pharmacy profile."],
+      ["Medications", "Pharmacy profile, counseling note: one newer diabetes drug can drop his blood sugar if he skips a meal."],
+      ["Impact", "Diabetes and smoking both speed up periodontitis and slow healing. Smoking also hides bleeding on probing."],
+      ["Distractors", "Cholesterol, ibuprofen and weekend beer don't change the grade. Only smoking and diabetes do."],
       ["Move on", "Completed Risk Assessment form → Station 4."]]],
     4: ["Crack the Perio Code", [
-      ["CAL", "Measure from the CEJ. Recession: add it. Gum above the CEJ: subtract it. Watch the sign."],
-      ["Chart", "Tooth → buccal or lingual rows → D/B/M column."],
-      ["Worst site", "Interdental only. Deep pocket plus recession is worst."],
-      ["Teeth lost", "Only teeth lost to perio count. Read why each is missing."],
-      ["Extent", "Turn the tally into a % and compare with 30%."],
-      ["X-rays", "Read the full-mouth series findings under the films."],
-      ["Stage", "Recall the stages from lecture. CAL and bone loss first; tooth loss and function decide."],
-      ["Grade", "Bone loss ÷ age, then add the Station 3 risk factors."],
-      ["Code", "Follow the order in the code box; turn numerals and letters into numbers."],
-      ["Move on", "Case code opens the lock → Station 5."]]],
+      ["CAL", "CAL = PD − GM. A negative GM means recession, so subtracting it makes CAL bigger than the probing depth."],
+      ["Chart", "Find the tooth number, then the buccal or lingual rows. The patient's right side (#1–8, #25–32) reads D-B-M left to right; the left side (#9–24) reads M-B-D."],
+      ["Worst site", "Only mesial and distal sites count. Look for a red 6 or a bold 5 sitting next to a negative gingival margin."],
+      ["Teeth lost", "Five teeth are missing. Read the reason for each in the chart header; teeth removed because they were impacted don't count."],
+      ["Extent", "The worksheet gives the tally. Turn it into a percentage; 30% or more is generalized."],
+      ["X-rays", "Don't measure the films. The \"Full-mouth series\" line under them gives the worst % and which third of the root it reaches."],
+      ["Stage", "Stages III and IV both start at CAL 5 mm or more. Stage IV needs 5 or more teeth lost to perio, or bite or chewing problems. Check the history and chart."],
+      ["Grade", "Bone loss % ÷ age gives a starting grade. Then check the Station 3 numbers: HbA1c 7% or higher, or 10 or more cigarettes a day, raises it."],
+      ["Code", "Three digits in order: Measurement A CAL, the stage as a number, then the grade as a number (A = 1, B = 2, C = 3)."],
+      ["Move on", "The case code opens the lock → Station 5."]]],
     5: ["Choose Your Instrument", [
-      ["Instruments", "Read the number on each handle. Low numbers: front teeth; higher: back teeth."],
-      ["Posterior Graceys", "Separate pairs for facial/lingual, mesial and distal surfaces."],
-      ["Mesial vs. distal", "Try each pair on the typodont; the right one keeps the shank parallel."],
-      ["Anterior", "More than one can work. Ask them to justify."],
-      ["Modified", "Higher numbers than the standard mesial and distal pairs."],
-      ["Furcation", "You must probe sideways between roots. A straight probe can't."],
-      ["Pocket depth", "Which instrument has millimeter markings?"],
-      ["Tooth #30", "Mandibular right. Count back from #25."],
-      ["Sites", "MB toward the midline, DB toward the back, B in between."],
-      ["Technique", "Pen grasp, fulcrum, light pressure, walk the probe."],
-      ["Code", "MB → B → DB, one digit each. Opens the box → Station 6."]]],
+      ["Gracey numbers", "1/2 to 5/6 are for front teeth, 7/8 and 9/10 for back-tooth facial and lingual surfaces, and the higher pairs for back-tooth mesials and distals."],
+      ["Mesial vs. distal", "For the posterior proximal pairs, think “M before D”: the lower-numbered pair is mesial, the next pair is distal."],
+      ["Modified", "15/16 and 17/18 follow the same M-before-D rule as the standard pairs."],
+      ["Anterior #8", "Any of the anterior Graceys can work. Ask the team to justify their pick."],
+      ["Furcation", "Use the curved, color-coded probe. It's the only one that can hook between the roots."],
+      ["Pocket depth", "Use the straight probe with millimeter markings."],
+      ["Tooth #30", "Mandibular right first molar. Count from #25 (central incisor) back to #30."],
+      ["Sites", "All three are on the buccal side: MB toward the front, B in the middle, DB toward the back."],
+      ["Technique", "Modified pen grasp, fulcrum on a nearby tooth, light pressure, and keep the probe parallel to the tooth. Walk it along the sulcus."],
+      ["Code", "Read each depth to the nearest whole millimeter and enter MB → B → DB. The code opens the box → Station 6."]]],
     6: ["The Final Treatment Plan", [
-      ["Case summary", "Copy your answers from Stations 3 and 4 into the boxes."],
-      ["Start", "Fix the cause and the patient's habits before treating the teeth."],
-      ["Middle", "You can't judge treatment before healing. Which card depends on another's results?"],
-      ["End", "Periodontitis is managed for life."],
-      ["Explain", "Before: chair safety. After: healing. Long term: how often to recall."],
-      ["Extra treatment", "What if some sites haven't healed at reevaluation?"],
-      ["Lock", "Flip the cards in phase order."]]],
+      ["Case summary", "HbA1c and cigarettes come from the Station 3 form; the diagnosis comes from the Station 4 worksheet."],
+      ["Phase 1", "Treatment starts with the patient, not the teeth: what must he learn and change first?"],
+      ["Phases 2–3", "You clean first and check the results after healing. Reevaluation can only come after a treatment."],
+      ["Phases 4–5", "Extra treatment only happens if reevaluation finds problems. Maintenance is always last and never ends."],
+      ["Explain", "Name one thing to check on appointment day (meals and his diabetes medicine), one about healing, and one about how often he returns."],
+      ["Extra treatment", "Needed when deep pockets or bleeding remain at reevaluation. Point to the #19 vertical defect and the furcations."],
+      ["Lock", "Flip the cards in phase order and read left to right. It's a five-letter word."]]],
   };
   const col = (n) => `<div class="ac-st"><h4><span>${n}</span>${H[n][0]}</h4><ul>${H[n][1].map(([k, v]) => `<li><b>${k}</b> ${v}</li>`).join("")}</ul></div>`;
+  const side = (label, ns) => `<div class="ac-top"><span>Perio Panic · Game makers only · Hint card</span><span>${label}</span></div>
+    <div class="ac-sub">Give the clue for the step the team is stuck on. Ask them to explain their thinking first. Answers are in the answer keys.</div>
+    <div class="ac-grid">${ns.map(col).join("")}</div>`;
   return page(`<style>
     .ac-top { display: flex; justify-content: space-between; background: #1d3557; color: #fff; font: 800 8pt var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; }
     .ac-sub { font-size: 8.6pt; color: var(--muted); padding: 5px 0 6px; border-bottom: 1.5px solid var(--ink); }
-    .ac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 16px; margin-top: 8px; }
-    .ac-st h4 { margin: 0 0 5px; font: 800 11pt var(--sans); color: #1d3557; border-bottom: 1px solid var(--rule); padding-bottom: 3px; display: flex; align-items: center; gap: 6px; }
-    .ac-st h4 span { width: 18px; height: 18px; border-radius: 50%; background: #1d3557; color: #fff; display: grid; place-items: center; font-size: 9pt; flex: 0 0 auto; }
-    .ac-st ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-    .ac-st li { font-size: 8.9pt; line-height: 1.3; color: #3a4650; }
+    .ac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; margin-top: 10px; }
+    .ac-st h4 { margin: 0 0 8px; font: 800 12pt var(--sans); color: #1d3557; border-bottom: 1px solid var(--rule); padding-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+    .ac-st h4 span { width: 22px; height: 22px; border-radius: 50%; background: #1d3557; color: #fff; display: grid; place-items: center; font-size: 9pt; flex: 0 0 auto; }
+    .ac-st ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .ac-st li { font-size: 10pt; line-height: 1.38; color: #2f3b45; }
     .ac-st li b { color: var(--ink); }
     .ac-row { border-top: 1.5px dashed var(--rule); grid-column: 1 / -1; height: 0; }
   </style>
-  <div class="ac-top"><span>Perio Panic · Game makers only</span><span>Hint card · all stations · none give the answer</span></div>
-  <div class="ac-sub">Give the smallest hint that gets the team moving again. Ask them to explain their thinking first. Answers are in the answer keys.</div>
-  <div class="ac-grid">${col(1)}${col(2)}${col(3)}<div class="ac-row"></div>${col(4)}${col(5)}${col(6)}</div>`);
+  ${side("Front · Stations 1–3", [1, 2, 3])}`) + page(`${side("Back · Stations 4–6", [4, 5, 6])}`);
 }
 
 function pocketHintCard125() {
