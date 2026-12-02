@@ -256,7 +256,7 @@ function physicianNote() {
 function riskForm(A = null) {
   const f = (label, h = 24, v) => `<div class="grow"><div style="font-size:8.4pt;font-weight:600;margin-bottom:3px">${label}</div><div class="write" style="min-height:${h}px;height:auto">${ans(v)}</div></div>`;
   const k = !!A;
-  return page(`${k ? gmbar("Answer key · Form PER-114") : ""}${letterhead("clinic", "Form PER-114<br>Risk Assessment")}${phi}
+  return page(`${k ? gmbar("Filled packet · Form PER-114") : ""}${letterhead("clinic", "Form PER-114<br>Risk Assessment")}${phi}
     <div class="doctitle">Periodontal Risk Assessment</div>${ptBanner(["Date", "11/02/2026"])}
     <div style="display:flex;flex-direction:column;gap:10px">
       <div class="sect" style="margin:4px 0 0">Systemic and behavioral risk factors</div>
@@ -359,11 +359,11 @@ function calFigure(pd, gm) {
   </svg>`;
 }
 
-function measurements() {
+function measurements(A = null) {
   const block = (c) => `<div class="row" style="border:1px solid var(--rule);padding:10px 12px;align-items:center;gap:18px">${calFigure(c.pd, c.gm)}
     <div class="grow"><div style="font:700 7.4pt var(--sans);letter-spacing:.1em;color:var(--muted)">MEASUREMENT ${c.id}</div><div style="font-size:13pt;font-weight:700;margin:2px 0 6px">Tooth #${c.tooth} · ${c.site}</div>
-    <table class="kv"><tr><td>Probing depth</td><td class="mono"><b>${c.pd} mm</b></td></tr><tr><td>Gingival margin</td><td class="mono"><b>${c.gm > 0 ? "+" : ""}${c.gm} mm</b></td></tr><tr><td><b style="color:var(--ink)">CAL</b></td><td><span class="write" style="width:1.3in;height:36px;display:inline-block;vertical-align:middle"></span> mm</td></tr></table></div></div>`;
-  return page(`${letterhead("clinic", "Form PER-121<br>Supplemental Measurements")}${phi}
+    <table class="kv"><tr><td>Probing depth</td><td class="mono"><b>${c.pd} mm</b></td></tr><tr><td>Gingival margin</td><td class="mono"><b>${c.gm > 0 ? "+" : ""}${c.gm} mm</b></td></tr><tr><td><b style="color:var(--ink)">CAL</b></td><td><span class="write" style="width:1.3in;height:36px;display:inline-block;vertical-align:middle;text-align:center;line-height:32px">${A ? ans(cal(c.pd, c.gm)) : ""}</span> mm</td></tr></table></div></div>`;
+  return page(`${A ? gmbar("Filled packet · Form PER-121") : ""}${letterhead("clinic", "Form PER-121<br>Supplemental Measurements")}${phi}
     <div class="doctitle">Supplemental Clinical Measurements</div>${ptBanner(["Recorded", "11/02/2026"])}
     <div style="display:flex;flex-direction:column;gap:12px">${calCards.map(block).join("")}</div>
     <div class="sig" style="margin-top:20px"><div><span class="hand">K. Morales, D3</span><small>Recorded by</small></div><div><span class="hand">L. Chen, DDS, MS</span><small>Verified by</small></div></div>`);
@@ -412,7 +412,7 @@ function diagnosisWorksheet(A = null) {
   const c = (on) => cb(k && on, k);
   const row = (inner) => `<div style="margin:${k ? 3 : 6}px 0;line-height:${k ? 1.6 : 1.9}">${inner}</div>`;
   const site = (h) => { const d = teeth[h.tooth][h.s]; return cal(d.pd[h.i], d.gm[h.i]); };
-  return page(`${k ? gmbar("Answer key · Form PER-125") : ""}${letterhead("clinic", "Form PER-125<br>Diagnosis Worksheet")}${phi}
+  return page(`${k ? gmbar("Filled packet · Form PER-125") : ""}${letterhead("clinic", "Form PER-125<br>Diagnosis Worksheet")}${phi}
     <div class="doctitle">Periodontal Diagnosis Worksheet</div>${ptBanner(["Date", "11/02/2026"])}
     <div class="sect">1 · Supplemental measurements (Form PER-121)</div>
     ${row(`Measurement A CAL ${w("0.7in", k && cal(calCards[0].pd, calCards[0].gm))} mm`)}
@@ -446,7 +446,7 @@ const icons = {
 
 function caseSummary(A = null) {
   const f = (l, h = 24, v) => `<tr><td>${l}</td><td><div class="write" style="min-height:${h}px;height:auto">${ans(v)}</div></td></tr>`;
-  return page(`${A ? gmbar("Answer key · Form PER-130") : ""}${letterhead("clinic", "Form PER-130<br>Treatment Planning")}${phi}
+  return page(`${A ? gmbar("Filled packet · Form PER-130") : ""}${letterhead("clinic", "Form PER-130<br>Treatment Planning")}${phi}
     <div class="doctitle">Case Summary for Treatment Planning</div>${ptBanner(["Case conference", "11/09/2026"])}
     <div class="sect">History</div>
     <table class="kv"><tr><td>Chief complaint</td><td>${P.chief}</td></tr>
@@ -473,18 +473,20 @@ function cardSheets() {
     <div class="strips">${cards.map(strip).join("")}</div>`, "land");
 }
 
-function boardHead(big) {
+function boardHead(big, filled = false) {
   return `${letterhead("clinic", "Treatment Planning Board")}
     <div class="row" style="align-items:center;margin:6px 0 10px;gap:16px;font-size:${big ? 11 : 9.5}pt">
       <div class="doctitle" style="margin:0;font-size:${big ? 22 : 15}pt">Periodontal Treatment Plan</div>
       <div style="margin-left:auto">Patient: <b>Delaney, Robert</b> · 48 / M · MRN ${P.id}</div></div>
-    <div style="border:1.5px solid var(--ink);padding:6px 10px;display:flex;gap:20px;font-size:${big ? 11 : 9.5}pt"><b>Diagnosis</b><span><span style="display:inline-block;width:1.7in;border-bottom:1px solid #7f8a93;height:22px"></span> periodontitis, Stage <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span> Grade <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span></span><span style="margin-left:auto">HbA1c <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span> % · <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span> cigarettes/day</span></div>`;
+    <div style="border:1.5px solid var(--ink);padding:6px 10px;display:flex;gap:20px;font-size:${big ? 11 : 9.5}pt"><b>Diagnosis</b>${filled ? `<span class="ans">Generalized periodontitis, Stage III, Grade C</span><span style="margin-left:auto">HbA1c <span class="ans">8.2</span> % · <span class="ans">12</span> cigarettes/day</span></div>` : `<span><span style="display:inline-block;width:1.7in;border-bottom:1px solid #7f8a93;height:22px"></span> periodontitis, Stage <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span> Grade <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span></span><span style="margin-left:auto">HbA1c <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span> % · <span style="display:inline-block;width:0.6in;border-bottom:1px solid #7f8a93;height:22px"></span> cigarettes/day</span></div>`}`;
 }
 const slot = (n) => `<div class="slot"><div class="ph">Phase ${n}</div><small>Place card</small></div>`;
 const arrow = `<div class="arrow">→</div>`;
-function boardLetter() {
-  return page(`<div style="display:flex;flex-direction:column;gap:0.14in">${boardHead(false)}
-      <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin-top:0.3in">${[1, 2, 3, 4, 5].map(slot).join(arrow)}</div></div>`, "land");
+function boardLetter(filled = false) {
+  const placed = (c) => `<div class="slot" style="border:2px solid #c0392b;padding:8px;text-align:center;gap:8px"><div class="ph">Phase ${c.phase}</div><span class="ans" style="font-size:10pt">${c.title}</span><span class="ans" style="font-size:22pt">${c.letter}</span></div>`;
+  const slots = filled ? treatmentCardsData.map(placed) : [1, 2, 3, 4, 5].map(slot);
+  return page(`${filled ? gmbar("Filled packet · Treatment planning board") : ""}<div style="display:flex;flex-direction:column;gap:0.14in">${boardHead(false, filled)}
+      <div class="row" style="justify-content:center;gap:0.1in;align-items:center;margin-top:0.3in">${slots.join(arrow)}</div></div>`, "land");
 }
 function certificate() {
   return page(`<div style="height:7.35in;border:5px double #1d3557;padding:0.5in;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px">
@@ -497,6 +499,13 @@ function certificate() {
 }
 
 /* ------------------------------------------------------- Game makers: answers and hints */
+const FILLED3 = {
+  cond: "Type 2 diabetes (poorly controlled)", a1c: "8.2%", cigs: "12",
+  allergy: "Penicillin (hives)", meds: "Glipizide: low blood sugar if a meal is skipped",
+  impact: "Both are Grade C modifiers: faster progression and slower, poorer healing after therapy. High blood sugar and periodontal inflammation worsen each other. Smoking reduces bleeding on probing, so inflammation can look milder than it is.",
+};
+const FILLED6 = { a1c: "8.2%", cigs: "12", dx: "Generalized periodontitis, Stage III, Grade C" };
+
 function hintsDoc() {
   const table = (rows) => `<table class="hint"><tr><th>Where the team is stuck</th><th>Hint 1 · the concept</th><th>Hint 2 · where to look</th><th>Hint 3 · how to work it out</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="h3">${r[3]}</td></tr>`).join("")}</table>`;
   const S3 = [
@@ -810,6 +819,24 @@ for (const [name, foot, fn] of docs) {
 await pdf(path.join(PRINT, "Optional_Completion_Certificate.pdf"), certificate(), "");
 await pdf(path.join(OUT, "Station_Instructions_3-4-6.pdf"), stationSheets(), "");
 execFileSync("pdfunite", [...files, path.join(OUT, "Perio_Panic_Stations_3-4-6_Print_Packet.pdf")]);
+const filledDocs = {
+  "3E_Risk_Assessment_Form": () => riskForm(FILLED3),
+  "4A_Periodontal_Chart": () => perioChart(true),
+  "4C_Supplemental_Measurements": () => measurements(true),
+  "4E_Diagnosis_Worksheet": () => diagnosisWorksheet(true),
+  "6A_Case_Summary": () => caseSummary(FILLED6),
+  "6C_Treatment_Board": () => boardLetter(true),
+};
+const filledTmp = fs.mkdtempSync(path.join(OUT, ".filled-"));
+const filledFiles = [];
+for (const [name, foot, fn] of docs) {
+  const f = path.join(filledTmp, `${name}.pdf`);
+  await pdf(f, (filledDocs[name] || fn)(), filledDocs[name] ? "Game makers only · Filled packet" : foot);
+  filledFiles.push(f);
+}
+fs.mkdirSync(path.join(OUT, "game-makers-only"), { recursive: true });
+execFileSync("pdfunite", [...filledFiles, path.join(OUT, "game-makers-only", "Game_Makers_Filled_Packet_Stations_3-4-6.pdf")]);
+fs.rmSync(filledTmp, { recursive: true, force: true });
 const GM = path.join(OUT, "game-makers-only");
 fs.mkdirSync(GM, { recursive: true });
 await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), quickKey(), "Game makers only · Answer key");
