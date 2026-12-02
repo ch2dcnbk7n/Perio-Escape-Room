@@ -626,113 +626,6 @@ function allStationsHintCard() {
   ${side("Front · Stations 1–3", [1, 2, 3])}`) + page(`${side("Back · Stations 4–6", [4, 5, 6])}`);
 }
 
-function pocketHintCard125() {
-  const li = (step, hint) => `<li><b>${step}</b> <span>${hint}</span></li>`;
-  const one = `<div class="pc">
-    <div class="pc-top"><span>Perio Panic · Game makers only</span><span>Hints · Stations 1, 2, 5 · none give the answer</span></div>
-    <div class="pc-case">Give the smallest hint that gets the team moving again. Ask them to explain their thinking first.</div>
-    <div class="pc-cols">
-      <div><h4>Station 1</h4><ul>
-        ${li("Puzzle", "Build the tooth first, then add the tissues around the root.")}
-        ${li("Gingiva", "Which tissue can you see without an X-ray?")}
-        ${li("Junctional epith.", "Where does soft tissue actually attach to the tooth?")}
-        ${li("PDL", "The tooth isn't fused to bone. What connects them?")}
-        ${li("Cementum", "Those fibers need something on the root to attach to.")}
-        ${li("Alveolar bone", "What forms the socket?")}
-        ${li("Functions", "Easy pairs first. Which tissue could cushion chewing force?")}
-        ${li("Move on", "Show the finished puzzle and cards to the game master.")}
-      </ul></div>
-      <div><h4>Station 2</h4><ul>
-        ${li("Order", "Read the time frames: days, then weeks, then beyond.")}
-        ${li("Descriptions", "Each stage has a main cell type. Neutrophils → T cells → plasma cells.")}
-        ${li("Clinical signs", "Which stage may still look normal? When do redness and bleeding appear?")}
-        ${li("Last stage", "What separates gingivitis from periodontitis?")}
-        ${li("Combination", "Flip the cards in board order and read left to right.")}
-        ${li("Move on", "The combination opens the patient's medical record → Station 3.")}
-      </ul></div>
-      <div><h4>Station 5</h4><ul>
-        ${li("Instruments", "Read the number on each handle. Low numbers: front teeth; higher: back teeth.")}
-        ${li("Posterior Graceys", "Separate pairs for facial/lingual, mesial and distal surfaces.")}
-        ${li("Mesial vs. distal", "Try each pair on the typodont; the right one keeps the shank parallel.")}
-        ${li("Anterior", "More than one can work. Ask them to justify.")}
-        ${li("Modified", "Higher numbers than the standard mesial and distal pairs.")}
-        ${li("Furcation", "You must probe sideways between roots. A straight probe can't.")}
-        ${li("Pocket depth", "Which instrument has millimeter markings?")}
-        ${li("Tooth #30", "Mandibular right. Count back from #25.")}
-        ${li("Sites", "MB toward the midline, DB toward the back, B in between.")}
-        ${li("Technique", "Pen grasp, fulcrum, light pressure, walk the probe.")}
-        ${li("Code", "MB → B → DB, one digit each.")}
-      </ul></div>
-    </div></div>`;
-  return page(`<style>
-    .pc { height: 4.62in; border: 1.5px solid var(--ink); padding: 0.14in 0.18in; display: flex; flex-direction: column; gap: 6px; }
-    .pc-top { display: flex; justify-content: space-between; background: #1d3557; color: #fff; font: 800 7.4pt var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; }
-    .pc-case { font-size: 8.2pt; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding-bottom: 5px; }
-    .pc-cols { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 14px; flex: 1; }
-    .pc h4 { margin: 0 0 3px; font: 800 10.5pt var(--sans); color: #1d3557; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
-    .pc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.5px; }
-    .pc li { font-size: 7.9pt; line-height: 1.26; }
-    .pc li b { color: var(--ink); }
-    .pc li span { color: #3a4650; }
-    .cutline { border-top: 1.5px dashed #7f8a93; margin: 0.16in 0; position: relative; }
-    .cutline span { position: absolute; left: 50%; top: -7px; transform: translateX(-50%); background: #fff; padding: 0 6px; font-size: 7pt; color: var(--muted); }
-  </style>${one}<div class="cutline"><span>✂ cut here · one card each</span></div>${one}`);
-}
-
-function pocketHintCard() {
-  const li = (step, hint) => `<li><b>${step}</b> <span>${hint}</span></li>`;
-  const one = `<div class="pc">
-    <div class="pc-top"><span>Perio Panic · Game makers only</span><span>Hints · none give the answer</span></div>
-    <div class="pc-case">Give the smallest hint that gets the team moving again. Ask them to explain their thinking first.</div>
-    <div class="pc-cols">
-      <div><h4>Station 3</h4><ul>
-        ${li("Condition", "Each prescription points to a diagnosis. What do they treat?")}
-        ${li("HbA1c", "It's a blood test. Find the flagged value and compare it with the goal on the report.")}
-        ${li("Cigarettes", "He never says how many. Who else interviewed him? Check Social history.")}
-        ${li("Modifiers", "Two factors, each with a cutoff (smoking ≥10/day, HbA1c ≥7%). Check each one.")}
-        ${li("Allergies", "Two documents list them. What could the team not give him?")}
-        ${li("Medications", "Read the pharmacist's note on his newest prescription.")}
-        ${li("Impact", "How fast could it progress, and how well will he heal?")}
-        ${li("Distractors", "Only smoking and diabetes change the grade.")}
-        ${li("Move on", "Completed Risk Assessment form → Station 4.")}
-      </ul></div>
-      <div><h4>Station 4</h4><ul>
-        ${li("CAL", "Measure from the CEJ. Recession: add it. Gum above the CEJ: subtract it. Watch the sign.")}
-        ${li("Chart", "Tooth → buccal or lingual rows → D/B/M column.")}
-        ${li("Worst site", "Interdental only. Deep pocket plus recession is worst.")}
-        ${li("Teeth lost", "Only teeth lost to perio count. Read why each is missing.")}
-        ${li("Extent", "Turn the tally into a % and compare with 30%.")}
-        ${li("X-rays", "Read the full-mouth series findings under the films.")}
-        ${li("Stage", "Recall the stages from lecture. CAL and bone loss first; tooth loss and function decide.")}
-        ${li("Grade", "Bone loss ÷ age, then add the Station 3 risk factors.")}
-        ${li("Code", "Follow the order in the code box; turn numerals and letters into numbers.")}
-        ${li("Move on", "Case code opens the lock → Station 5.")}
-      </ul></div>
-      <div><h4>Station 6</h4><ul>
-        ${li("Case summary", "Copy your answers from Stations 3 and 4 into the boxes.")}
-        ${li("Start", "Fix the cause and the patient's habits before treating the teeth.")}
-        ${li("Middle", "You can't judge treatment before healing. Which card depends on another's results?")}
-        ${li("End", "Periodontitis is managed for life.")}
-        ${li("Explain", "Before: chair safety. After: healing. Long term: how often to recall.")}
-        ${li("Extra treatment", "What if some sites haven't healed at reevaluation?")}
-        ${li("Lock", "Flip the cards in phase order.")}
-      </ul></div>
-    </div></div>`;
-  return page(`<style>
-    .pc { height: 4.62in; border: 1.5px solid var(--ink); padding: 0.14in 0.18in; display: flex; flex-direction: column; gap: 6px; }
-    .pc-top { display: flex; justify-content: space-between; background: #1d3557; color: #fff; font: 800 7.4pt var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; }
-    .pc-case { font-size: 8.2pt; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding-bottom: 5px; }
-    .pc-cols { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 14px; flex: 1; }
-    .pc h4 { margin: 0 0 3px; font: 800 10.5pt var(--sans); color: #1d3557; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
-    .pc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.5px; }
-    .pc li { font-size: 7.9pt; line-height: 1.26; }
-    .pc li b { color: var(--ink); }
-    .pc li span { color: #3a4650; }
-    .cutline { border-top: 1.5px dashed #7f8a93; margin: 0.16in 0; position: relative; }
-    .cutline span { position: absolute; left: 50%; top: -7px; transform: translateX(-50%); background: #fff; padding: 0 6px; font-size: 7pt; color: var(--muted); }
-  </style>${one}<div class="cutline"><span>✂ cut here · one card each</span></div>${one}`);
-}
-
 function pocketCard() {
   const li = (cue, ans) => `<li><b>${cue}</b> <span>${ans}</span></li>`;
   const one = `<div class="pc">
@@ -919,8 +812,6 @@ const GM = path.join(OUT, "game-makers-only");
 fs.mkdirSync(GM, { recursive: true });
 await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), quickKey(), "Game makers only · Answer key");
 await pdf(path.join(GM, "Game_Makers_Hint_Guide.pdf"), hintsDoc(), "Game makers only · Hint guide");
-await pdf(path.join(GM, "Game_Makers_Pocket_Hint_Card.pdf"), pocketHintCard(), "");
-await pdf(path.join(GM, "Game_Makers_Pocket_Hint_Card_Stations_1-2-5.pdf"), pocketHintCard125(), "");
 await pdf(path.join(GM, "Game_Makers_Hint_Card_All_Stations.pdf"), allStationsHintCard(), "Game makers only · Hint card · All stations");
 await pdf(path.join(GM, "Game_Makers_Answer_Cue_Card.pdf"), pocketCard(), "");
 await browser.close();
