@@ -514,7 +514,7 @@ function hintsDoc() {
     ["Finding cigarettes per day", "The patient admits he smokes on his intake form, but he never says how much.", "Another clinician interviewed him more recently. Which document did that clinician write?", "Clinicians record tobacco use under Social history. The pack-years estimate there is calculated from the number you need."],
     ["Grade modifiers", "The 2017 classification names two risk factors that can raise a patient's grade.", "Each has a cutoff: smoking 10 or more cigarettes a day, and HbA1c 7.0% or higher.", "Compare each of the patient's numbers with its own cutoff, one at a time. More than one box can apply."],
     ["Allergies", "Think about drugs the dental team might give him.", "Two documents list his allergies: the medical history and the pharmacy profile.", "Look for a reaction recorded next to a drug name."],
-    ["Medications that affect treatment", "Think about a problem one of his own drugs could cause in the dental chair.", "Read the pharmacist's counseling note about his newest prescription.", "That medication comes with a warning about skipping meals. Why would that matter during a long appointment?"],
+    ["Medications that affect treatment", "Think about a problem one of his own drugs could cause in the dental chair.", "Read the pharmacist's counseling note about his newest prescription.", "Glipizide lowers blood sugar even without food, unlike metformin. Patients often skip meals before dental visits or when their teeth hurt, so he could become hypoglycemic in the chair."],
     ["Chasing distractors (lipids, ibuprofen, alcohol)", "Not every abnormal finding changes a periodontal grade.", "Only two systemic factors are grade modifiers in the 2017 system.", "If a finding is not one of those two, note it but don't let it change the grade."],
     ["Explaining the clinical impact", "Think about two things: how fast the disease may progress, and how well the tissues will heal.", "Diabetes and periodontal inflammation make each other worse. Smoking reduces blood flow to the gums.", "How might reduced blood flow change what the team sees when probing, especially bleeding?"],
   ];
@@ -583,7 +583,7 @@ function allStationsHintCard() {
       ["Cigarettes", "Evidence D: physician's note, Social history."],
       ["Modifiers", "HbA1c ≥7%? ≥10 cigarettes/day? Tick every box that's true."],
       ["Allergies", "Allergies line on the history or pharmacy profile."],
-      ["Glipizide", "Diabetes pill (sulfonylurea) that makes the pancreas release more insulin; a skipped meal can cause low blood sugar. See the pharmacist's note."],
+      ["Glipizide", "Why this drug: it forces the pancreas to release insulin even if he hasn't eaten. Patients often skip meals before a dental visit or when teeth hurt → low blood sugar in the chair (shaky, sweaty, confused). Metformin alone rarely does this. See the pharmacist's note."],
       ["Impact", "Faster disease, slower healing; smoking hides bleeding."],
       ["Distractors", "Cholesterol, ibuprofen and beer don't change the grade."],
       ["Move on", "Risk Assessment form → Station 4."]]],
