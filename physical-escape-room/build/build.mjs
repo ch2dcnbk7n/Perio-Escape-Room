@@ -763,9 +763,8 @@ const STATION_STEPS = [
     "Review the patient summary and periodontal diagnosis.",
     "Read all five treatment cards.",
     "Arrange the cards in the correct treatment sequence on the board.",
-    "Explain how diabetes and smoking affect the plan and when additional treatment is needed.",
+    "Complete the questions at the bottom of the treatment planning paper to complete the escape room.",
     "Show your plan to the game master.",
-    "Turn the cards over in the correct order to reveal the final word and complete the escape room.",
   ] },
 ];
 function stationSheets() {
