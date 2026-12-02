@@ -549,6 +549,83 @@ function hintsDoc() {
       <p class="muted" style="margin-top:8px;font-size:8.4pt">Accept a reasonable earlier referral if the team justifies it with case complexity.</p>`);
 }
 
+function allStationsHintCard() {
+  const H = {
+    1: ["The Missing Periodontium", [
+      ["Puzzle", "Build the tooth first, then add the tissues around the root."],
+      ["Gingiva", "Which tissue can you see without an X-ray?"],
+      ["Junctional epith.", "Where does soft tissue actually attach to the tooth?"],
+      ["PDL", "The tooth isn't fused to bone. What connects them?"],
+      ["Cementum", "Those fibers need something on the root to attach to."],
+      ["Alveolar bone", "What forms the socket?"],
+      ["Functions", "Easy pairs first. Which tissue could cushion chewing force?"],
+      ["Move on", "Show the finished puzzle and cards to the game master."]]],
+    2: ["Disease Progression Mystery", [
+      ["Order", "Read the time frames: days, then weeks, then beyond."],
+      ["Descriptions", "Each stage has a main cell type. Neutrophils → T cells → plasma cells."],
+      ["Clinical signs", "Which stage may still look normal? When do redness and bleeding appear?"],
+      ["Last stage", "What separates gingivitis from periodontitis?"],
+      ["Combination", "Flip the cards in board order and read left to right."],
+      ["Move on", "The combination opens the patient's medical record → Station 3."]]],
+    3: ["Patient Medical Mystery", [
+      ["Condition", "Each prescription points to a diagnosis. What do they treat?"],
+      ["HbA1c", "It's a blood test. Find the flagged value and compare it with the goal on the report."],
+      ["Cigarettes", "He never says how many. Who else interviewed him? Check Social history."],
+      ["Modifiers", "Two factors, each with a cutoff (smoking ≥10/day, HbA1c ≥7%). Check each one."],
+      ["Allergies", "Two documents list them. What could the team not give him?"],
+      ["Medications", "Read the pharmacist's note on his newest prescription."],
+      ["Impact", "How fast could it progress, and how well will he heal?"],
+      ["Distractors", "Only smoking and diabetes change the grade."],
+      ["Move on", "Completed Risk Assessment form → Station 4."]]],
+    4: ["Crack the Perio Code", [
+      ["CAL", "Measure from the CEJ. Recession: add it. Gum above the CEJ: subtract it. Watch the sign."],
+      ["Chart", "Tooth → buccal or lingual rows → D/B/M column."],
+      ["Worst site", "Interdental only. Deep pocket plus recession is worst."],
+      ["Teeth lost", "Only teeth lost to perio count. Read why each is missing."],
+      ["Extent", "Turn the tally into a % and compare with 30%."],
+      ["X-rays", "Read the full-mouth series findings under the films."],
+      ["Stage", "Recall the stages from lecture. CAL and bone loss first; tooth loss and function decide."],
+      ["Grade", "Bone loss ÷ age, then add the Station 3 risk factors."],
+      ["Code", "Follow the order in the code box; turn numerals and letters into numbers."],
+      ["Move on", "Case code opens the lock → Station 5."]]],
+    5: ["Choose Your Instrument", [
+      ["Instruments", "Read the number on each handle. Low numbers: front teeth; higher: back teeth."],
+      ["Posterior Graceys", "Separate pairs for facial/lingual, mesial and distal surfaces."],
+      ["Mesial vs. distal", "Try each pair on the typodont; the right one keeps the shank parallel."],
+      ["Anterior", "More than one can work. Ask them to justify."],
+      ["Modified", "Higher numbers than the standard mesial and distal pairs."],
+      ["Furcation", "You must probe sideways between roots. A straight probe can't."],
+      ["Pocket depth", "Which instrument has millimeter markings?"],
+      ["Tooth #30", "Mandibular right. Count back from #25."],
+      ["Sites", "MB toward the midline, DB toward the back, B in between."],
+      ["Technique", "Pen grasp, fulcrum, light pressure, walk the probe."],
+      ["Code", "MB → B → DB, one digit each. Opens the box → Station 6."]]],
+    6: ["The Final Treatment Plan", [
+      ["Case summary", "Copy your answers from Stations 3 and 4 into the boxes."],
+      ["Start", "Fix the cause and the patient's habits before treating the teeth."],
+      ["Middle", "You can't judge treatment before healing. Which card depends on another's results?"],
+      ["End", "Periodontitis is managed for life."],
+      ["Explain", "Before: chair safety. After: healing. Long term: how often to recall."],
+      ["Extra treatment", "What if some sites haven't healed at reevaluation?"],
+      ["Lock", "Flip the cards in phase order."]]],
+  };
+  const col = (n) => `<div class="ac-st"><h4><span>${n}</span>${H[n][0]}</h4><ul>${H[n][1].map(([k, v]) => `<li><b>${k}</b> ${v}</li>`).join("")}</ul></div>`;
+  return page(`<style>
+    .ac-top { display: flex; justify-content: space-between; background: #1d3557; color: #fff; font: 800 8pt var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; }
+    .ac-sub { font-size: 8.6pt; color: var(--muted); padding: 5px 0 6px; border-bottom: 1.5px solid var(--ink); }
+    .ac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 16px; margin-top: 8px; }
+    .ac-st h4 { margin: 0 0 5px; font: 800 11pt var(--sans); color: #1d3557; border-bottom: 1px solid var(--rule); padding-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+    .ac-st h4 span { width: 18px; height: 18px; border-radius: 50%; background: #1d3557; color: #fff; display: grid; place-items: center; font-size: 9pt; flex: 0 0 auto; }
+    .ac-st ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .ac-st li { font-size: 8.9pt; line-height: 1.3; color: #3a4650; }
+    .ac-st li b { color: var(--ink); }
+    .ac-row { border-top: 1.5px dashed var(--rule); grid-column: 1 / -1; height: 0; }
+  </style>
+  <div class="ac-top"><span>Perio Panic · Game makers only</span><span>Hint card · all stations · none give the answer</span></div>
+  <div class="ac-sub">Give the smallest hint that gets the team moving again. Ask them to explain their thinking first. Answers are in the answer keys.</div>
+  <div class="ac-grid">${col(1)}${col(2)}${col(3)}<div class="ac-row"></div>${col(4)}${col(5)}${col(6)}</div>`);
+}
+
 function pocketHintCard125() {
   const li = (step, hint) => `<li><b>${step}</b> <span>${hint}</span></li>`;
   const one = `<div class="pc">
@@ -844,6 +921,7 @@ await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), quickKey(), "Game makers 
 await pdf(path.join(GM, "Game_Makers_Hint_Guide.pdf"), hintsDoc(), "Game makers only · Hint guide");
 await pdf(path.join(GM, "Game_Makers_Pocket_Hint_Card.pdf"), pocketHintCard(), "");
 await pdf(path.join(GM, "Game_Makers_Pocket_Hint_Card_Stations_1-2-5.pdf"), pocketHintCard125(), "");
+await pdf(path.join(GM, "Game_Makers_Hint_Card_All_Stations.pdf"), allStationsHintCard(), "Game makers only · Hint card · All stations");
 await pdf(path.join(GM, "Game_Makers_Answer_Cue_Card.pdf"), pocketCard(), "");
 await browser.close();
 const pages = (f) => execFileSync("pdfinfo", [f]).toString().match(/Pages:\s+(\d+)/)[1];
