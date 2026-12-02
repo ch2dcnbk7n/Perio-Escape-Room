@@ -570,10 +570,11 @@ function allStationsHintCard() {
       ["Functions", "“Houses the teeth” = the socket; “absorbs forces” = the fibers. Same logic for the rest."],
       ["Move on", "Show the puzzle and cards to the game master."]]],
     2: ["Disease Progression", [
-      ["Order", "Use the times on the cards: 2–4 days → 4–7 days → 2–3 weeks → progression."],
-      ["Cells", "Neutrophils first, then T lymphocytes, then plasma cells."],
-      ["Signs", "The first lesion can look normal; redness and bleeding come with lymphocytes."],
-      ["Last stage", "The only card with attachment and bone loss."],
+      ["Initial (2–4 days)", "Vessels dilate, more crevicular fluid, neutrophils move in. Usually looks normal."],
+      ["Early (4–7 days)", "Mostly T lymphocytes; collagen starts breaking down. Redness and bleeding appear."],
+      ["Established (2–3 wks)", "Chronic; plasma cells dominate; pocket lining changes. No bone or attachment loss yet."],
+      ["Advanced", "Spreads into deeper tissue: attachment loss and bone loss. This is periodontitis."],
+      ["Order", "Line the cards up by the time frames on them."],
       ["Combination", "Flip the cards in your final order; one digit on each back."],
       ["Move on", "Combination opens the medical record → Station 3."]]],
     3: ["Patient Medical Mystery", [
@@ -582,7 +583,7 @@ function allStationsHintCard() {
       ["Cigarettes", "Evidence D: physician's note, Social history."],
       ["Modifiers", "HbA1c ≥7%? ≥10 cigarettes/day? Tick every box that's true."],
       ["Allergies", "Allergies line on the history or pharmacy profile."],
-      ["Medications", "Pharmacist's note: a newer diabetes drug can drop blood sugar."],
+      ["Glipizide", "Diabetes pill (sulfonylurea) that makes the pancreas release more insulin; a skipped meal can cause low blood sugar. See the pharmacist's note."],
       ["Impact", "Faster disease, slower healing; smoking hides bleeding."],
       ["Distractors", "Cholesterol, ibuprofen and beer don't change the grade."],
       ["Move on", "Risk Assessment form → Station 4."]]],
@@ -591,19 +592,21 @@ function allStationsHintCard() {
       ["Chart", "Patient's right (#1–8, #25–32) reads D-B-M; left (#9–24) reads M-B-D."],
       ["Worst site", "Mesial/distal only: a 5 or 6 next to a negative margin."],
       ["Teeth lost", "Read why each tooth is missing; impacted teeth don't count."],
-      ["Extent", "Tally ÷ teeth present; 30% or more = generalized."],
       ["X-rays", "Read the “Full-mouth series” line, not the films."],
-      ["Stage", "III and IV both start at CAL ≥5 mm. IV needs ≥5 teeth lost or bite problems."],
-      ["Grade", "Bone loss % ÷ age, then the Station 3 modifiers can raise it."],
+      ["Stage I", "CAL 1–2 mm; bone loss <15%; PD ≤4 mm; no teeth lost."],
+      ["Stage II", "CAL 3–4 mm; bone loss 15–33%; PD ≤5 mm; no teeth lost."],
+      ["Stage III", "CAL ≥5 mm; bone loss to the middle third or beyond; ≤4 teeth lost; PD ≥6, vertical ≥3 mm or Class II/III furcation."],
+      ["Stage IV", "Stage III plus ≥5 teeth lost or function problems (chewing, bite collapse, drifting, flaring)."],
+      ["Grade", "Bone loss % ÷ age: <0.25 = A · 0.25–1.0 = B · >1.0 = C. Smoking ≥10/day or HbA1c ≥7% moves it to C."],
+      ["Diagnosis", "[Localized <30% / Generalized ≥30% of teeth] periodontitis, Stage __, Grade __."],
       ["Code", "Measurement A CAL → stage → grade (A = 1, B = 2, C = 3)."],
       ["Move on", "Code opens the lock → Station 5."]]],
     5: ["Choose Your Instrument", [
-      ["Graceys", "1/2–5/6 front teeth; 7/8, 9/10 back facial/lingual; higher pairs back mesial/distal."],
-      ["Mesial/distal", "“M before D”: lower pair mesial, next pair distal."],
-      ["Modified", "15/16 and 17/18 follow the same M-before-D rule."],
-      ["Anterior #8", "Any anterior Gracey can work; ask them why."],
-      ["Furcation", "The curved, color-coded probe."],
-      ["Pocket depth", "The straight probe with mm markings."],
+      ["Handle codes", "SG = Gracey · SC = universal curette · SH = sickle scaler · PQ2N = Nabers probe. SRPG = After Five, SAS = Mini Five."],
+      ["Graceys, front", "1/2, 3/4: anteriors · 5/6: anteriors and premolars."],
+      ["Graceys, back", "7/8, 9/10: posterior facial/lingual · 11/12: posterior mesial · 13/14: posterior distal · 15/16, 17/18: modified mesial/distal."],
+      ["Use", "Gracey: lower cutting edge, terminal shank parallel to the surface. Universal: any surface. Sickle: heavy supragingival calculus."],
+      ["Probes", "Nabers (curved, color-coded): furcations. Straight probe with mm marks: pocket depth."],
       ["Tooth #30", "Lower right first molar; count back from #25."],
       ["Sites", "Buccal side: MB front, B middle, DB back."],
       ["Technique", "Pen grasp, fulcrum, light pressure, probe parallel, walk it."],
@@ -627,8 +630,8 @@ function allStationsHintCard() {
     .ac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; margin-top: 10px; }
     .ac-st h4 { margin: 0 0 5px; font: 800 11pt var(--sans); color: #1d3557; border-bottom: 1px solid var(--rule); padding-bottom: 3px; display: flex; align-items: center; gap: 6px; }
     .ac-st h4 span { width: 22px; height: 22px; border-radius: 50%; background: #1d3557; color: #fff; display: grid; place-items: center; font-size: 9pt; flex: 0 0 auto; }
-    .ac-st ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-    .ac-st li { font-size: 9pt; line-height: 1.3; color: #2f3b45; }
+    .ac-st ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+    .ac-st li { font-size: 8.2pt; line-height: 1.26; color: #2f3b45; }
     .ac-st li b { color: var(--ink); }
     .ac-row { border-top: 1.5px dashed var(--rule); grid-column: 1 / -1; height: 0; }
   </style>
