@@ -549,6 +549,67 @@ function hintsDoc() {
       <p class="muted" style="margin-top:8px;font-size:8.4pt">Accept a reasonable earlier referral if the team justifies it with case complexity.</p>`);
 }
 
+function hintsDoc125() {
+  const table = (rows) => `<table class="hint"><tr><th>Where the team is stuck</th><th>Hint 1 · the concept</th><th>Hint 2 · where to look</th><th>Hint 3 · how to work it out</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="h3">${r[3]}</td></tr>`).join("")}</table>`;
+  const S1 = [
+    ["Assembling the puzzle", "Start with the outline of the tooth before the tissues around it.", "Find the crown and the root first; the supporting tissues wrap around the root.", "Build the tooth, then add the surrounding tissues from the top (soft tissue) down to the bottom (bone)."],
+    ["Gingiva", "Which supporting tissue can you see in a patient's mouth without a radiograph?", "It covers the bone and surrounds the neck of the tooth.", "Look at the soft tissue at the top of the illustration, above the bone."],
+    ["Junctional epithelium", "Where does the soft tissue actually attach to the tooth?", "It sits at the very bottom of the gingival sulcus.", "Find the thin band of epithelium at the base of the sulcus, near the CEJ."],
+    ["Periodontal ligament", "The tooth isn't fused to the bone. Something has to connect them.", "Look at the narrow space between the root and the bone.", "Follow the band of fibers that runs from the root surface to the socket wall."],
+    ["Cementum", "Those fibers need something on the root to attach to.", "It is a thin, mineralized layer on the root, not the crown.", "Trace the outermost layer of the root from the CEJ to the apex."],
+    ["Alveolar bone", "Which structure holds the whole tooth in place?", "It forms the socket around the root.", "Look at the hard tissue surrounding the root below the gingiva."],
+    ["Matching functions", "Ask what would happen to the tooth if each tissue were missing.", "Some function cards describe protection, some describe support, and one describes cushioning chewing forces.", "Do the easiest pairs first. For the last two, ask which tissue could absorb force and which is only a surface for fibers to attach to."],
+  ];
+  const S2 = [
+    ["Putting the stages in order", "These lesions describe how gum inflammation develops over time after plaque builds up.", "Read the time frame printed on each stage card: days, then weeks, then beyond.", "Arrange the cards by when each lesion appears. The last stage is no longer gingivitis."],
+    ["Matching descriptions to stages", "Each stage has a cell type that dominates it.", "The immune response starts with fast-acting cells, then lymphocytes, then antibody-producing cells.", "Neutrophils, then T lymphocytes, then plasma cells: find the description that mentions each."],
+    ["When signs become visible", "Inflammation can start before anyone can see it.", "Read each description for the words redness and bleeding.", "Ask which stage may still look normal clinically, and which is the first to show redness and bleeding."],
+    ["Established vs. advanced", "What separates gingivitis from periodontitis?", "Look for any description that mentions the attachment or the bone.", "Only one card describes tissue destruction that goes beyond the gingiva."],
+    ["Revealing the combination", "The cards have something printed on the back.", "The order of the cards on the sequencing board matters.", "Flip the cards in the order you placed them and read left to right."],
+  ];
+  const S5a = [
+    ["Identifying the instruments", "Gracey curettes are area-specific; the number on the instrument tells you where it works.", "Read the number engraved on each handle or shank.", "Separate the tray into Graceys, other curettes and scalers, and probes before matching anything."],
+    ["How Gracey numbers work", "Lower numbers are for front teeth; higher numbers are for back teeth.", "Posterior Graceys come in pairs: one for facial and lingual surfaces, one for mesial surfaces, one for distal surfaces.", "Hold each posterior Gracey against the typodont and see which one adapts to the surface the scenario names."],
+    ["Mesial vs. distal (scenarios 1 and 2)", "Read which surface the scenario names, then which tooth.", "Mesial and distal surfaces of posterior teeth each have their own Gracey pair.", "Try each posterior pair on that surface of the typodont. The right one keeps the terminal shank parallel to the surface."],
+    ["Facial surface of a molar (scenario 3)", "#3 is a posterior tooth, and the scenario names the facial surface, not a proximal one.", "One Gracey pair is designed for the facial and lingual surfaces of posterior teeth.", "Its number falls between the anterior Graceys and the mesial/distal pairs."],
+    ["Anterior tooth (scenario 4)", "#8 is an anterior tooth.", "The lowest-numbered Graceys are for anterior teeth.", "More than one anterior Gracey can work. Ask the team to justify the one they chose."],
+    ["Modified Graceys (scenarios 5 and 6)", "“Modified” means a variation on the standard mesial and distal posterior designs.", "The modified pairs have higher numbers than the standard mesial and distal pairs.", "Decide whether the scenario names a mesial or a distal surface, then pick the modified pair for that surface."],
+    ["Furcation (scenario 7)", "You need to measure between the roots, which means probing sideways, not straight down.", "A straight probe can't follow the curve into a furcation.", "Look for the curved, color-coded probe on the tray."],
+    ["Pocket depth (scenario 8)", "This is an assessment, not instrumentation.", "Which instrument has millimeter markings and goes straight down into the sulcus?", "Look for the straight probe with markings."],
+  ];
+  const S5b = [
+    ["Finding tooth #30", "Use the Universal numbering system.", "#30 is in the mandibular right quadrant.", "Count back from the mandibular right central incisor (#25) until you reach the first molar."],
+    ["Finding the three sites", "All three sites are on the buccal side.", "Mesiobuccal is toward the midline, distobuccal is toward the back, and buccal is in between.", "Use the diagram on the clue card to place the probe at each numbered site."],
+    ["Probing technique", "Use a modified pen grasp with a fulcrum on a nearby tooth.", "Keep the probe parallel to the long axis of the tooth with light pressure; tilt slightly at proximal sites.", "Walk the probe in small steps along the sulcus and record the deepest reading at each site."],
+    ["Reading the probe", "Count the markings from the tip.", "Know your probe's marking pattern before you read it.", "Read where the gingival margin crosses the probe and round to the nearest whole millimeter. Each depth is one digit."],
+    ["Entering the code", "The clue card tells you the order.", "Mesiobuccal, then buccal, then distobuccal.", "Enter the three depths in that order on the lock."],
+  ];
+  const log = `<table class="grid" style="font-size:9pt"><tr><th>Team / set</th><th>Station 1 hints</th><th>Station 2 hints</th><th>Station 5 hints</th><th>Total</th><th>Notes</th></tr>
+    ${["A", "B", "C", "", ""].map((t) => `<tr style="height:34px"><td>${t}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</table>`;
+  return page(`${gmbar("Hints")}<h1 style="font-size:20pt">Hint Guide · Stations 1, 2 and 5</h1>
+      <div class="sect">How to give hints</div>
+      <ul style="margin:0;padding-left:18px;line-height:1.6">
+        <li>Offer a hint when a team asks, or when it has been stuck on the same step for about <b>3 minutes</b>.</li>
+        <li>Give hints <b>in order</b>: Hint 1 first, then Hint 2, then Hint 3. Read the hint aloud; don't hand over this sheet.</li>
+        <li>No hint gives the answer. Hint 1 explains the concept, Hint 2 points to where to look, and Hint 3 shows how to work it out.</li>
+        <li>If a team is still stuck after Hint 3, ask them to talk through their reasoning aloud. Their explanation usually shows where they went wrong.</li>
+        <li>Suggested rule: each hint adds 1 minute to the team's time. Record every hint in the log below.</li>
+        <li>Answers are in the Game Master Answer Keys in the Final Game Plan.</li>
+      </ul>
+      <div class="sect">Hint log</div>${log}`)
+    + page(`${gmbar("Hints · Station 1")}<h2 style="margin-bottom:4px">Station 1 · The Missing Periodontium</h2>
+      <p class="muted" style="margin-bottom:8px">Assemble the periodontium puzzle, place the five name cards, and match each structure to its function.</p>${table(S1)}`)
+    + page(`${gmbar("Hints · Station 2")}<h2 style="margin-bottom:4px">Station 2 · Disease Progression Mystery</h2>
+      <p class="muted" style="margin-bottom:8px">Put the four Page &amp; Schroeder lesion stages in order and match each to its description; the card backs reveal the combination.</p>${table(S2)}
+      <p class="muted" style="margin-top:8px;font-size:8.4pt">Teaching point if it comes up: progression to an advanced lesion is not inevitable in every patient with gingivitis.</p>`)
+    + page(`${gmbar("Hints · Station 5")}<h2 style="margin-bottom:4px">Station 5 · Choose Your Instrument, Unlock the Pocket</h2>
+      <div class="sect" style="margin-top:6px">Part 1 · Instrument selection</div>${table(S5a)}
+      <p class="muted" style="margin-top:6px;font-size:8.4pt">Accept clinically appropriate alternatives when more than one instrument fits a scenario.</p>`)
+    + page(`${gmbar("Hints · Station 5")}<h2 style="margin-bottom:4px">Station 5 · Choose Your Instrument, Unlock the Pocket</h2>
+      <div class="sect" style="margin-top:6px">Part 2 · The hidden pocket code</div>${table(S5b)}
+      <p class="muted" style="margin-top:8px;font-size:8.4pt">Technique hints don't count against the team if you're also scoring the clinical performance checklist; note them in the log instead.</p>`);
+}
+
 function pocketHintCard() {
   const li = (step, hint) => `<li><b>${step}</b> <span>${hint}</span></li>`;
   const one = `<div class="pc">
@@ -790,6 +851,7 @@ fs.mkdirSync(GM, { recursive: true });
 await pdf(path.join(GM, "Game_Makers_Answer_Key.pdf"), quickKey(), "Game makers only · Answer key");
 await pdf(path.join(GM, "Game_Makers_Hint_Guide.pdf"), hintsDoc(), "Game makers only · Hint guide");
 await pdf(path.join(GM, "Game_Makers_Pocket_Hint_Card.pdf"), pocketHintCard(), "");
+await pdf(path.join(GM, "Game_Makers_Hint_Guide_Stations_1-2-5.pdf"), hintsDoc125(), "Game makers only · Hint guide · Stations 1, 2, 5");
 await pdf(path.join(GM, "Game_Makers_Answer_Cue_Card.pdf"), pocketCard(), "");
 await browser.close();
 const pages = (f) => execFileSync("pdfinfo", [f]).toString().match(/Pages:\s+(\d+)/)[1];
