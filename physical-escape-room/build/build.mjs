@@ -754,7 +754,7 @@ const STATION_STEPS = [
   { n: 4, title: "Crack the Perio Code", steps: [
     "Review the patient’s chart, case clarification, radiographs, and supplemental measurements.",
     "Calculate CAL: <b>CAL = probing depth − signed gingival margin.</b> Negative means apical; positive means coronal.",
-    "Complete the diagnosis worksheet and determine the stage and grade.",
+    "Complete the diagnosis worksheet, the <b>last page of the Station 4 packet</b>, and determine the stage and grade.",
     "Build the code in this order: <b>Measurement A CAL → Stage → Grade.</b> Convert Grade A = 1, B = 2, C = 3.",
     "Show your answers to the game master.",
     "Unlock the box and continue to Station 5.",
